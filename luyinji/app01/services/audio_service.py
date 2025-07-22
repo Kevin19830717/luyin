@@ -1,8 +1,12 @@
 import os
-import wave
-import json
-from vosk import Model, KaldiRecognizer
+import whisper
 from django.conf import settings
+import contextlib
+import wave
+try:
+    import opencc
+except ImportError:
+    opencc = None
 
 class AudioService:
     _model = None
@@ -10,36 +14,43 @@ class AudioService:
     @classmethod
     def get_model(cls):
         if cls._model is None:
-            if not os.path.exists(settings.VOSK_MODEL_PATH):
-                raise RuntimeError(f"VOSK模型路径不存在: {settings.VOSK_MODEL_PATH}")
-            cls._model = Model(settings.VOSK_MODEL_PATH)
+            # 加载 Whisper 模型（基础版）
+            cls._model = whisper.load_model("base")
         return cls._model
+
+    def get_duration(self, file_path):
+        """保留原有获取时长的方法不变"""
+        try:
+            with contextlib.closing(wave.open(file_path, 'r')) as f:
+                frames = f.getnframes()
+                rate = f.getframerate()
+                duration = frames / float(rate)
+                minutes = int(duration // 60)
+                seconds = int(duration % 60)
+                return f"{minutes:02d}:{seconds:02d}"
+        except Exception as e:
+            print(f"Error getting duration: {e}")
+            return "00:00"
 
     def convert_to_text(self, audio_path):
         if not os.path.exists(audio_path):
             raise FileNotFoundError(f"音频文件不存在: {audio_path}")
 
-        model = self.get_model()
         try:
-            wf = wave.open(audio_path, "rb")
-            if wf.getnchannels() != 1 or wf.getsampwidth() != 2:
-                raise ValueError("仅支持单声道16位WAV格式")
-
-            rec = KaldiRecognizer(model, wf.getframerate())
-            rec.SetWords(True)
-
-            results = []
-            while True:
-                data = wf.readframes(4000)
-                if len(data) == 0:
-                    break
-                if rec.AcceptWaveform(data):
-                    res = json.loads(rec.Result())
-                    results.append(res.get('text', ''))
-
-            final = json.loads(rec.FinalResult())
-            results.append(final.get('text', ''))
-            return ' '.join(filter(None, results))
-        finally:
-            if 'wf' in locals():
-                wf.close()
+            model = self.get_model()
+            # 使用 Whisper 进行语音识别，指定简体中文
+            result = model.transcribe(audio_path, fp16=False, language="zh")
+            text = result["text"]
+            
+            # 繁简转换
+            if opencc:
+                try:
+                    converter = opencc.OpenCC('t2s')  # 繁体转简体
+                    text = converter.convert(text)
+                except Exception as e:
+                    print(f"繁简转换错误: {e}")
+            
+            return text
+        except Exception as e:
+            print(f"Whisper 识别错误: {e}")
+            return ""

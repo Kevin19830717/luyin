@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>录音机AI助手</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #8e2de2;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            --transition-speed: 0.3s;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            min-height: 100vh;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 0;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            top: -50%;
+            left: -50%;
+            z-index: -1;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            animation: pulse 15s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            background: linear-gradient(to right, #ffffff, #e0e0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            color: var(--text-dark);
+            backdrop-filter: blur(10px);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .card h2 {
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            border-bottom: 2px solid rgba(106, 17, 203, 0.1);
+            padding-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h2 i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .recordings-list {
+            max-height: 70vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--secondary-color) rgba(255,255,255,0.1);
+            padding-right: 10px;
+        }
+
+        .recordings-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .recordings-list::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .recordings-list::-webkit-scrollbar-thumb {
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+        }
+
+        .recording-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.05), rgba(37, 117, 252, 0.05));
+            border-radius: 15px;
+            border: 1px solid rgba(106, 17, 203, 0.1);
+            transition: all var(--transition-speed) ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recording-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease;
+        }
+
+        .recording-item:hover {
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.1), rgba(37, 117, 252, 0.1));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(106, 17, 203, 0.15);
+        }
+
+        .recording-item:hover::before {
+            opacity: 1;
+        }
+
+        .recording-info {
+            flex: 1;
+            padding-right: 15px;
+        }
+
+        .recording-name {
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .recording-duration {
+            font-size: 0.9rem;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .recording-duration i {
+            color: var(--secondary-color);
+        }
+
+        .recording-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all var(--transition-speed) ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.2);
+        }
+
+        button i {
+            font-size: 0.9rem;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.3);
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .ai-interaction {
+            position: sticky;
+            top: 20px;
+        }
+
+        #audio-player-container {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        audio {
+            width: 100%;
+            margin: 15px 0;
+            border-radius: 30px;
+            height: 40px;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.7), rgba(37, 117, 252, 0.7));
+        }
+
+        audio::-webkit-media-controls-play-button {
+            background-color: white;
+            border-radius: 50%;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #e1e5e9;
+            margin: 15px 0;
+            resize: vertical;
+            min-height: 120px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all var(--transition-speed) ease;
+            background: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .ai-response {
+            margin-top: 20px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(37, 117, 252, 0.05), rgba(106, 17, 203, 0.05));
+            border-radius: 15px;
+            border: 1px solid rgba(37, 117, 252, 0.1);
+            min-height: 200px;
+            max-height: 350px;
+            overflow-y: auto;
+            position: relative;
+            line-height: 1.7;
+            font-size: 1rem;
+            transition: all var(--transition-speed) ease;
+        }
+        
+        .ai-response h1, .ai-response h2, .ai-response h3, .ai-response h4, .ai-response h5, .ai-response h6 {
+            color: var(--text-dark);
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .ai-response h1 { font-size: 1.8em; }
+        .ai-response h2 { font-size: 1.6em; }
+        .ai-response h3 { font-size: 1.4em; }
+        .ai-response h4 { font-size: 1.2em; }
+        .ai-response h5 { font-size: 1.1em; }
+        .ai-response h6 { font-size: 1em; }
+        
+        .ai-response p {
+            margin-bottom: 15px;
+        }
+        
+        .ai-response ul, .ai-response ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .ai-response li {
+            margin-bottom: 5px;
+        }
+        
+        .ai-response code {
+            background: rgba(106, 17, 203, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: var(--primary-color);
+        }
+        
+        .ai-response pre {
+            background: rgba(106, 17, 203, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .ai-response pre code {
+            background: none;
+            padding: 0;
+            color: var(--text-dark);
+        }
+        
+        .ai-response blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 15px;
+            margin: 15px 0;
+            font-style: italic;
+            background: rgba(106, 17, 203, 0.05);
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .ai-response table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        .ai-response th, .ai-response td {
+            border: 1px solid rgba(106, 17, 203, 0.2);
+            padding: 8px 12px;
+            text-align: left;
+        }
+        
+        .ai-response th {
+            background: rgba(106, 17, 203, 0.1);
+            font-weight: bold;
+        }
+        
+        .ai-response a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        .ai-response a:hover {
+            text-decoration: underline;
+        }
+        
+        .ai-response strong {
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+        
+        .ai-response em {
+            font-style: italic;
+        }
+
+        .ai-response::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .ai-response::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+
+        .ai-response::-webkit-scrollbar-thumb {
+            background-color: var(--secondary-color);
+            border-radius: 10px;
+        }
+
+        .ai-response:empty::before {
+            content: '💬 AI响应将在这里显示...';
+            color: #999;
+            font-style: italic;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .status {
+            font-size: 0.9rem;
+            margin-top: 15px;
+            color: #666;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status i {
+            color: var(--secondary-color);
+        }
+
+        /* 重命名模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 15% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 400px;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s ease;
+            transform: translateY(0);
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid #e1e5e9;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .modal-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.1);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        .close {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .close:hover {
+            color: var(--primary-color);
+        }
+
+        .user-info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px 20px;
+            border-radius: 30px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all var(--transition-speed) ease;
+        }
+
+        .user-info:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .user-info i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            padding: 8px 15px;
+            font-size: 0.9rem;
+            margin-left: 10px;
+            border-radius: 20px;
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 美观的加载动画容器 */
+        .loading-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.05), rgba(37, 117, 252, 0.05));
+            border-radius: 15px;
+            border: 1px solid rgba(106, 17, 203, 0.1);
+            animation: pulse-bg 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-bg {
+            0%, 100% { background: linear-gradient(135deg, rgba(106, 17, 203, 0.05), rgba(37, 117, 252, 0.05)); }
+            50% { background: linear-gradient(135deg, rgba(106, 17, 203, 0.1), rgba(37, 117, 252, 0.1)); }
+        }
+
+        /* 三点加载动画 */
+        .dots-loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin: 0 8px;
+        }
+
+        .dots-loading .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            animation: dots-bounce 1.4s ease-in-out infinite both;
+        }
+
+        .dots-loading .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dots-loading .dot:nth-child(2) { animation-delay: -0.16s; }
+        .dots-loading .dot:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes dots-bounce {
+            0%, 80%, 100% {
+                transform: scale(0.8);
+                opacity: 0.5;
+            }
+            40% {
+                transform: scale(1.2);
+                opacity: 1;
+            }
+        }
+
+        /* 波浪加载动画 */
+        .wave-loading {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            margin: 0 8px;
+        }
+
+        .wave-loading .bar {
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+            animation: wave-bounce 1.2s ease-in-out infinite;
+        }
+
+        .wave-loading .bar:nth-child(1) { animation-delay: 0s; }
+        .wave-loading .bar:nth-child(2) { animation-delay: 0.1s; }
+        .wave-loading .bar:nth-child(3) { animation-delay: 0.2s; }
+        .wave-loading .bar:nth-child(4) { animation-delay: 0.3s; }
+        .wave-loading .bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes wave-bounce {
+            0%, 40%, 100% {
+                transform: scaleY(0.4);
+                opacity: 0.6;
+            }
+            20% {
+                transform: scaleY(1);
+                opacity: 1;
+            }
+        }
+
+        /* 脉冲圆环加载动画 */
+        .pulse-loading {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            margin: 0 10px;
+        }
+
+        .pulse-loading::before,
+        .pulse-loading::after {
+            content: '';
+            position: absolute;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            opacity: 1;
+            animation: pulse-ring 2s ease-in-out infinite;
+        }
+
+        .pulse-loading::before {
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+
+        .pulse-loading::after {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes pulse-ring {
+            0% {
+                transform: scale(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        /* 加载文字动画 */
+        .loading-text {
+            font-size: 1rem;
+            color: var(--primary-color);
+            margin-top: 15px;
+            font-weight: 500;
+            animation: text-fade 2s ease-in-out infinite;
+        }
+
+        @keyframes text-fade {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* 空状态提示 */
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #888;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .ai-interaction {
+                position: static;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            header {
+                padding: 20px 0;
+                margin-bottom: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .recording-item {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 15px;
+                padding: 15px;
+            }
+            
+            .recording-actions {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            
+            .user-info {
+                position: static;
+                margin-bottom: 20px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% csrf_token %}
+    <div class="container">
+        <div class="user-info" id="user-info">
+            <i class="fas fa-user-circle"></i>
+            <span id="username-display">加载中...</span>
+            <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> 登出</button>
+        </div>
+        
+        <header>
+            <h1>录音机AI助手</h1>
+            <p>管理您的录音文件并与AI交互，获取智能分析和处理</p>
+        </header>
+
+        <div class="main-content">
+            <div class="card">
+                <h2><i class="fas fa-microphone"></i> 录音文件列表</h2>
+                <div class="recordings-list" id="recordings-container">
+                    <!-- 录音文件列表将通过JavaScript动态加载 -->
+                    <div class="empty-state">
+                        <i class="fas fa-spinner loading"></i>
+                        <p>正在加载录音文件...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card ai-interaction">
+                <h2><i class="fas fa-robot"></i> AI交互</h2>
+                <div id="audio-player-container">
+                    <p><i class="fas fa-info-circle"></i> 请从列表中选择一个录音文件</p>
+                </div>
+
+                <div id="ai-form" style="display: none;">
+                    <textarea id="user-input" placeholder="输入您的问题或指令..."></textarea>
+                    <div style="display: flex; justify-content: space-between; gap: 10px;">
+                        <button id="convert-text" onclick="convertToText()"><i class="fas fa-language"></i> 语音转文字</button>
+                        <button id="submit-ai"><i class="fas fa-paper-plane"></i> 提交给AI处理</button>
+                    </div>
+                    <div class="ai-response" id="ai-response"></div>
+                    <div class="status" id="ai-status"><i class="fas fa-circle-info"></i> 等待操作</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 重命名模态框 -->
+    <div id="rename-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeRenameModal()">&times;</span>
+            <h3><i class="fas fa-edit"></i> 重命名录音文件</h3>
+            <input type="text" id="new-name-input" class="modal-input" placeholder="输入新的文件名">
+            <div class="modal-actions">
+                <button onclick="closeRenameModal()"><i class="fas fa-times"></i> 取消</button>
+                <button onclick="confirmRename()"><i class="fas fa-check"></i> 确认</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentRecordingId = null;
+        let socket = null;
+        let renameRecordingId = null;
+        let currentUser = null;
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });
+        
+        // 检查用户认证状态
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/user-info/');
+                const data = await response.json();
+                
+                if (data.authenticated) {
+                    currentUser = data.user;
+                    document.getElementById('username-display').textContent = `欢迎，${data.user.username}`;
+                    loadRecordings();
+                    connectWebSocket();
+                } else {
+                    window.location.href = '/login/';
+                }
+            } catch (error) {
+                console.error('认证检查失败:', error);
+                window.location.href = '/login/';
+            }
+        }
+        
+        // 获取CSRF Token
+        function getCSRFToken() {
+            // 首先尝试从DOM中获取
+            const csrfInput = document.querySelector('input[name="csrfmiddlewaretoken"]');
+            if (csrfInput) {
+                return csrfInput.value;
+            }
+            
+            // 如果DOM中没有，从cookie中获取
+            return getCookie('csrftoken');
+        }
+        
+        function getCookie(name) {
+            let cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                const cookies = document.cookie.split(';');
+                for (let i = 0; i < cookies.length; i++) {
+                    const cookie = cookies[i].trim();
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+
+        // 登出功能
+        async function logout() {
+            try {
+                await fetch('/api/logout/', { 
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCSRFToken()
+                    }
+                });
+                window.location.href = '/login/';
+            } catch (error) {
+                console.error('登出失败:', error);
+                window.location.href = '/login/';
+            }
+        }
+
+        // 加载录音文件列表
+        async function loadRecordings() {
+            try {
+                const response = await fetch('/api/recordings/');
+                const data = await response.json();
+
+                const container = document.getElementById('recordings-container');
+                container.innerHTML = '';
+
+                if (data.recordings.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-microphone-slash"></i>
+                            <p>没有找到录音文件</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                data.recordings.forEach(recording => {
+                    const item = document.createElement('div');
+                    item.className = 'recording-item';
+                    item.innerHTML = `
+                        <div class="recording-info">
+                            <div class="recording-name">${recording.name}</div>
+                            <div class="recording-duration"><i class="fas fa-clock"></i> ${recording.duration}</div>
+                        </div>
+                        <div class="recording-actions">
+                            <button onclick="playRecording('${recording.id}', '${recording.file_path}')"><i class="fas fa-play"></i> 播放</button>
+                            <button onclick="selectForAI('${recording.id}')"><i class="fas fa-robot"></i> AI处理</button>
+                            <button onclick="showRenameModal('${recording.id}', '${recording.name}')"><i class="fas fa-edit"></i> 重命名</button>
+                            <button onclick="deleteRecording('${recording.id}')"><i class="fas fa-trash"></i> 删除</button>
+                        </div>
+                    `;
+                    container.appendChild(item);
+                });
+            } catch (error) {
+                console.error('加载录音文件失败:', error);
+                const container = document.getElementById('recordings-container');
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>加载失败，请刷新页面重试</p>
+                    </div>
+                `;
+            }
+        }
+
+        // 播放录音文件 (与后端交互)
+        function playRecording(id, filePath) {
+            const cleanPath = filePath.startsWith('/') ? filePath.slice(1) : filePath;
+            const audioContainer = document.getElementById('audio-player-container');
+            audioContainer.innerHTML = `
+                <h3><i class="fas fa-headphones"></i> 正在播放</h3>
+                <audio controls autoplay>
+                    <source src="/media/${cleanPath}" type="audio/wav">
+                    您的浏览器不支持音频元素
+                </audio>
+            `;
+        }
+
+        // 删除录音文件 (与后端和数据库交互)
+        async function deleteRecording(id) {
+            if (!confirm('确定要删除这个录音文件吗？')) return;
+
+            try {
+                const response = await fetch(`/api/recordings/${id}/delete/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                const data = await response.json();
+                if (data.status === 'success') {
+                    // 添加删除成功的动画效果
+                    const item = document.querySelector(`.recording-item button[onclick*="'${id}'"]:last-child`).closest('.recording-item');
+                    item.style.opacity = '0';
+                    item.style.transform = 'translateX(50px)';
+                    item.style.transition = 'all 0.3s ease';
+                    
+                    setTimeout(() => {
+                        loadRecordings();
+                    }, 300);
+                }
+            } catch (error) {
+                console.error('删除失败:', error);
+                alert('删除失败: ' + error.message);
+            }
+        }
+
+        // 显示重命名模态框
+        function showRenameModal(id, currentName) {
+            renameRecordingId = id;
+            document.getElementById('new-name-input').value = currentName;
+            document.getElementById('rename-modal').style.display = 'block';
+            document.getElementById('new-name-input').focus();
+            document.getElementById('new-name-input').select();
+        }
+
+        // 关闭重命名模态框
+        function closeRenameModal() {
+            document.getElementById('rename-modal').style.display = 'none';
+            renameRecordingId = null;
+        }
+
+        // 确认重命名 (与后端和数据库交互)
+        async function confirmRename() {
+            const newName = document.getElementById('new-name-input').value.trim();
+            if (!newName) {
+                alert('请输入新的文件名');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/recordings/${renameRecordingId}/rename/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ new_name: newName })
+                });
+
+                const data = await response.json();
+                if (data.status === 'success') {
+                    closeRenameModal();
+                    loadRecordings();
+                }
+            } catch (error) {
+                console.error('重命名失败:', error);
+                alert('重命名失败: ' + error.message);
+            }
+        }
+
+        // 选择录音进行AI处理
+        function selectForAI(id) {
+            currentRecordingId = id;
+            document.getElementById('ai-form').style.display = 'block';
+            document.getElementById('audio-player-container').innerHTML = `
+                <h3><i class="fas fa-check-circle"></i> 已选择录音</h3>
+                <p>请在下方输入您的问题或指令</p>
+            `;
+            document.getElementById('user-input').focus();
+        }
+
+        // 提交AI处理 (与后端交互)
+        document.getElementById('submit-ai').addEventListener('click', async function() {
+            const userInput = document.getElementById('user-input').value;
+            const aiResponse = document.getElementById('ai-response');
+            const aiStatus = document.getElementById('ai-status');
+
+            if (!userInput) {
+                alert('请输入问题或指令');
+                return;
+            }
+
+            if (!currentRecordingId) {
+                alert('请先选择一个录音文件');
+                return;
+            }
+
+            // 显示美观的加载动画
+            aiStatus.innerHTML = `
+                <div class="pulse-loading"></div>
+                <div class="dots-loading">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                AI正在处理中...
+            `;
+            
+            aiResponse.innerHTML = `
+                <div class="loading-container">
+                    <div class="wave-loading">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                    <div class="loading-text">AI正在分析您的录音内容，请稍候...</div>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`/api/recordings/${currentRecordingId}/ai/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ user_input: userInput })
+                });
+
+                const data = await response.json();
+                // 使用marked.js渲染markdown
+                aiResponse.innerHTML = marked.parse(data.response);
+                aiStatus.innerHTML = '<i class="fas fa-check-circle"></i> AI处理完成';
+            } catch (error) {
+                console.error('AI处理失败:', error);
+                aiStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> AI处理失败: ' + error.message;
+            }
+        });
+
+        // 语音转文字 (与后端交互)
+        async function convertToText() {
+            if (!currentRecordingId) {
+                alert('请先选择一个录音文件');
+                return;
+            }
+
+            const aiResponse = document.getElementById('ai-response');
+            const aiStatus = document.getElementById('ai-status');
+
+            // 显示美观的加载动画
+            aiStatus.innerHTML = `
+                <div class="pulse-loading"></div>
+                <div class="dots-loading">
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                    <div class="dot"></div>
+                </div>
+                正在转换语音为文字...
+            `;
+            
+            aiResponse.innerHTML = `
+                <div class="loading-container">
+                    <div class="wave-loading">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                    <div class="loading-text">正在识别语音内容...</div>
+                </div>
+            `;
+
+            try {
+                const response = await fetch(`/api/recordings/${currentRecordingId}/convert/`);
+                const data = await response.json();
+
+                if (data.text) {
+                    // 将语音转文字结果也用markdown格式显示
+                    const markdownText = `**语音转文字结果:**\n\n${data.text}`;
+                    aiResponse.innerHTML = marked.parse(markdownText);
+                    aiStatus.innerHTML = '<i class="fas fa-check-circle"></i> 转换完成';
+                } else {
+                    aiResponse.innerHTML = marked.parse('*未能识别到有效文字*');
+                    aiStatus.innerHTML = '<i class="fas fa-info-circle"></i> 转换完成，但未识别到文字';
+                }
+            } catch (error) {
+                console.error('语音转文字失败:', error);
+                aiStatus.innerHTML = '<i class="fas fa-exclamation-circle"></i> 语音转文字失败: ' + error.message;
+            }
+        }
+
+        // 连接WebSocket (用于实时更新文件列表)
+        function connectWebSocket() {
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const host = window.location.host;
+            const path = '/ws/recordings/';
+            
+            socket = new WebSocket(`${protocol}//${host}${path}`);
+            
+            socket.onopen = function(e) {
+                console.log('WebSocket连接已建立');
+            };
+            
+            socket.onmessage = function(event) {
+                const data = JSON.parse(event.data);
+                console.log('收到WebSocket消息:', data);
+                
+                // 处理不同类型的消息
+                if (data.type === 'recording.update') {
+                    // 新录音通知，重新加载列表
+                    loadRecordings();
+                }
+            };
+            
+            socket.onclose = function(event) {
+                if (event.wasClean) {
+                    console.log(`WebSocket连接关闭，code=${event.code} reason=${event.reason}`);
+                } else {
+                    console.error('WebSocket连接中断');
+                    // 尝试重新连接
+                    setTimeout(connectWebSocket, 5000);
+                }
+            };
+            
+            socket.onerror = function(error) {
+                console.error('WebSocket错误:', error);
+            };
+        }
+
+        // 添加键盘快捷键
+        document.addEventListener('keydown', function(e) {
+            // 按下Escape键关闭模态框
+            if (e.key === 'Escape') {
+                closeRenameModal();
+            }
+            
+            // 在重命名模态框中按下Enter键确认重命名
+            if (e.key === 'Enter' && document.getElementById('rename-modal').style.display === 'block') {
+                confirmRename();
+            }
+            
+            // 在AI表单中按下Ctrl+Enter提交
+            if (e.key === 'Enter' && e.ctrlKey && document.getElementById('ai-form').style.display === 'block') {
+                document.getElementById('submit-ai').click();
+            }
+        });
+    </script>
+</body>
+</html>
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+        });提交AI处理 (与后端交互)docme.getElemetById('subm-a').ddEventLstnr'click', async function(constuserInput = document.getElementById('user-input').value;cont aResponse = domet.getElementById('ai-response');
+            ons aStatus = dcumet.getElementByIdai-tatus');
+
+            if (!userInut) {
+                alrt('请输入问题或指令');
+                rturn;
+            }
+
+            if (!urrenRecrdingId) {
+                alr(请先选择一个录音文件'    return;}
+
+            显示美观的加载动画
+            aiStatus.innerHTML = `    <iv lass="pls-loadig"></div>
+                <div class="dos-loading">
+                    <div clss="dot"></iv>
+                    <i class="do"></div>
+                    <dv clas="do"></div>
+                </div>
+                AI正在处理中...
+            `;
+            
+            aiRespons.inHTML = `
+                <div lass="oadng-ontainer">
+                    <divclass="wave-loadig">
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                        <div lass="bar"></div>
+                        <div class="bar"></div>
+                        <div class="bar"></div>
+                    </div>
+                    <div class="loading-ext">AI正在分析您的录音内容，请稍候...</dv>
+                </div>
+            `;
+
+            try {
+                const respse = await fetch`/api/rcordings/${currRecordingId}/ai/`,
+                    method: 'POST',   headrs: {
+                        'Cont-Type': 'application/json',
+                    },
+                    body: JSONsinify({ usr_inpu: userInput })
+                });
+
+                nt data = await rponse.json);
+                // 使用akd.js渲染markdow
+              aiRspons.inerHTML = markedparse(da.espons);
+                aiStausinnerHTML = '<i class="fas fa-check-cire"></i> AI处理完成';
+            } catch (error) {
+                cnole.rror'AI处理失败:, error);
+                aiStatusinnerHTML = '<i class="fas fa-exclaatin-cicl"></i> AI处理失败: ' + error.ssage;
+            }
+        });
+
+        // 语音转文字 (与后端交互)
+        asyc fnction convertToText( {
+            if (!currentRecordingIdalert('请先选择一个录音文件');
+            return;
+            }
+
+            const aiResponse = gtElementById('ai-spons');
+            ons aiStatus = dcunt.getEletById('ai-stats;
+
+            // 显示美观的加载动画
+            aiStatusinneHTML = `
+                <div clss="puls-loadig"></div>
+               <div class"dots-loading"
+                   <div class="dot"></div><divclass="dot"></div>
+                 <div class="dot"></div>
+                </div>
+                正在转换语音为文字...
+            `;
+            
+            aiRspoinnerHTML = `
+                <v clas="odig-ctainr"><div class="wave-loading">        <div class="bar"></div>            <div class="bar"></div>                <div class="bar"></div>                <div class="bar"></div>                 <divclass="bar"><div>
+                    <div>
+                    <divclass="loading-text">正在识别语音内容...</div>        </iv>
+            `;
+
+            try {
+                const response = await fetch(`/api/recrdings/${rrRecoringI}/conrt/`);
+                cost daa = awa respons.jso();
+
+                if (data.txt) {
+                    // 将语音转文字结果也用makdown格式显示
+                    cs markdownTxt = `**语音转文字结果:**\n\${data.tex}`;
+                    aiRespnse.innerHTML = mrke.pars(markownText);
+                   aiStats.inerHTML = '<i class="fas fa-check-cirle"></i> 转换完成';
+                } else {
+                    aRespnse.inerHTML = marked.parse'*未能识别到有效文字*';            aiStatus.innerHTML='<iclass="fasfa-info-cirl"></i> 转换完成，但未识别到文字';
+                }
+            } ac (error) {
+                console.error'语音转文字失败:', error    aiStatus.nerHTML = '< class="fas fa-exclamaion-crce"></> 语音转文字失败: ' + error.mss
+            }选择录音进行AI处理FIdRdipr3已选择录音在下方播放录文件 (与后端交互)fcpayC'o-CHTML`<3><i="-p"><>正在播放<3><><or"/$Ph"/wa">您的浏览器不支持音频元素<>pRecording播放sectFAIrobotAI处理bttbuttonbtonbutton

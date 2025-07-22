@@ -32,6 +32,8 @@ ALLOWED_HOSTS = ['*'] # 允许全部IP访问项目
 # Application definition
 
 INSTALLED_APPS = [
+    "daphne",
+    'channels',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -39,9 +41,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'app01.apps.App01Config',
-    'channels',
+
     'corsheaders',
-    "daphne",
+
 ]
 
 MIDDLEWARE = [
@@ -49,7 +51,7 @@ MIDDLEWARE = [
     'django.contrib.sessions.middleware.SessionMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
-    #'django.middleware.csrf.CsrfViewMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
@@ -72,7 +74,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'luyinji.wsgi.application'
+# WSGI_APPLICATION = 'luyinji.wsgi.application'
 
 
 # Database
@@ -83,10 +85,13 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
         'NAME': 'lyj',
-        'USER':'root',
-        'PASSWORD':'',
-        'HOST':"127.0.0.1",
-        'PORT':"3306",
+        'USER': 'root',
+        'PASSWORD': '',
+        'HOST': 'localhost',
+        'PORT': '3306',
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+        },
     }
 }
 
@@ -131,7 +136,7 @@ STATIC_URL = 'static/'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-ASGI_APPLICATION = 'luyinji.routing.application'
+ASGI_APPLICATION = 'luyinji.asgi.application'
 
 CHANNEL_LAYERS = {
     "default": {
@@ -143,11 +148,14 @@ CHANNEL_LAYERS = {
 CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_ALL_ORIGINS = True
 CORS_ALLOW_HEADERS = ('*')
-
-# 在文件末尾添加
-VOSK_MODEL_PATH = os.path.join(BASE_DIR, 'app01/ai_models/vosk-small-cn')
+#
+# # 在文件末尾添加
+# VOSK_MODEL_PATH = os.path.join(BASE_DIR, 'app01/ai_models/vosk-small-cn')
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-
 # 智谱AI配置（可选）
 ZHIPUAI_API_KEY = "f47784c60a6c4b11bae688d4a364606c.xPiOsywdhgb3sojb"
+
+# 禁用Daphne的响应缓冲
+ASGI_THREADS = 1  # 重要：确保单线程模式
+DAPHNE_BUFFER_SIZE = 1  # 最小化缓冲

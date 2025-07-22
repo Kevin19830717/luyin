@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API测试页面</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ddd; }
+        button { padding: 10px 15px; margin: 5px; cursor: pointer; }
+        .result { margin-top: 10px; padding: 10px; background: #f5f5f5; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e9; color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>录音机AI助手 - API功能测试</h1>
+    
+    <div class="test-section">
+        <h3>1. 用户认证测试</h3>
+        <button onclick="testAuth()">测试用户认证</button>
+        <div id="auth-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>2. 录音列表测试</h3>
+        <button onclick="testRecordings()">获取录音列表</button>
+        <div id="recordings-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>3. 语音转文字测试</h3>
+        <input type="text" id="recording-id" placeholder="输入录音ID" style="width: 300px; padding: 5px;">
+        <button onclick="testSpeechToText()">测试语音转文字</button>
+        <div id="speech-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>4. AI处理测试</h3>
+        <input type="text" id="ai-input" placeholder="输入AI指令" style="width: 300px; padding: 5px;">
+        <button onclick="testAI()">测试AI处理</button>
+        <div id="ai-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h3>5. 备忘录测试</h3>
+        <textarea id="memo-content" placeholder="输入备忘录内容" style="width: 300px; height: 60px; padding: 5px;"></textarea><br>
+        <button onclick="testMemoSave()">保存备忘录</button>
+        <button onclick="testMemoGet()">获取备忘录</button>
+        <div id="memo-result" class="result"></div>
+    </div>
+
+    <script>
+        function getCSRFToken() {
+            const cookies = document.cookie.split(';');
+            for (let cookie of cookies) {
+                const [name, value] = cookie.trim().split('=');
+                if (name === 'csrftoken') {
+                    return value;
+                }
+            }
+            return document.querySelector('[name=csrfmiddlewaretoken]')?.value || '';
+        }
+
+        async function testAuth() {
+            const resultDiv = document.getElementById('auth-result');
+            try {
+                const response = await fetch('/api/user-info/');
+                const data = await response.json();
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `认证成功: ${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `认证失败: ${error.message}`;
+            }
+        }
+
+        async function testRecordings() {
+            const resultDiv = document.getElementById('recordings-result');
+            try {
+                const response = await fetch('/api/recordings/');
+                const data = await response.json();
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `录音列表: ${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `获取失败: ${error.message}`;
+            }
+        }
+
+        async function testSpeechToText() {
+            const recordingId = document.getElementById('recording-id').value;
+            const resultDiv = document.getElementById('speech-result');
+            
+            if (!recordingId) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = '请输入录音ID';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/recordings/${recordingId}/convert/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCSRFToken()
+                    }
+                });
+                const data = await response.json();
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `语音转文字结果: ${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `转换失败: ${error.message}`;
+            }
+        }
+
+        async function testAI() {
+            const recordingId = document.getElementById('recording-id').value;
+            const aiInput = document.getElementById('ai-input').value;
+            const resultDiv = document.getElementById('ai-result');
+            
+            if (!recordingId || !aiInput) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = '请输入录音ID和AI指令';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/recordings/${recordingId}/ai/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCSRFToken()
+                    },
+                    body: JSON.stringify({ user_input: aiInput })
+                });
+                const data = await response.json();
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `AI处理结果: ${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `AI处理失败: ${error.message}`;
+            }
+        }
+
+        async function testMemoSave() {
+            const recordingId = document.getElementById('recording-id').value;
+            const memoContent = document.getElementById('memo-content').value;
+            const resultDiv = document.getElementById('memo-result');
+            
+            if (!recordingId || !memoContent) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = '请输入录音ID和备忘录内容';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/recordings/${recordingId}/memo/save/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': getCSRFToken()
+                    },
+                    body: JSON.stringify({ content: memoContent })
+                });
+                const data = await response.json();
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `备忘录保存结果: ${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `保存失败: ${error.message}`;
+            }
+        }
+
+        async function testMemoGet() {
+            const recordingId = document.getElementById('recording-id').value;
+            const resultDiv = document.getElementById('memo-result');
+            
+            if (!recordingId) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = '请输入录音ID';
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/recordings/${recordingId}/memo/`);
+                const data = await response.json();
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = `备忘录获取结果: ${JSON.stringify(data, null, 2)}`;
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `获取失败: ${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html>

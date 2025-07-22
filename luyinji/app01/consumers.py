@@ -12,11 +12,11 @@ class RecordingConsumer(AsyncWebsocketConsumer):
     async def disconnect(self, close_code):
         await self.channel_layer.group_discard("recordings", self.channel_name)
 
-    async def recording_update(self, event):
-        """推送录音更新事件"""
+    async def notification(self, event):
+        """仅推送事件类型"""
         await self.send(text_data=json.dumps({
-            'type': 'recording.update',
-            'data': event['data']
+            'type': 'file_changed',
+            'event': event['event']
         }))
 
     async def recording_delete(self, event):
