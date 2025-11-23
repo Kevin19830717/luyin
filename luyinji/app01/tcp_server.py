@@ -29,6 +29,7 @@ class ESP32TCPServer:
         # 初始化服务
         self.ai_service = AIService()
         self.audio_service = AudioService()
+        print("AudioService初始化完成")
 
         if host and port:
             logger.info(f"ESP32 TCP服务器初始化完成: {host}:{port}")
@@ -134,15 +135,29 @@ class ESP32TCPServer:
         """处理客户端连接"""
         self.clients[client_id] = client_socket
 
+        # 设置客户端socket超时时间
+        client_socket.settimeout(30.0)  # 30秒超时
+
         try:
             while self.running:
                 # 接收消息头 (4字节长度 + 1字节类型)
-                header = client_socket.recv(5)
-                if not header or len(header) != 5:
+                print(f"等待接收消息头，客户端: {client_id}")
+                try:
+                    header = client_socket.recv(5)
+                    print(f"接收到原始数据: {header.hex() if header else 'None'}")
+                    if not header or len(header) != 5:
+                        print(f"消息头接收失败或不完整，客户端: {client_id}")
+                        break
+                except socket.timeout:
+                    print(f"接收消息头超时，客户端: {client_id}")
+                    continue
+                except Exception as e:
+                    print(f"接收消息头出错: {e}，客户端: {client_id}")
                     break
 
                 msg_length = struct.unpack('>I', header[:4])[0]
                 msg_type = header[4]
+                print(f"收到消息头，类型: {msg_type}, 长度: {msg_length}, 客户端: {client_id}")
 
                 # 接收消息体
                 if msg_length > 0:
@@ -150,14 +165,21 @@ class ESP32TCPServer:
                     while len(data) < msg_length:
                         chunk = client_socket.recv(min(4096, msg_length - len(data)))
                         if not chunk:
+                            print(f"消息体接收中断，客户端: {client_id}")
                             break
                         data += chunk
+                        print(f"收到数据块，大小: {len(chunk)}, 总计: {len(data)}/{msg_length}")
 
                     if len(data) != msg_length:
+                        print(f"消息体接收不完整，期望: {msg_length}, 实际: {len(data)}, 客户端: {client_id}")
                         break
 
+                    print(f"消息体接收完成，开始处理消息")
                     # 处理消息
                     self._process_message(client_socket, client_id, msg_type, data)
+                else:
+                    print(f"收到空消息，类型: {msg_type}, 客户端: {client_id}")
+                    self._process_message(client_socket, client_id, msg_type, b'')
 
         except Exception as e:
             logger.error(f"处理客户端 {client_id} 时出错: {e}")
@@ -173,23 +195,29 @@ class ESP32TCPServer:
 
     def _process_message(self, client_socket, client_id, msg_type, data):
         """处理接收到的消息"""
+        print(f"收到消息，类型: {msg_type}, 数据长度: {len(data)}, 客户端: {client_id}")
         try:
             if msg_type == 1:  # 注册设备
+                print(f"调用_handle_device_registration，客户端: {client_id}")
                 self._handle_device_registration(client_socket, client_id, data)
             elif msg_type == 2:  # 音频数据 (OPUS)
+                print(f"调用_handle_audio_data，客户端: {client_id}")
                 self._handle_audio_data(client_socket, client_id, data)
             elif msg_type == 3:  # 纯文字消息
+                print(f"调用_handle_text_message，客户端: {client_id}")
                 self._handle_text_message(client_socket, client_id, data)
             elif msg_type == 4:  # 心跳
+                print(f"调用_handle_heartbeat，客户端: {client_id}")
                 self._handle_heartbeat(client_socket, client_id, data)
             else:
                 print(f"未知消息类型: {msg_type} 来自客户端: {client_id}")
                 logger.warning(f"未知消息类型: {msg_type}")
 
         except Exception as e:
-            print(f"处理消息失败: {str(e)} 来自客户端: {client_id}")
+            error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
+            print(f"处理消息失败: {error_msg} 来自客户端: {client_id}")
             logger.error(f"处理消息失败: {e}")
-            self._send_error_response(client_socket, f"处理失败: {str(e)}")
+            self._send_error_response(client_socket, f"处理失败: {error_msg}")
 
     def _handle_device_registration(self, client_socket, client_id, data):
         """处理设备注册"""
@@ -248,6 +276,7 @@ class ESP32TCPServer:
 
     def _handle_audio_data(self, client_socket, client_id, data):
         """处理音频数据 (OPUS格式)"""
+        print(f"开始处理音频数据，客户端: {client_id}")
         try:
             # 解析音频数据头 (采样率4字节 + 通道数4字节 + 格式长度1字节)
             sample_rate = struct.unpack('>I', data[:4])[0]
@@ -270,26 +299,32 @@ class ESP32TCPServer:
             self.file_counter += 1
             file_id = self.file_counter
 
-            # 准备保存路径
-            desktop_path = r"C:\Users\Kevin\Desktop"
-            wav_filename = f"esp测试文件{file_id}.wav"
-            wav_filepath = os.path.join(desktop_path, wav_filename)
+            # 设置保存路径和文件名
+            received_files_dir = os.path.join(os.path.dirname(__file__), '..', '..', 'received_files')
+            received_files_dir = os.path.abspath(received_files_dir)  # 转换为绝对路径
+            os.makedirs(received_files_dir, exist_ok=True)
+            wav_filename = f"对话测试文件{file_id}.wav"
+            wav_filepath = os.path.join(received_files_dir, wav_filename)
 
+            print(f"保存目录: {received_files_dir}")
+            print(f"目录是否存在: {os.path.exists(received_files_dir)}")
             print(f"准备保存WAV文件: {wav_filepath}")
 
             # 处理OPUS数据并保存为WAV文件
+            print(f"开始调用audio_service.process_opus_stream_and_save...")
             text = self.audio_service.process_opus_stream_and_save(
                 opus_data,
                 sample_rate=sample_rate,
                 output_path=wav_filepath
             )
+            print(f"audio_service处理完成，返回文字: '{text}'")
 
             print(f"WAV文件保存成功: {wav_filepath}")
             if os.path.exists(wav_filepath):
                 file_size = os.path.getsize(wav_filepath)
                 print(f"文件大小: {file_size} bytes")
             else:
-                print("文件保存失败!")
+                print(f"文件保存失败! 检查路径: {wav_filepath}")
 
             print(f"语音转文字结果: '{text}'")
             print("=" * 50)
@@ -303,11 +338,14 @@ class ESP32TCPServer:
                 'timestamp': time.time()
             }
             self._send_response(client_socket, 2, response)
+            print(f"音频处理完成，发送响应，客户端: {client_id}")
 
         except Exception as e:
-            print(f"OPUS处理失败: {str(e)} 来自客户端: {client_id}")
+            error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
+            print(f"OPUS处理失败 来自客户端: {client_id}")
+            print(f"错误详情: {error_msg}")
             logger.error(f"音频数据处理失败: {e}")
-            self._send_error_response(client_socket, f"OPUS处理失败: {str(e)}")
+            self._send_error_response(client_socket, f"OPUS处理失败: {error_msg}")
 
     def _handle_chat_request(self, client_socket, client_id, data):
         """处理聊天请求"""
@@ -365,7 +403,9 @@ class ESP32TCPServer:
     def _send_response(self, client_socket, msg_type, response_data):
         """发送响应消息"""
         try:
-            json_data = json.dumps(response_data, ensure_ascii=False).encode('utf-8')
+            # 简单的方法：直接转换为ASCII安全的字符串
+            json_str = json.dumps(response_data, ensure_ascii=True)
+            json_data = json_str.encode('utf-8')
             length = len(json_data)
 
             # 发送消息头 (4字节长度 + 1字节类型)
@@ -377,9 +417,11 @@ class ESP32TCPServer:
 
     def _send_error_response(self, client_socket, error_msg):
         """发送错误响应"""
+        # 确保错误消息是ASCII安全的
+        safe_msg = str(error_msg).encode('utf-8').decode('utf-8', errors='ignore')
         response = {
             'type': 'error',
-            'message': error_msg,
+            'message': safe_msg,
             'timestamp': time.time()
         }
         self._send_response(client_socket, 255, response)

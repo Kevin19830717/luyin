@@ -114,11 +114,13 @@ class AudioService:
                 # 但目前我们使用ffmpeg作为主要方法，因为更稳定
                 return self._process_opus_with_ffmpeg(opus_data, sample_rate)
             except Exception as opus_error:
-                print(f"opuslib解码失败，使用ffmpeg: {opus_error}")
+                error_msg = str(opus_error).encode('utf-8').decode('utf-8', errors='ignore')
+                print(f"opuslib解码失败，使用ffmpeg: {error_msg}")
                 return self._process_opus_with_ffmpeg(opus_data, sample_rate)
 
         except Exception as e:
-            print(f"OPUS流处理错误: {e}")
+            error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
+            print(f"OPUS流处理错误: {error_msg}")
             return ""
 
     def _process_opus_with_ffmpeg(self, opus_data, sample_rate=16000):
@@ -190,8 +192,12 @@ class AudioService:
         """使用ffmpeg将OPUS转换为WAV"""
         try:
             wav_path = opus_path.replace('.opus', '.wav')
+            # 获取项目根目录
+            current_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
+            ffmpeg_path = os.path.join(current_dir, 'ffmpeg-master-latest-win64-gpl-shared', 'bin', 'ffmpeg.exe')
+
             ffmpeg_cmd = [
-                'ffmpeg/ffmpeg.exe' if os.name == 'nt' else 'ffmpeg',
+                ffmpeg_path,
                 '-i', opus_path,
                 '-ar', str(sample_rate),
                 '-ac', '1',  # 单声道
@@ -240,7 +246,7 @@ class AudioService:
             识别出的文字内容
         """
         try:
-            print("🔄 开始OPUS解码流程...")
+            print("开始OPUS解码流程...")
 
             # 创建临时OPUS文件
             with tempfile.NamedTemporaryFile(suffix='.opus', delete=False) as temp_opus:
@@ -248,38 +254,39 @@ class AudioService:
                 temp_opus_path = temp_opus.name
 
             try:
-                print(f"📝 创建临时OPUS文件: {temp_opus_path}")
+                print(f"创建临时OPUS文件: {temp_opus_path}")
 
                 # 使用ffmpeg将OPUS转换为WAV
                 wav_path = self._convert_opus_to_wav(temp_opus_path, sample_rate)
                 if wav_path and os.path.exists(wav_path):
-                    print(f"✅ OPUS解码为WAV成功: {wav_path}")
+                    print(f"OPUS解码为WAV成功: {wav_path}")
 
                     # 如果指定了输出路径，复制文件到指定位置
                     if output_path:
                         import shutil
                         shutil.copy2(wav_path, output_path)
-                        print(f"✅ 文件已保存到指定位置: {output_path}")
+                        print(f"文件已保存到指定位置: {output_path}")
                         # 清理临时WAV文件
                         os.remove(wav_path)
                         wav_path = output_path
 
                     # 进行语音转文字
-                    print("🎯 开始语音转文字...")
+                    print("开始语音转文字...")
                     text = self.convert_to_text(wav_path)
-                    print(f"📝 语音转文字完成: '{text}'")
+                    print(f"语音转文字完成: '{text}'")
 
                     return text
                 else:
-                    print("❌ OPUS解码失败")
+                    print("OPUS解码失败")
                     return ""
 
             finally:
                 # 清理临时OPUS文件
                 if os.path.exists(temp_opus_path):
                     os.remove(temp_opus_path)
-                    print(f"🧹 清理临时OPUS文件: {temp_opus_path}")
+                    print(f"清理临时OPUS文件: {temp_opus_path}")
 
         except Exception as e:
-            print(f"❌ OPUS流处理和保存错误: {e}")
+            error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
+            print(f"OPUS流处理和保存错误: {error_msg}")
             return ""
