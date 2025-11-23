@@ -88,10 +88,72 @@
         }
 
         .main-content {
-            display: grid;
-            grid-template-columns: 1fr 400px;
-            gap: 30px;
-            align-items: start;
+            display: flex;
+            height: calc(100vh - 200px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recordings-panel {
+            width: 100%;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(0);
+            z-index: 2;
+        }
+
+        .recordings-panel.hidden {
+            transform: translateX(-100%);
+        }
+
+        .ai-panel {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(100%);
+            z-index: 3;
+        }
+
+        .ai-panel.visible {
+            transform: translateX(0);
+        }
+
+        .ai-panel .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .back-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+            transition: all var(--transition-speed) ease;
+            z-index: 10;
+        }
+
+        .back-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        }
+
+        .back-button:active {
+            transform: scale(0.95);
         }
 
         .card {
@@ -159,6 +221,7 @@
             transition: all var(--transition-speed) ease;
             position: relative;
             overflow: hidden;
+            cursor: pointer;
         }
 
         .recording-item::before {
@@ -173,14 +236,22 @@
             transition: opacity var(--transition-speed) ease;
         }
 
-        .recording-item:hover {
+        .recording-info {
+            cursor: pointer;
+        }
+
+        .recording-item.info-hover::before {
+            opacity: 1;
+        }
+
+        .recording-item.info-hover {
             background: linear-gradient(135deg, rgba(106, 17, 203, 0.1), rgba(37, 117, 252, 0.1));
             transform: translateY(-3px);
             box-shadow: 0 8px 25px rgba(106, 17, 203, 0.15);
         }
 
-        .recording-item:hover::before {
-            opacity: 1;
+        .recording-item.info-hover .recording-actions {
+            opacity: 0.3;
         }
 
         .recording-info {
@@ -745,17 +816,14 @@
 
         /* 响应式设计 */
         @media (max-width: 1024px) {
-            .main-content {
-                grid-template-columns: 1fr;
-                gap: 30px;
-            }
-
-            .ai-interaction {
-                position: static;
-            }
-            
             h1 {
                 font-size: 2.5rem;
+            }
+            
+            .back-button {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
             }
         }
 
@@ -786,7 +854,7 @@
             
             .recording-actions {
                 display: grid;
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: 1fr 1fr 1fr;
                 gap: 10px;
             }
             
@@ -794,6 +862,18 @@
                 position: static;
                 margin-bottom: 20px;
                 justify-content: center;
+            }
+            
+            .back-button {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .main-content {
+                height: calc(100vh - 150px);
             }
         }
     </style>
@@ -813,31 +893,40 @@
         </header>
 
         <div class="main-content">
-            <div class="card">
-                <h2><i class="fas fa-microphone"></i> 录音文件列表</h2>
-                <div class="recordings-list" id="recordings-container">
-                    <!-- 录音文件列表将通过JavaScript动态加载 -->
-                    <div class="empty-state">
-                        <i class="fas fa-spinner loading"></i>
-                        <p>正在加载录音文件...</p>
+            <!-- 录音文件面板 -->
+            <div class="recordings-panel" id="recordings-panel">
+                <div class="card">
+                    <h2><i class="fas fa-microphone"></i> 录音文件列表</h2>
+                    <div class="recordings-list" id="recordings-container">
+                        <!-- 录音文件列表将通过JavaScript动态加载 -->
+                        <div class="empty-state">
+                            <i class="fas fa-spinner loading"></i>
+                            <p>正在加载录音文件...</p>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <div class="card ai-interaction">
-                <h2><i class="fas fa-robot"></i> AI交互</h2>
-                <div id="audio-player-container">
-                    <p><i class="fas fa-info-circle"></i> 请从列表中选择一个录音文件</p>
-                </div>
-
-                <div id="ai-form" style="display: none;">
-                    <textarea id="user-input" placeholder="输入您的问题或指令..."></textarea>
-                    <div style="display: flex; justify-content: space-between; gap: 10px;">
-                        <button id="convert-text" onclick="convertToText()"><i class="fas fa-language"></i> 语音转文字</button>
-                        <button id="submit-ai"><i class="fas fa-paper-plane"></i> 提交给AI处理</button>
+            <!-- AI交互面板 -->
+            <div class="ai-panel" id="ai-panel">
+                <div class="card ai-interaction">
+                    <button class="back-button" onclick="hideAIPanel()" title="返回录音列表">
+                        <i class="fas fa-arrow-left"></i>
+                    </button>
+                    <h2><i class="fas fa-robot"></i> AI交互</h2>
+                    <div id="audio-player-container">
+                        <p><i class="fas fa-info-circle"></i> 请从列表中选择一个录音文件</p>
                     </div>
-                    <div class="ai-response" id="ai-response"></div>
-                    <div class="status" id="ai-status"><i class="fas fa-circle-info"></i> 等待操作</div>
+
+                    <div id="ai-form" style="display: block;">
+                        <textarea id="user-input" placeholder="输入您的问题或指令..."></textarea>
+                        <div style="display: flex; justify-content: space-between; gap: 10px;">
+                            <button id="convert-text" onclick="convertToText()"><i class="fas fa-language"></i> 语音转文字</button>
+                            <button id="submit-ai"><i class="fas fa-paper-plane"></i> 提交给AI处理</button>
+                        </div>
+                        <div class="ai-response" id="ai-response"></div>
+                        <div class="status" id="ai-status"><i class="fas fa-circle-info"></i> 等待操作</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -955,17 +1044,26 @@
                     const item = document.createElement('div');
                     item.className = 'recording-item';
                     item.innerHTML = `
-                        <div class="recording-info">
+                        <div class="recording-info" onclick="selectForAI('${recording.id}')">
                             <div class="recording-name">${recording.name}</div>
                             <div class="recording-duration"><i class="fas fa-clock"></i> ${recording.duration}</div>
                         </div>
                         <div class="recording-actions">
                             <button onclick="playRecording('${recording.id}', '${recording.file_path}')"><i class="fas fa-play"></i> 播放</button>
-                            <button onclick="selectForAI('${recording.id}')"><i class="fas fa-robot"></i> AI处理</button>
                             <button onclick="showRenameModal('${recording.id}', '${recording.name}')"><i class="fas fa-edit"></i> 重命名</button>
                             <button onclick="deleteRecording('${recording.id}')"><i class="fas fa-trash"></i> 删除</button>
                         </div>
                     `;
+                    
+                    // 添加悬停事件监听器
+                    const recordingInfo = item.querySelector('.recording-info');
+                    recordingInfo.addEventListener('mouseenter', () => {
+                        item.classList.add('info-hover');
+                    });
+                    recordingInfo.addEventListener('mouseleave', () => {
+                        item.classList.remove('info-hover');
+                    });
+                    
                     container.appendChild(item);
                 });
             } catch (error) {
@@ -1069,12 +1167,46 @@
         // 选择录音进行AI处理
         function selectForAI(id) {
             currentRecordingId = id;
-            document.getElementById('ai-form').style.display = 'block';
+            
+            // 显示AI面板，隐藏录音列表面板
+            showAIPanel();
+            
             document.getElementById('audio-player-container').innerHTML = `
                 <h3><i class="fas fa-check-circle"></i> 已选择录音</h3>
                 <p>请在下方输入您的问题或指令</p>
             `;
-            document.getElementById('user-input').focus();
+            
+            // 延迟聚焦，等待动画完成
+            setTimeout(() => {
+                document.getElementById('user-input').focus();
+            }, 500);
+        }
+        
+        // 显示AI面板
+        function showAIPanel() {
+            const recordingsPanel = document.getElementById('recordings-panel');
+            const aiPanel = document.getElementById('ai-panel');
+            
+            recordingsPanel.classList.add('hidden');
+            aiPanel.classList.add('visible');
+        }
+        
+        // 隐藏AI面板，返回录音列表
+        function hideAIPanel() {
+            const recordingsPanel = document.getElementById('recordings-panel');
+            const aiPanel = document.getElementById('ai-panel');
+            
+            recordingsPanel.classList.remove('hidden');
+            aiPanel.classList.remove('visible');
+            
+            // 重置AI交互状态
+            currentRecordingId = null;
+            document.getElementById('audio-player-container').innerHTML = `
+                <p><i class="fas fa-info-circle"></i> 请从列表中选择一个录音文件</p>
+            `;
+            document.getElementById('user-input').value = '';
+            document.getElementById('ai-response').innerHTML = '';
+            document.getElementById('ai-status').innerHTML = '<i class="fas fa-circle-info"></i> 等待操作';
         }
 
         // 提交AI处理 (与后端交互)

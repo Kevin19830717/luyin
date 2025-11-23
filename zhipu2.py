@@ -18,7 +18,4 @@ def streaming_output():
         print(chunk.choices[0].delta.content,end='')
 
 if __name__ == "__main__":
-    tts=yinpinshibie.Edge_TTS()
-    put=asyncio.run(tts.test_to_speech("你好","test.mp3"))
-    os.system(f" start{put}")
     streaming_output()

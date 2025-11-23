@@ -6,7 +6,7 @@ import whisper
 model = whisper.load_model("base")
 
 # 音频文件的绝对路径
-audio_path = Path(r"C:\Users\Kevin\Desktop\srkl.wav")
+audio_path = Path(r"C:\\Users\\Kevin\\Desktop\\_844.wav")
 
 if audio_path.exists():
     print("文件存在")

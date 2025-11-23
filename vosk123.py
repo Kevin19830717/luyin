@@ -6,7 +6,7 @@ import wave
 a1 = Model('vosk-model-small-cn-0.22')
 
 # 打开音频文件
-a2 = wave.open("C:\\Users\\Kevin\\Desktop\\srkl.wav", "rb")
+a2 = wave.open("C:\\Users\\Kevin\\Desktop\\_842.wav", "rb")
 
 # 创建识别器
 a3 = KaldiRecognizer(a1, a2.getframerate())

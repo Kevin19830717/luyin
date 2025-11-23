@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>智谱AI聊天助手 (SSE版)</title>
+    <title>田俊涛高考志愿专业资讯AI助手（吊打豆包版）</title>
     <style>
         :root {
             --primary-color: #4361ee;
@@ -42,6 +42,7 @@
         h1 {
             color: var(--primary-color);
             margin-bottom: 10px;
+            font-size: 1.8rem;
         }
 
         .subtitle {
@@ -201,7 +202,7 @@
 </head>
 <body>
     <header>
-        <h1>智谱AI聊天助手</h1>
+        <h1>田俊涛高考志愿专业资讯AI助手（吊打豆包版）</h1>
         <p class="subtitle">基于Server-Sent Events的流式对话</p>
     </header>
 
@@ -210,7 +211,7 @@
             <!-- 初始欢迎消息 -->
             <div class="message message-ai">
                 <div class="bubble ai-bubble">
-                    您好！我是智谱AI助手，请问有什么可以帮您？
+                    您好！我是田俊涛高考志愿专业资讯AI助手，请问有什么可以帮您？
                 </div>
                 <div class="message-meta">AI助手 · 刚刚</div>
             </div>
@@ -272,8 +273,10 @@
             // 如果还是打字指示器，替换为内容
             if (streamingBubble.querySelector('.typing-indicator')) {
                 streamingBubble.innerHTML = '';
+                streamingBubble.textContent = ''; // 确保清空内容
             }
 
+            // 真正的流式追加，逐字符显示
             streamingBubble.textContent += content;
             chatHistory.scrollTop = chatHistory.scrollHeight;
         }
@@ -323,6 +326,14 @@
                 // 更新消息
                 if (data.message) {
                     updateStreamingMessage(data.message);
+                }
+
+                // 检查是否完成
+                if (data.finished) {
+                    eventSource.close();
+                    isWaitingResponse = false;
+                    sendButton.disabled = false;
+                    completeStreamingMessage();
                 }
             };
 
