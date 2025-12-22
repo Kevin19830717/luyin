@@ -4,6 +4,7 @@ import wave
 import struct
 import tempfile
 import subprocess
+import shutil
 from pathlib import Path
 import numpy as np
 import whisper
@@ -26,10 +27,45 @@ except Exception as e:
 
 class AudioService:
     _model = None
+    _ffmpeg_ready = False
+    _ffmpeg_exe = None
+
+    @classmethod
+    def _resolve_ffmpeg_exe(cls):
+        if cls._ffmpeg_exe:
+            return cls._ffmpeg_exe
+
+        current_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
+        candidates = [
+            os.path.join(current_dir, 'ffmpeg-master-latest-win64-gpl-shared', 'bin', 'ffmpeg.exe'),
+            os.path.join(current_dir, 'luyin_tmp', 'ffmpeg-master-latest-win64-gpl-shared', 'bin', 'ffmpeg.exe'),
+        ]
+        for p in candidates:
+            if os.path.exists(p):
+                cls._ffmpeg_exe = p
+                return cls._ffmpeg_exe
+
+        return None
+
+    @classmethod
+    def _ensure_ffmpeg(cls):
+        if cls._ffmpeg_ready:
+            return
+        if shutil.which("ffmpeg") is not None:
+            cls._ffmpeg_ready = True
+            return
+
+        ffmpeg_exe = cls._resolve_ffmpeg_exe()
+        if ffmpeg_exe:
+            ffmpeg_dir = os.path.dirname(ffmpeg_exe)
+            os.environ["PATH"] = ffmpeg_dir + os.pathsep + os.environ.get("PATH", "")
+
+        cls._ffmpeg_ready = True
 
     @classmethod
     def get_model(cls):
         if cls._model is None:
+            cls._ensure_ffmpeg()
             # 加载 Whisper 模型（基础版）
             cls._model = whisper.load_model("base")
         return cls._model
@@ -54,6 +90,7 @@ class AudioService:
             raise FileNotFoundError(f"音频文件不存在: {audio_path}")
 
         try:
+            self._ensure_ffmpeg()
             model = self.get_model()
             # 使用 Whisper 进行语音识别，指定简体中文
             result = model.transcribe(audio_path, fp16=False, language="zh")
@@ -192,9 +229,8 @@ class AudioService:
         """使用ffmpeg将OPUS转换为WAV"""
         try:
             wav_path = opus_path.replace('.opus', '.wav')
-            # 获取项目根目录
-            current_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__))))
-            ffmpeg_path = os.path.join(current_dir, 'ffmpeg-master-latest-win64-gpl-shared', 'bin', 'ffmpeg.exe')
+            self._ensure_ffmpeg()
+            ffmpeg_path = self._resolve_ffmpeg_exe() or "ffmpeg"
 
             ffmpeg_cmd = [
                 ffmpeg_path,

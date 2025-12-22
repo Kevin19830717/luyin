@@ -7,7 +7,25 @@ import ssl
 from urllib.parse import urlencode
 
 from django.conf import settings
-import websocket
+try:
+    import websocket as _ws_client
+except Exception:
+    _ws_client = None
+
+try:
+    from websocket._exceptions import WebSocketConnectionClosedException as _WsConnClosed
+except Exception:
+    _WsConnClosed = None
+
+try:
+    from websockets.sync.client import connect as _ws_sync_connect
+except Exception:
+    _ws_sync_connect = None
+
+try:
+    from websockets.exceptions import ConnectionClosed as _WsSyncClosed
+except Exception:
+    _WsSyncClosed = None
 
 
 class _SparkDelta:
@@ -36,7 +54,7 @@ class AIService:
         self.domain = getattr(settings, "SPARK_DOMAIN", "general")
 
     def _create_signed_url(self):
-        date = datetime.datetime.utcnow().strftime("%a, %d %b %Y %H:%M:%S GMT")
+        date = datetime.datetime.now(datetime.UTC).strftime("%a, %d %b %Y %H:%M:%S GMT")
         signature_origin = "host: {0}\n".format(self.host)
         signature_origin += "date: {0}\n".format(date)
         signature_origin += "GET {0} HTTP/1.1".format(self.path)
@@ -64,65 +82,99 @@ class AIService:
 
     def _spark_stream(self, messages):
         url = self._create_signed_url()
-        ws = websocket.create_connection(
+        req = {
+            "header": {
+                "app_id": self.app_id,
+                "uid": "luyinji",
+            },
+            "parameter": {
+                "chat": {
+                    "domain": self.domain,
+                    "temperature": 0.5,
+                    "max_tokens": 2048,
+                }
+            },
+            "payload": {
+                "message": {
+                    "text": messages,
+                }
+            },
+        }
+
+        if _ws_sync_connect is not None:
+            ssl_context = ssl.create_default_context()
+            with _ws_sync_connect(url, ssl=ssl_context, open_timeout=20) as ws:
+                ws.send(json.dumps(req, ensure_ascii=False))
+                while True:
+                    try:
+                        result = ws.recv()
+                    except Exception as e:
+                        if _WsSyncClosed is not None and isinstance(e, _WsSyncClosed):
+                            if getattr(e, "code", None) == 1000:
+                                break
+                            break
+                        msg = str(e)
+                        if "close this ws conn" in msg:
+                            break
+                        raise
+                    if not result:
+                        break
+                    yield from self._parse_spark_result(result)
+            return
+
+        if _ws_client is None or not hasattr(_ws_client, "create_connection"):
+            raise RuntimeError("No WebSocket client available for Spark API")
+
+        ws = _ws_client.create_connection(
             url,
             sslopt={"cert_reqs": ssl.CERT_REQUIRED},
+            timeout=20,
         )
         try:
-            req = {
-                "header": {
-                    "app_id": self.app_id,
-                    "uid": "luyinji",
-                },
-                "parameter": {
-                    "chat": {
-                        "domain": self.domain,
-                        "temperature": 0.5,
-                        "max_tokens": 2048,
-                    }
-                },
-                "payload": {
-                    "message": {
-                        "text": messages,
-                    }
-                },
-            }
-            ws.send(json.dumps(req))
-
+            ws.send(json.dumps(req, ensure_ascii=False))
             while True:
-                result = ws.recv()
+                try:
+                    result = ws.recv()
+                except Exception as e:
+                    if _WsConnClosed is not None and isinstance(e, _WsConnClosed):
+                        break
+                    msg = str(e)
+                    if "close this ws conn" in msg or "Connection is already closed" in msg:
+                        break
+                    raise
                 if not result:
                     break
-
-                data = json.loads(result)
-                header = data.get("header", {})
-                code = header.get("code", 0)
-                if code != 0:
-                    message = header.get("message", "")
-                    raise RuntimeError("Spark error {0}: {1}".format(code, message))
-
-                status = header.get("status")
-                payload = data.get("payload", {})
-                choices = payload.get("choices", {})
-                texts = choices.get("text", [])
-
-                content = ""
-                for item in texts:
-                    content += item.get("content", "")
-
-                finish_reason = "stop" if status == 2 else None
-
-                if content:
-                    yield _SparkChunk(content, finish_reason)
-
-                if status == 2:
-                    break
+                yield from self._parse_spark_result(result)
         finally:
             try:
                 ws.close()
             except Exception:
                 pass
 
+    def _parse_spark_result(self, result):
+        data = json.loads(result)
+        header = data.get("header", {})
+        code = header.get("code", 0)
+        if code != 0:
+            message = header.get("message", "")
+            raise RuntimeError("Spark error {0}: {1}".format(code, message))
+
+        status = header.get("status")
+        payload = data.get("payload", {})
+        choices = payload.get("choices", {})
+        texts = choices.get("text", [])
+
+        content = ""
+        for item in texts:
+            content += item.get("content", "")
+
+        finish_reason = "stop" if status == 2 else None
+
+        if content:
+            yield _SparkChunk(content, finish_reason)
+
+        if status == 2:
+            return
     def generate_stream_response(self, text):
         """
         生成流式AI响应
@@ -135,19 +187,19 @@ class AIService:
         """
         print("\n[AI请求] 用户输入: {0}".format(text))
 
-        content = (
-            "你现在是一个中文对话机器人，需要和用户进行自然流畅的中文对话。"
-            "直接用简洁自然的中文回答用户下面这段话，不要解释你是什么模型，"
-            "不要添加多余的客套话或格式，只给出回答本身。\n"
-            "用户输入：{0}\n"
-            "回答：".format(text)
-        )
-
         messages = [
             {
+                "role": "system",
+                "content": (
+                    "你现在是一个中文对话机器人，需要和用户进行自然流畅的中文对话。"
+                    "直接用简洁自然的中文回答用户的话，不要解释你是什么模型，"
+                    "不要添加多余的客套话或格式，只输出回答本身。"
+                ),
+            },
+            {
                 "role": "user",
-                "content": content,
-            }
+                "content": text,
+            },
         ]
         return self._spark_stream(messages)
 
@@ -178,19 +230,19 @@ class AIService:
         """生成通用聊天的流式AI响应"""
         print("\n[聊天请求] 用户输入: {0}".format(message))
 
-        content = (
-            "你现在是一个中文对话机器人，需要和用户进行自然流畅的中文对话。"
-            "直接用简洁自然的中文回答用户下面这段话，不要解释你是什么模型，"
-            "不要添加多余的客套话或格式，只给出回答本身。\n"
-            "用户输入：{0}\n"
-            "回答：".format(message)
-        )
-
         messages = [
             {
+                "role": "system",
+                "content": (
+                    "你现在是一个中文对话机器人，需要和用户进行自然流畅的中文对话。"
+                    "直接用简洁自然的中文回答用户的话，不要解释你是什么模型，"
+                    "不要添加多余的客套话或格式，只输出回答本身。"
+                ),
+            },
+            {
                 "role": "user",
-                "content": content,
-            }
+                "content": message,
+            },
         ]
         return self._spark_stream(messages)
     
@@ -198,19 +250,19 @@ class AIService:
         """生成完整的AI响应"""
         print("\n[AI请求] 用户输入: {0}".format(text))
 
-        content = (
-            "你现在是一个中文对话机器人，需要和用户进行自然流畅的中文对话。"
-            "直接用简洁自然的中文回答用户下面这段话，不要解释你是什么模型，"
-            "不要添加多余的客套话或格式，只给出回答本身。\n"
-            "用户输入：{0}\n"
-            "回答：".format(text)
-        )
-
         messages = [
             {
+                "role": "system",
+                "content": (
+                    "你现在是一个中文对话机器人，需要和用户进行自然流畅的中文对话。"
+                    "直接用简洁自然的中文回答用户的话，不要解释你是什么模型，"
+                    "不要添加多余的客套话或格式，只输出回答本身。"
+                ),
+            },
+            {
                 "role": "user",
-                "content": content,
-            }
+                "content": text,
+            },
         ]
 
         full_response = ""

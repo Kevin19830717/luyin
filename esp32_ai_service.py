@@ -1,180 +1,162 @@
-#!/usr/bin/env python3
-"""
-ESP32 AI语音交互服务
-集成智谱AI用于语音识别和智能回复
-"""
+import asyncio
+import base64
+import datetime
+import hashlib
+import hmac
+import json
+import os
+import ssl
+import sys
+from urllib.parse import urlencode, urlparse
 
-from zai import ZhipuAiClient
-import pyttsx3
-import time
+import websockets
 
-class ESP32AIService:
-    """ESP32项目的AI语音交互服务"""
 
-    def __init__(self, api_key):
-        # 初始化智谱AI客户端
-        self.ai_client = ZhipuAiClient(api_key=api_key)
-        self.model = "glm-4.5-flash"
+SPARKAI_URL = os.getenv("SPARKAI_URL", "wss://spark-api.xf-yun.com/v3.5/chat")
+SPARKAI_APP_ID = os.getenv("SPARKAI_APP_ID", "")
+SPARKAI_API_SECRET = os.getenv("SPARKAI_API_SECRET", "")
+SPARKAI_API_KEY = os.getenv("SPARKAI_API_KEY", "")
+SPARKAI_DOMAIN = os.getenv("SPARKAI_DOMAIN", "generalv3.5")
+SPARKAI_UID = os.getenv("SPARKAI_UID", "esp32-test")
+SPARKAI_PROMPT = os.getenv("SPARKAI_PROMPT", "").strip()
 
-        # 初始化TTS引擎
-        self.tts_engine = self._setup_tts()
 
-        print("[ESP32-AI] 服务初始化完成")
+def _rfc1123_date() -> str:
+    return datetime.datetime.now(datetime.UTC).strftime("%a, %d %b %Y %H:%M:%S GMT")
 
-    def _setup_tts(self):
-        """设置中文TTS"""
-        engine = pyttsx3.init()
 
-        # 设置中文语音
-        voices = engine.getProperty('voices')
-        for voice in voices:
-            if any(keyword in voice.name.lower() for keyword in [
-                'chinese', '中文', 'huihui'
-            ]):
-                engine.setProperty('voice', voice.id)
+def _create_signed_url(ws_url: str, api_key: str, api_secret: str) -> str:
+    parsed = urlparse(ws_url)
+    host = parsed.hostname or ""
+    path = parsed.path or "/"
+    date = _rfc1123_date()
+
+    signature_origin = f"host: {host}\n" f"date: {date}\n" f"GET {path} HTTP/1.1"
+    signature_sha = hmac.new(
+        api_secret.encode("utf-8"),
+        signature_origin.encode("utf-8"),
+        digestmod=hashlib.sha256,
+    ).digest()
+    signature_sha_base64 = base64.b64encode(signature_sha).decode("utf-8")
+
+    authorization_origin = (
+        f'api_key="{api_key}", algorithm="hmac-sha256", '
+        f'headers="host date request-line", signature="{signature_sha_base64}"'
+    )
+    authorization = base64.b64encode(authorization_origin.encode("utf-8")).decode("utf-8")
+
+    query = urlencode({"authorization": authorization, "date": date, "host": host})
+    return f"{ws_url}?{query}"
+
+
+async def spark_test(prompt: str) -> str:
+    signed_url = _create_signed_url(SPARKAI_URL, SPARKAI_API_KEY, SPARKAI_API_SECRET)
+    req = {
+        "header": {"app_id": SPARKAI_APP_ID, "uid": SPARKAI_UID},
+        "parameter": {
+            "chat": {
+                "domain": SPARKAI_DOMAIN,
+                "temperature": 0.5,
+                "max_tokens": 2048,
+            }
+        },
+        "payload": {
+            "message": {
+                "text": [
+                    {"role": "user", "content": prompt},
+                ]
+            }
+        },
+    }
+
+    ssl_context = ssl.create_default_context()
+    output_chunks: list[str] = []
+
+    async with websockets.connect(signed_url, ssl=ssl_context) as ws:
+        await ws.send(json.dumps(req, ensure_ascii=False))
+        while True:
+            msg = await ws.recv()
+            if not msg:
+                break
+            data = json.loads(msg)
+            header = data.get("header", {})
+            code = header.get("code", 0)
+            if code != 0:
+                raise RuntimeError(f"Spark error {code}: {header.get('message', '')}")
+
+            status = header.get("status")
+            payload = data.get("payload", {})
+            choices = payload.get("choices", {})
+            texts = choices.get("text", [])
+            content = "".join(item.get("content", "") for item in texts)
+            if content:
+                sys.stdout.write(content)
+                sys.stdout.flush()
+                output_chunks.append(content)
+            if status == 2:
                 break
 
-        engine.setProperty('rate', 180)
-        engine.setProperty('volume', 0.8)
-        return engine
+    return "".join(output_chunks)
 
-    def process_voice_command(self, voice_text):
-        """处理语音命令并生成回复"""
-        print(f"[ESP32-AI] 收到语音输入: {voice_text}")
 
-        # 生成AI回复
-        ai_response = self._generate_ai_response(voice_text)
+def _require_env():
+    missing = []
+    if not SPARKAI_APP_ID:
+        missing.append("SPARKAI_APP_ID")
+    if not SPARKAI_API_KEY:
+        missing.append("SPARKAI_API_KEY")
+    if not SPARKAI_API_SECRET:
+        missing.append("SPARKAI_API_SECRET")
+    return missing
 
-        # 语音合成并播放
-        self._speak_response(ai_response)
 
-        return ai_response
+def _load_from_django_settings() -> bool:
+    global SPARKAI_APP_ID, SPARKAI_API_KEY, SPARKAI_API_SECRET, SPARKAI_DOMAIN, SPARKAI_URL
 
-    def _generate_ai_response(self, user_input):
-        """使用智谱AI生成智能回复"""
-        try:
-            prompt = f"""你是一个智能语音助手，用户的语音输入是："{user_input}"
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    django_root = os.path.join(base_dir, "luyinji")
+    if not os.path.isdir(django_root):
+        return False
+    if django_root not in sys.path:
+        sys.path.insert(0, django_root)
 
-请生成一个简洁、自然的语音回复。要求：
-1. 回复长度控制在20-50字以内
-2. 语气友好、亲切
-3. 如果是问题，尽量直接回答
-4. 如果是命令，确认执行
-5. 如果是闲聊，保持对话流畅
+    try:
+        from luyinji import settings as dj_settings
+    except Exception:
+        return False
 
-直接回复内容，不要添加其他说明："""
+    if not SPARKAI_APP_ID:
+        SPARKAI_APP_ID = getattr(dj_settings, "SPARK_APP_ID", "") or SPARKAI_APP_ID
+    if not SPARKAI_API_KEY:
+        SPARKAI_API_KEY = getattr(dj_settings, "SPARK_API_KEY", "") or SPARKAI_API_KEY
+    if not SPARKAI_API_SECRET:
+        SPARKAI_API_SECRET = getattr(dj_settings, "SPARK_API_SECRET", "") or SPARKAI_API_SECRET
+    if SPARKAI_DOMAIN == "generalv3.5":
+        SPARKAI_DOMAIN = getattr(dj_settings, "SPARK_DOMAIN", SPARKAI_DOMAIN) or SPARKAI_DOMAIN
 
-            messages = [{"role": "user", "content": prompt}]
+    host = getattr(dj_settings, "SPARK_API_HOST", "spark-api.xf-yun.com") or "spark-api.xf-yun.com"
+    path = getattr(dj_settings, "SPARK_API_PATH", "/v3.5/chat") or "/v3.5/chat"
+    if SPARKAI_URL == "wss://spark-api.xf-yun.com/v3.5/chat":
+        SPARKAI_URL = f"wss://{host}{path}"
 
-            response = self.ai_client.chat.completions.create(
-                model=self.model,
-                messages=messages,
-                thinking={"type": "disabled"},  # 快速回复
-                stream=False,
-                max_tokens=200,
-                temperature=0.7
-            )
+    return True
 
-            ai_reply = response.choices[0].message.content.strip()
-            print(f"[ESP32-AI] AI回复: {ai_reply}")
-            return ai_reply
-
-        except Exception as e:
-            error_msg = f"AI服务暂时不可用：{str(e)}"
-            print(f"[ESP32-AI] 错误: {error_msg}")
-            return "抱歉，AI服务暂时不可用，请稍后再试。"
-
-    def _speak_response(self, text):
-        """语音合成并播放回复"""
-        try:
-            print(f"[ESP32-AI] 播放语音: {text}")
-            self.tts_engine.say(text)
-            self.tts_engine.runAndWait()
-        except Exception as e:
-            print(f"[ESP32-AI] TTS播放失败: {e}")
-
-    def analyze_sentiment(self, text):
-        """分析文本情感"""
-        try:
-            prompt = f"分析以下文本的情感倾向（积极/消极/中性），并给出简短理由：\n\n{text}"
-
-            messages = [{"role": "user", "content": prompt}]
-
-            response = self.ai_client.chat.completions.create(
-                model=self.model,
-                messages=messages,
-                stream=False,
-                max_tokens=100,
-                temperature=0.3
-            )
-
-            result = response.choices[0].message.content.strip()
-            return result
-
-        except Exception as e:
-            return f"情感分析失败: {e}"
-
-    def translate_to_english(self, chinese_text):
-        """翻译中文到英文"""
-        try:
-            prompt = f"将以下中文翻译成自然流畅的英语：\n\n{chinese_text}"
-
-            messages = [{"role": "user", "content": prompt}]
-
-            response = self.ai_client.chat.completions.create(
-                model=self.model,
-                messages=messages,
-                stream=False,
-                max_tokens=200,
-                temperature=0.3
-            )
-
-            result = response.choices[0].message.content.strip()
-            return result
-
-        except Exception as e:
-            return f"翻译失败: {e}"
-
-def demo_esp32_ai_service():
-    """演示ESP32 AI服务"""
-    print("=== ESP32 AI语音交互服务演示 ===")
-
-    # 初始化服务
-    ai_service = ESP32AIService("f47784c60a6c4b11bae688d4a364606c.xPiOsywdhgb3sojb")
-
-    # 模拟一些语音输入
-    test_inputs = [
-        "你好，帮我开灯",
-        "今天天气怎么样",
-        "我感觉很开心",
-        "播放音乐",
-        "再见"
-    ]
-
-    print("\n模拟语音交互:")
-    print("-" * 40)
-
-    for user_input in test_inputs:
-        print(f"\n用户说: {user_input}")
-        ai_response = ai_service.process_voice_command(user_input)
-        print(f"AI回复: {ai_response}")
-        time.sleep(2)  # 模拟对话间隔
-
-    # 演示其他功能
-    print("\n其他功能演示:")
-    print("-" * 40)
-
-    # 情感分析
-    text = "今天工作很顺利，心情非常好！"
-    sentiment = ai_service.analyze_sentiment(text)
-    print(f"情感分析 - 文本: {text}")
-    print(f"结果: {sentiment}")
-
-    # 翻译
-    chinese = "人工智能正在改变世界"
-    english = ai_service.translate_to_english(chinese)
-    print(f"\n翻译 - 中文: {chinese}")
-    print(f"英文: {english}")
 
 if __name__ == "__main__":
-    demo_esp32_ai_service()
+    print(f"python: {sys.executable}")
+    print(f"websockets: {getattr(websockets, '__version__', 'unknown')}")
+
+    _load_from_django_settings()
+    missing = _require_env()
+    if missing:
+        print("缺少环境变量: " + ", ".join(missing))
+        print("PowerShell 示例：")
+        print('$env:SPARKAI_APP_ID="xxx"; $env:SPARKAI_API_KEY="xxx"; $env:SPARKAI_API_SECRET="xxx"')
+        raise SystemExit(2)
+
+    prompt = SPARKAI_PROMPT or (sys.argv[1] if len(sys.argv) > 1 else "你好，请用一句话自我介绍。")
+    print("prompt:", prompt)
+    print("assistant:", end=" ")
+    text = asyncio.run(spark_test(prompt))
+    print()
+    print("done, chars:", len(text))
