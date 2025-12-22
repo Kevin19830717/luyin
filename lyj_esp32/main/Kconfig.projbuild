@@ -1,0 +1,55 @@
+menu "Button/LED"
+config BUTTON_GPIO_0
+    int "Button 0 (BOOT) GPIO number"
+    range 0 48
+    default 0
+config BUTTON_GPIO_1
+    int "Button 1 GPIO number"
+    range -1 48
+    default -1
+config BUTTON_GPIO_2
+    int "Button 2 GPIO number"
+    range -1 48
+    default -1
+config BUTTON_GPIO_3
+    int "Button 3 GPIO number"
+    range -1 48
+    default -1
+config BUTTON_ACTIVE_LEVEL
+    int "Button active level (0=low,1=high)"
+    range 0 1
+    default 0
+config LED_GPIO
+    int "LED GPIO number"
+    range 0 48
+    default 1
+config LED_ACTIVE_LEVEL
+    int "LED active level (0=low,1=high)"
+    range 0 1
+    default 1
+config LED_WS2812
+    bool "LED is WS2812 (NeoPixel)"
+    default n
+config LED_NUM_PIXELS
+    int "WS2812 pixel count"
+    range 1 64
+    default 1
+endmenu
+
+menu "Example Selection"
+choice
+    prompt "Select example to run"
+    default EXAMPLE_BUTTON_LED
+
+config EXAMPLE_BUTTON_LED
+    bool "Button LED Example"
+    help
+        Run the button controlled LED example
+
+config EXAMPLE_OPUS
+    bool "Opus Codec Example"
+    help
+        Run the Opus encoder/decoder example
+
+endchoice
+endmenu

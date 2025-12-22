@@ -1,0 +1,14 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "network/wifi_manager.c"
+        "network/tcp_client.c"
+        "audio/audio_recorder.c"
+        "audio/audio_player.c"
+        "audio/opus_encoder.c"
+        "audio/es8388_driver.c"
+        "audio/i2s_manager.c"
+    INCLUDE_DIRS
+        "."
+        "include"
+)

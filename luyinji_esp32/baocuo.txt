@@ -1,0 +1,1388 @@
+I (18195) AI_AUDIO_ASSISTANT: Button 0 Released
+I (18268) AI_AUDIO_ASSISTANT: Writing WAV file to /spiffs/rec_0.wav, size: 513024
+I (19336) AI_AUDIO_ASSISTANT: WAV file written successfully
+
+***ERROR*** A stack overflow in task button_task has been detected.
+
+
+Backtrace: 0x40375c6a:0x3fcd6320 0x4037e551:0x3fcd6340 0x403812c6:0x3fcd6360 0x4037fc3b:0x3fcd63e0 0x403813d4:0x3fcd6400 0x403813ca:0x3c0f1388 |<-CORRUPTED
+0x40375c6a: panic_abort at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/panic.c:452
+
+0x4037e551: esp_system_abort at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/esp_system_chip.c:84
+
+0x403812c6: vApplicationStackOverflowHook at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:581
+
+0x4037fc3b: vTaskSwitchContext at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/tasks.c:3728
+
+0x403813d4: _frxt_dispatch at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/portasm.S:450
+
+0x403813ca: _frxt_int_exit at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/portasm.S:245
+
+
+
+
+
+ELF file SHA256: 24ea3ca14327657e
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40375aec
+0x40375aec: esp_restart_noos_dig at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/esp_system_chip.c:57 (discriminator 1)
+
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3818,len:0x18e8
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xda4
+load:0x403cc700,len:0x3084
+entry 0x403c9934
+I (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader
+I (26) boot: compile time Dec  6 2025 20:58:22
+I (26) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (34) qio_mode: Enabling default flash chip QIO
+I (39) boot.esp32s3: Boot SPI Speed : 80MHz
+I (44) boot.esp32s3: SPI Mode       : QIO
+I (49) boot.esp32s3: SPI Flash Size : 16MB
+I (54) boot: Enabling RNG early entropy source...
+I (59) boot: Partition Table:
+I (63) boot: ## Label            Usage          Type ST Offset   Length
+I (70) boot:  0 nvs              WiFi data        01 02 00009000 00004000
+I (77) boot:  1 otadata          OTA data         01 00 0000d000 00002000
+I (85) boot:  2 phy_init         RF data          01 01 0000f000 00001000
+I (92) boot:  3 factory          factory app      00 00 00010000 00200000
+I (100) boot:  4 storage          Unknown data     01 82 00210000 00100000
+I (107) boot: End of partition table
+I (112) boot: Defaulting to factory image
+I (116) esp_image: segment 0: paddr=00010020 vaddr=3c0c0020 size=2bf2ch (180012) map
+I (152) esp_image: segment 1: paddr=0003bf54 vaddr=3fc99400 size=040c4h ( 16580) load
+I (156) esp_image: segment 2: paddr=00040020 vaddr=42000020 size=b27e0h (731104) map
+I (269) esp_image: segment 3: paddr=000f2808 vaddr=3fc9d4c4 size=00b4ch (  2892) load
+I (270) esp_image: segment 4: paddr=000f335c vaddr=40374000 size=153c8h ( 86984) load
+I (300) boot: Loaded app from partition at offset 0x10000
+I (300) boot: Disabling RNG early entropy source...
+I (312) cpu_start: Multicore app
+I (312) octal_psram: vendor id    : 0x0d (AP)
+I (312) octal_psram: dev id       : 0x02 (generation 3)
+I (315) octal_psram: density      : 0x03 (64 Mbit)
+I (321) octal_psram: good-die     : 0x01 (Pass)
+I (326) octal_psram: Latency      : 0x01 (Fixed)
+I (331) octal_psram: VCC          : 0x01 (3V)
+I (336) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (342) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (348) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (354) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (360) octal_psram: DriveStrength: 0x00 (1/1)
+I (366) MSPI Timing: PSRAM timing tuning index: 4
+I (370) esp_psram: Found 8MB PSRAM device
+I (375) esp_psram: Speed: 80MHz
+I (379) cpu_start: Pro cpu up.
+I (382) cpu_start: Starting app cpu, entry point is 0x403756d4
+0x403756d4: call_start_cpu1 at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/cpu_start.c:157
+
+I (0) cpu_start: App cpu up.
+I (835) esp_psram: SPI SRAM memory test OK
+I (844) cpu_start: Pro cpu start user code
+I (844) cpu_start: cpu freq: 240000000 Hz
+I (844) cpu_start: Application information:
+I (847) cpu_start: Project name:     lyj_esp32
+I (852) cpu_start: App version:      ce44581-dirty
+I (857) cpu_start: Compile time:     Dec  6 2025 20:57:13
+I (863) cpu_start: ELF file SHA256:  24ea3ca14327657e...
+I (869) cpu_start: ESP-IDF:          HEAD-HASH-NOTFOUND
+I (875) cpu_start: Min chip rev:     v0.0
+I (880) cpu_start: Max chip rev:     v0.99
+I (885) cpu_start: Chip rev:         v0.2
+I (890) heap_init: Initializing. RAM available for dynamic allocation:
+I (897) heap_init: At 3FCA1AB0 len 00047C60 (287 KiB): DRAM
+I (903) heap_init: At 3FCE9710 len 00005724 (21 KiB): STACK/DRAM
+I (910) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (916) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM
+I (922) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (930) spi_flash: detected chip: boya
+I (934) spi_flash: flash io: qio
+W (938) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h
+I (950) sleep: Configure to isolate all GPIO pins in sleep state
+I (957) sleep: Enable automatic switching of GPIO sleep configuration
+I (964) app_start: Starting scheduler on CPU0
+I (969) app_start: Starting scheduler on CPU1
+I (969) main_task: Started on CPU0
+I (979) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (987) main_task: Calling app_main()
+I (1006) AI_AUDIO_ASSISTANT: Initializing SPIFFS
+I (1065) AI_AUDIO_ASSISTANT: Partition size: total: 956561, used: 502
+I (1067) pp: pp rom version: e7ae62f
+I (1067) net80211: net80211 rom version: e7ae62f
+I (1072) wifi:wifi driver task: 3fcb46f8, prio:23, stack:6656, core=0
+I (1086) wifi:wifi firmware version: 91b9630
+I (1086) wifi:wifi certification version: v7.0
+I (1086) wifi:config NVS flash: enabled
+I (1089) wifi:config nano formating: disabled
+I (1093) wifi:Init data frame dynamic rx buffer num: 32
+I (1098) wifi:Init static rx mgmt buffer num: 5
+I (1102) wifi:Init management short buffer num: 32
+I (1107) wifi:Init static tx buffer num: 16
+I (1111) wifi:Init tx cache buffer num: 32
+I (1114) wifi:Init static tx FG buffer num: 2
+I (1119) wifi:Init static rx buffer size: 1600
+I (1123) wifi:Init static rx buffer num: 10
+I (1127) wifi:Init dynamic rx buffer num: 32
+I (1131) wifi_init: rx ba win: 6
+I (1134) wifi_init: tcpip mbox: 32
+I (1139) wifi_init: udp mbox: 6
+I (1142) wifi_init: tcp mbox: 6
+I (1146) wifi_init: tcp tx win: 5744
+I (1150) wifi_init: tcp rx win: 5744
+I (1155) wifi_init: tcp mss: 1440
+I (1159) wifi_init: WiFi IRAM OP enabled
+I (1163) wifi_init: WiFi RX IRAM OP enabled
+I (1170) phy_init: phy_version 620,ec7ec30,Sep  5 2023,13:49:13
+I (1224) wifi:mode : sta (50:78:7d:17:56:5c)
+I (1224) wifi:enable tsf
+I (1230) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (1231) wifi:state: init -> auth (b0)
+I (1235) wifi:state: auth -> init (1c0)
+I (1236) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (3660) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (3661) wifi:state: init -> auth (b0)
+I (3667) wifi:state: auth -> assoc (0)
+I (3726) wifi:state: assoc -> run (10)
+I (3747) wifi:connected with vivo S16, aid = 8, channel 1, BW20, bssid = 92:c0:e2:ab:48:6c
+I (3748) wifi:security: WPA2-PSK, phy: bgn, rssi: -57
+I (3752) wifi:pm start, type: 1
+
+I (3752) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (3768) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (3779) wifi:<ba-add>idx:0 (ifx:0, 92:c0:e2:ab:48:6c), tid:0, ssn:0, winSize:64
+I (4762) esp_netif_handlers: sta ip: 192.168.250.14, mask: 255.255.255.0, gw: 192.168.250.48
+I (4826) I2S_MANAGER: I2S initialized in Full Duplex mode
+I (4827) I2S_MANAGER: I2S already initialized
+I (4829) TCP_CLIENT: Connecting to 192.168.250.250:8888...
+I (4833) AI_AUDIO_ASSISTANT: Monitoring Button 0 on GPIO 0
+I (4838) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0
+I (4848) AI_AUDIO_ASSISTANT: LED task started, monitoring GPIO 1
+I (4854) gpio: GPIO[1]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (4868) AI_AUDIO_ASSISTANT: Button 0 Pressed
+I (4876) TCP_CLIENT: Successfully connected
+I (7889) AI_AUDIO_ASSISTANT: Button 0 Released
+I (7948) AI_AUDIO_ASSISTANT: Writing WAV file to /spiffs/rec_0.wav, size: 195584
+I (9542) AI_AUDIO_ASSISTANT: WAV file written successfully
+
+***ERROR*** A stack overflow in task button_task has been detected.
+
+
+Backtrace: 0x40375c6a:0x3fcd7350 0x4037e551:0x3fcd7370 0x403812c6:0x3fcd7390 0x4037fc3b:0x3fcd7410 0x403813d4:0x3fcd7430 0x403813ca:0x00136846 |<-CORRUPTED
+0x40375c6a: panic_abort at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/panic.c:452
+
+0x4037e551: esp_system_abort at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/esp_system_chip.c:84
+
+0x403812c6: vApplicationStackOverflowHook at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:581
+
+0x4037fc3b: vTaskSwitchContext at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/tasks.c:3728
+
+0x403813d4: _frxt_dispatch at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/portasm.S:450
+
+0x403813ca: _frxt_int_exit at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/portasm.S:245
+
+
+
+
+
+ELF file SHA256: 24ea3ca14327657e
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40375aec
+0x40375aec: esp_restart_noos_dig at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/esp_system_chip.c:57 (discriminator 1)
+
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3818,len:0x18e8
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xda4
+load:0x403cc700,len:0x3084
+entry 0x403c9934
+I (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader
+I (26) boot: compile time Dec  6 2025 20:58:22
+I (26) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (34) qio_mode: Enabling default flash chip QIO
+I (39) boot.esp32s3: Boot SPI Speed : 80MHz
+I (44) boot.esp32s3: SPI Mode       : QIO
+I (49) boot.esp32s3: SPI Flash Size : 16MB
+I (54) boot: Enabling RNG early entropy source...
+I (59) boot: Partition Table:
+I (63) boot: ## Label            Usage          Type ST Offset   Length
+I (70) boot:  0 nvs              WiFi data        01 02 00009000 00004000
+I (77) boot:  1 otadata          OTA data         01 00 0000d000 00002000
+I (85) boot:  2 phy_init         RF data          01 01 0000f000 00001000
+I (92) boot:  3 factory          factory app      00 00 00010000 00200000
+I (100) boot:  4 storage          Unknown data     01 82 00210000 00100000
+I (107) boot: End of partition table
+I (112) boot: Defaulting to factory image
+I (116) esp_image: segment 0: paddr=00010020 vaddr=3c0c0020 size=2bf2ch (180012) map
+I (152) esp_image: segment 1: paddr=0003bf54 vaddr=3fc99400 size=040c4h ( 16580) load
+I (156) esp_image: segment 2: paddr=00040020 vaddr=42000020 size=b27e0h (731104) map
+I (269) esp_image: segment 3: paddr=000f2808 vaddr=3fc9d4c4 size=00b4ch (  2892) load
+I (270) esp_image: segment 4: paddr=000f335c vaddr=40374000 size=153c8h ( 86984) load
+I (300) boot: Loaded app from partition at offset 0x10000
+I (300) boot: Disabling RNG early entropy source...
+I (312) cpu_start: Multicore app
+I (312) octal_psram: vendor id    : 0x0d (AP)
+I (312) octal_psram: dev id       : 0x02 (generation 3)
+I (315) octal_psram: density      : 0x03 (64 Mbit)
+I (321) octal_psram: good-die     : 0x01 (Pass)
+I (326) octal_psram: Latency      : 0x01 (Fixed)
+I (331) octal_psram: VCC          : 0x01 (3V)
+I (336) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (342) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (348) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (354) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (360) octal_psram: DriveStrength: 0x00 (1/1)
+I (366) MSPI Timing: PSRAM timing tuning index: 4
+I (370) esp_psram: Found 8MB PSRAM device
+I (375) esp_psram: Speed: 80MHz
+I (379) cpu_start: Pro cpu up.
+I (382) cpu_start: Starting app cpu, entry point is 0x403756d4
+0x403756d4: call_start_cpu1 at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/cpu_start.c:157
+
+I (0) cpu_start: App cpu up.
+I (835) esp_psram: SPI SRAM memory test OK
+I (844) cpu_start: Pro cpu start user code
+I (844) cpu_start: cpu freq: 240000000 Hz
+I (844) cpu_start: Application information:
+I (847) cpu_start: Project name:     lyj_esp32
+I (852) cpu_start: App version:      ce44581-dirty
+I (857) cpu_start: Compile time:     Dec  6 2025 20:57:13
+I (863) cpu_start: ELF file SHA256:  24ea3ca14327657e...
+I (869) cpu_start: ESP-IDF:          HEAD-HASH-NOTFOUND
+I (875) cpu_start: Min chip rev:     v0.0
+I (880) cpu_start: Max chip rev:     v0.99
+I (885) cpu_start: Chip rev:         v0.2
+I (890) heap_init: Initializing. RAM available for dynamic allocation:
+I (897) heap_init: At 3FCA1AB0 len 00047C60 (287 KiB): DRAM
+I (903) heap_init: At 3FCE9710 len 00005724 (21 KiB): STACK/DRAM
+I (910) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (916) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM
+I (922) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (930) spi_flash: detected chip: boya
+I (934) spi_flash: flash io: qio
+W (938) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h
+I (950) sleep: Configure to isolate all GPIO pins in sleep state
+I (957) sleep: Enable automatic switching of GPIO sleep configuration
+I (964) app_start: Starting scheduler on CPU0
+I (969) app_start: Starting scheduler on CPU1
+I (969) main_task: Started on CPU0
+I (979) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (987) main_task: Calling app_main()
+I (1006) AI_AUDIO_ASSISTANT: Initializing SPIFFS
+I (1065) AI_AUDIO_ASSISTANT: Partition size: total: 956561, used: 197537
+I (1067) pp: pp rom version: e7ae62f
+I (1067) net80211: net80211 rom version: e7ae62f
+I (1073) wifi:wifi driver task: 3fcb46f8, prio:23, stack:6656, core=0
+I (1086) wifi:wifi firmware version: 91b9630
+I (1087) wifi:wifi certification version: v7.0
+I (1087) wifi:config NVS flash: enabled
+I (1089) wifi:config nano formating: disabled
+I (1093) wifi:Init data frame dynamic rx buffer num: 32
+I (1098) wifi:Init static rx mgmt buffer num: 5
+I (1102) wifi:Init management short buffer num: 32
+I (1107) wifi:Init static tx buffer num: 16
+I (1111) wifi:Init tx cache buffer num: 32
+I (1115) wifi:Init static tx FG buffer num: 2
+I (1119) wifi:Init static rx buffer size: 1600
+I (1123) wifi:Init static rx buffer num: 10
+I (1127) wifi:Init dynamic rx buffer num: 32
+I (1131) wifi_init: rx ba win: 6
+I (1135) wifi_init: tcpip mbox: 32
+I (1139) wifi_init: udp mbox: 6
+I (1143) wifi_init: tcp mbox: 6
+I (1146) wifi_init: tcp tx win: 5744
+I (1151) wifi_init: tcp rx win: 5744
+I (1155) wifi_init: tcp mss: 1440
+I (1159) wifi_init: WiFi IRAM OP enabled
+I (1164) wifi_init: WiFi RX IRAM OP enabled
+I (1170) phy_init: phy_version 620,ec7ec30,Sep  5 2023,13:49:13
+I (1224) wifi:mode : sta (50:78:7d:17:56:5c)
+I (1224) wifi:enable tsf
+I (1240) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (1240) wifi:state: init -> auth (b0)
+I (1253) wifi:state: auth -> init (1c0)
+I (1253) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (272) esp_image: segment 3: paddr=000f2808 vaddr=3fc9d4ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40041a7c
+0x40041a7c: ets_delay_us in ROM
+
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3818,len:0x18e8
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xda4
+load:0x403cc700,len:0x3084
+entry 0x403c9934
+I (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader
+I (27) boot: compile time Dec  6 2025 20:58:22
+I (27) boot: Multicore bootloader
+I (31) boot: chip revision: v0.2
+I (35) qio_mode: Enabling default flash chip QIO
+I (40) boot.esp32s3: Boot SPI Speed : 80MHz
+I (45) boot.esp32s3: SPI Mode       : QIO
+I (49) boot.esp32s3: SPI Flash Size : 16MB
+I (54) boot: Enabling RNG early entropy source...
+I (60) boot: Partition Table:
+I (63) boot: ## Label            Usage          Type ST Offset   Length
+I (70) boot:  0 nvs              WiFi data        01 02 00009000 00004000
+I (78) boot:  1 otadata          OTA data         01 00 0000d000 00002000
+I (85) boot:  2 phy_init         RF data          01 01 0000f000 00001000
+I (93) boot:  3 factory          factory app      00 00 00010000 00200000
+I (100) boot:  4 storage          Unknown data     01 82 00210000 00100000
+I (108) boot: End of partition table
+I (112) boot: Defaulting to factory image
+I (117) esp_image: segment 0: paddr=00010020 vaddr=3c0c0020 size=2bf2ch (180012) map
+I (153) esp_image: segment 1: paddr=0003bf54 vaddr=3fc99400 size=040c4h ( 16580) load
+I (156) esp_image: segment 2: paddr=00040020 vaddr=42000020 size=b27e0h (731104) map
+I (269) esp_image: segment 3: paddr=000f2808 vaddr=3fc9d4c4 size=00b4ch (  2892) load
+I (270) esp_image: segment 4: paddr=000f335c vaddr=40374000 size=153c8h ( 86984) load
+I (301) boot: Loaded app from partition at offset 0x10000
+I (301) boot: Disabling RNG early entropy source...
+I (312) cpu_start: Multicore app
+I (313) octal_psram: vendor id    : 0x0d (AP)
+I (313) octal_psram: dev id       : 0x02 (generation 3)
+I (316) octal_psram: density      : 0x03 (64 Mbit)
+I (321) octal_psram: good-die     : 0x01 (Pass)
+I (327) octal_psram: Latency      : 0x01 (Fixed)
+I (332) octal_psram: VCC          : 0x01 (3V)
+I (337) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (343) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (349) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (354) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (360) octal_psram: DriveStrength: 0x00 (1/1)
+I (366) MSPI Timing: PSRAM timing tuning index: 4
+I (371) esp_psram: Found 8MB PSRAM device
+I (375) esp_psram: Speed: 80MHz
+I (379) cpu_start: Pro cpu up.
+I (383) cpu_start: Starting app cpu, entry point is 0x403756d4
+0x403756d4: call_start_cpu1 at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/cpu_start.c:157
+
+I (0) cpu_start: App cpu up.
+I (835) esp_psram: SPI SRAM memory test OK
+I (844) cpu_start: Pro cpu start user code
+I (844) cpu_start: cpu freq: 240000000 Hz
+I (844) cpu_start: Application information:
+I (847) cpu_start: Project name:     lyj_esp32
+I (852) cpu_start: App version:      ce44581-dirty
+I (858) cpu_start: Compile time:     Dec  6 2025 20:57:13
+I (864) cpu_start: ELF file SHA256:  24ea3ca14327657e...
+I (870) cpu_start: ESP-IDF:          HEAD-HASH-NOTFOUND
+I (876) cpu_start: Min chip rev:     v0.0
+I (880) cpu_start: Max chip rev:     v0.99
+I (885) cpu_start: Chip rev:         v0.2
+I (890) heap_init: Initializing. RAM available for dynamic allocation:
+I (897) heap_init: At 3FCA1AB0 len 00047C60 (287 KiB): DRAM
+I (903) heap_init: At 3FCE9710 len 00005724 (21 KiB): STACK/DRAM
+I (910) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (916) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM
+I (923) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (931) spi_flash: detected chip: boya
+I (934) spi_flash: flash io: qio
+W (938) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h
+I (951) sleep: Configure to isolate all GPIO pins in sleep state
+I (958) sleep: Enable automatic switching of GPIO sleep configuration
+I (965) app_start: Starting scheduler on CPU0
+I (970) app_start: Starting scheduler on CPU1
+I (970) main_task: Started on CPU0
+I (980) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (988) main_task: Calling app_main()
+I (1007) AI_AUDIO_ASSISTANT: Initializing SPIFFS
+I (1066) AI_AUDIO_ASSISTANT: Partition size: total: 956561, used: 197537
+I (1068) pp: pp rom version: e7ae62f
+I (1068) net80211: net80211 rom version: e7ae62f
+I (1074) wifi:wifi driver task: 3fcb46f8, prio:23, stack:6656, core=0
+I (1087) wifi:wifi firmware version: 91b9630
+I (1088) wifi:wifi certification version: v7.0
+I (1088) wifi:config NVS flash: enabled
+I (1090) wifi:config nano formating: disabled
+I (1094) wifi:Init data frame dynamic rx buffer num: 32
+I (1099) wifi:Init static rx mgmt buffer num: 5
+I (1103) wifi:Init management short buffer num: 32
+I (1108) wifi:Init static tx buffer num: 16
+I (1112) wifi:Init tx cache buffer num: 32
+I (1116) wifi:Init static tx FG buffer num: 2
+I (1120) wifi:Init static rx buffer size: 1600
+I (1124) wifi:Init static rx buffer num: 10
+I (1128) wifi:Init dynamic rx buffer num: 32
+I (1132) wifi_init: rx ba win: 6
+I (1136) wifi_init: tcpip mbox: 32
+I (1140) wifi_init: udp mbox: 6
+I (1144) wifi_init: tcp mbox: 6
+I (1147) wifi_init: tcp tx win: 5744
+I (1152) wifi_init: tcp rx win: 5744
+I (1156) wifi_init: tcp mss: 1440
+I (1160) wifi_init: WiFi IRAM OP enabled
+I (1165) wifi_init: WiFi RX IRAM OP enabled
+I (1171) phy_init: phy_version 620,ec7ec30,Sep  5 2023,13:49:13
+I (1219) wifi:mode : sta (50:78:7d:17:56:5c)
+I (1219) wifi:enable tsf
+I (3721) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (3722) wifi:state: init -> auth (b0)
+I (3821) wifi:state: auth -> assoc (0)
+I (3978) wifi:state: assoc -> run (10)
+I (3998) wifi:connected with vivo S16, aid = 7, channel 1, BW20, bssid = 92:c0:e2:ab:48:6c
+I (3998) wifi:security: WPA2-PSK, phy: bgn, rssi: -50
+I (4002) wifi:pm start, type: 1
+
+I (4003) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (4029) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (4045) wifi:<ba-add>idx:0 (ifx:0, 92:c0:e2:ab:48:6c), tid:0, ssn:0, winSize:64
+I (5012) esp_netif_handlers: sta ip: 192.168.250.14, mask: 255.255.255.0, gw: 192.168.250.48
+I (5021) I2S_MANAGER: I2S initialized in Full Duplex mode
+I (5022) I2S_MANAGER: I2S already initialized
+I (5025) TCP_CLIENT: Connecting to 192.168.250.250:8888...
+I (5028) AI_AUDIO_ASSISTANT: Monitoring Button 0 on GPIO 0
+I (5029) AI_AUDIO_ASSISTANT: LED task started, monitoring GPIO 1
+I (5041) gpio: GPIO[1]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (5034) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0
+I (5079) AI_AUDIO_ASSISTANT: Button 0 Pressed
+I (5180) TCP_CLIENT: Successfully connected
+I (8159) AI_AUDIO_ASSISTANT: Button 0 Released
+I (8218) AI_AUDIO_ASSISTANT: Writing WAV file to /spiffs/rec_0.wav, size: 201728
+I (9351) AI_AUDIO_ASSISTANT: WAV file written successfully
+
+***ERROR*** A stack overflow in task button_task has been detected.
+
+
+Backtrace: 0x40375c6a:0x3fcd73c0 0x4037e551:0x3fcd73e0 0x403812c6:0x3fcd7400 0x4037fc3b:0x3fcd7480 0x403813d4:0x3fcd74a0 0x403813ca:0x00000000 |<-CORRUPTED
+0x40375c6a: panic_abort at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/panic.c:452
+
+0x4037e551: esp_system_abort at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/esp_system_chip.c:84
+
+0x403812c6: vApplicationStackOverflowHook at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:581
+
+0x4037fc3b: vTaskSwitchContext at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/tasks.c:3728
+
+0x403813d4: _frxt_dispatch at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/portasm.S:450
+
+0x403813ca: _frxt_int_exit at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/portasm.S:245
+
+
+
+
+
+ELF file SHA256: 24ea3ca14327657e
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40375aec
+0x40375aec: esp_restart_noos_dig at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/esp_system_chip.c:57 (discriminator 1)
+
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3818,len:0x18e8
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xda4
+load:0x403cc700,len:0x3084
+entry 0x403c9934
+I (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader
+I (26) boot: compile time Dec  6 2025 20:58:22
+I (26) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (34) qio_mode: Enabling default flash chip QIO
+I (39) boot.esp32s3: Boot SPI Speed : 80MHz
+I (44) boot.esp32s3: SPI Mode       : QIO
+I (49) boot.esp32s3: SPI Flash Size : 16MB
+I (54) boot: Enabling RNG early entropy source...
+I (59) boot: Partition Table:
+I (63) boot: ## Label            Usage          Type ST Offset   Length
+I (70) boot:  0 nvs              WiFi data        01 02 00009000 00004000
+I (77) boot:  1 otadata          OTA data         01 00 0000d000 00002000
+I (85) boot:  2 phy_init         RF data          01 01 0000f000 00001000
+I (92) boot:  3 factory          factory app      00 00 00010000 00200000
+I (100) boot:  4 storage          Unknown data     01 82 00210000 00100000
+I (107) boot: End of partition table
+I (112) boot: Defaulting to factory image
+I (116) esp_image: segment 0: paddr=00010020 vaddr=3c0c0020 size=2bf2ch (180012) map
+I (152) esp_image: segment 1: paddr=0003bf54 vaddr=3fc99400 size=040c4h ( 16580) load
+I (156) esp_image: segment 2: paddr=00040020 vaddr=42000020 size=b27e0h (731104) map
+I (269) esp_image: segment 3: paddr=000f2808 vaddr=3fc9d4c4 size=00b4ch (  2892) load
+I (270) esp_image: segment 4: paddr=000f335c vaddr=40374000 size=153c8h ( 86984) load
+I (300) boot: Loaded app from partition at offset 0x10000
+I (300) boot: Disabling RNG early entropy source...
+I (312) cpu_start: Multicore app
+I (312) octal_psram: vendor id    : 0x0d (AP)
+I (312) octal_psram: dev id       : 0x02 (generation 3)
+I (315) octal_psram: density      : 0x03 (64 Mbit)
+I (321) octal_psram: good-die     : 0x01 (Pass)
+I (326) octal_psram: Latency      : 0x01 (Fixed)
+I (331) octal_psram: VCC          : 0x01 (3V)
+I (336) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (342) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (348) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (354) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (360) octal_psram: DriveStrength: 0x00 (1/1)
+I (366) MSPI Timing: PSRAM timing tuning index: 4
+I (370) esp_psram: Found 8MB PSRAM device
+I (375) esp_psram: Speed: 80MHz
+I (379) cpu_start: Pro cpu up.
+I (382) cpu_start: Starting app cpu, entry point is 0x403756d4
+0x403756d4: call_start_cpu1 at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/cpu_start.c:157
+
+I (0) cpu_start: App cpu up.
+I (835) esp_psram: SPI SRAM memory test OK
+I (844) cpu_start: Pro cpu start user code
+I (844) cpu_start: cpu freq: 240000000 Hz
+I (844) cpu_start: Application information:
+I (847) cpu_start: Project name:     lyj_esp32
+I (852) cpu_start: App version:      ce44581-dirty
+I (857) cpu_start: Compile time:     Dec  6 2025 20:57:13
+I (863) cpu_start: ELF file SHA256:  24ea3ca14327657e...
+I (869) cpu_start: ESP-IDF:          HEAD-HASH-NOTFOUND
+I (875) cpu_start: Min chip rev:     v0.0
+I (880) cpu_start: Max chip rev:     v0.99
+I (885) cpu_start: Chip rev:         v0.2
+I (890) heap_init: Initializing. RAM available for dynamic allocation:
+I (897) heap_init: At 3FCA1AB0 len 00047C60 (287 KiB): DRAM
+I (903) heap_init: At 3FCE9710 len 00005724 (21 KiB): STACK/DRAM
+I (910) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (916) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM
+I (922) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (930) spi_flash: detected chip: boya
+I (934) spi_flash: flash io: qio
+W (938) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h
+I (950) sleep: Configure to isolate all GPIO pins in sleep state
+I (957) sleep: Enable automatic switching of GPIO sleep configuration
+I (964) app_start: Starting scheduler on CPU0
+I (969) app_start: Starting scheduler on CPU1
+I (969) main_task: Started on CPU0
+I (979) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (987) main_task: Calling app_main()
+I (1006) AI_AUDIO_ASSISTANT: Initializing SPIFFS
+I (1065) AI_AUDIO_ASSISTANT: Partition size: total: 956561, used: 502
+I (1067) pp: pp rom version: e7ae62f
+I (1067) net80211: net80211 rom version: e7ae62f
+I (1072) wifi:wifi driver task: 3fcb46f8, prio:23, stack:6656, core=0
+I (1086) wifi:wifi firmware version: 91b9630
+I (1086) wifi:wifi certification version: v7.0
+I (1086) wifi:config NVS flash: enabled
+I (1089) wifi:config nano formating: disabled
+I (1093) wifi:Init data frame dynamic rx buffer num: 32
+I (1098) wifi:Init static rx mgmt buffer num: 5
+I (1102) wifi:Init management short buffer num: 32
+I (1107) wifi:Init static tx buffer num: 16
+I (1111) wifi:Init tx cache buffer num: 32
+I (1114) wifi:Init static tx FG buffer num: 2
+I (1119) wifi:Init static rx buffer size: 1600
+I (1123) wifi:Init static rx buffer num: 10
+I (1127) wifi:Init dynamic rx buffer num: 32
+I (1131) wifi_init: rx ba win: 6
+I (1134) wifi_init: tcpip mbox: 32
+I (1139) wifi_init: udp mbox: 6
+I (1142) wifi_init: tcp mbox: 6
+I (1146) wifi_init: tcp tx win: 5744
+I (1150) wifi_init: tcp rx win: 5744
+I (1155) wifi_init: tcp mss: 1440
+I (1159) wifi_init: WiFi IRAM OP enabled
+I (1163) wifi_init: WiFi RX IRAM OP enabled
+I (1170) phy_init: phy_version 620,ec7ec30,Sep  5 2023,13:49:13
+I (1233) wifi:mode : sta (50:78:7d:17:56:5c)
+I (1233) wifi:enable tsf
+I (1239) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (1240) wifi:state: init -> auth (b0)
+I (1248) wifi:state: auth -> init (1c0)
+I (1248) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (3662) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (3663) wifi:state: init -> auth (b0)
+I (3675) wifi:state: auth -> assoc (0)
+I (3723) wifi:state: assoc -> run (10)
+I (3756) wifi:connected with vivo S16, aid = 1, channel 1, BW20, bssid = 92:c0:e2:ab:48:6c
+I (3756) wifi:security: WPA2-PSK, phy: bgn, rssi: -69
+I (3760) wifi:pm start, type: 1
+
+I (3761) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (3770) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (3797) wifi:<ba-add>idx:0 (ifx:0, 92:c0:e2:ab:48:6c), tid:0, ssn:0, winSize:64
+I (4776) esp_netif_handlers: sta ip: 192.168.250.14, mask: 255.255.255.0, gw: 192.168.250.48
+I (4835) I2S_MANAGER: I2S initialized in Full Duplex mode
+I (4836) I2S_MANAGER: I2S already initialized
+I (4839) TCP_CLIENT: Connecting to 192.168.250.250:8888...
+I (4843) AI_AUDIO_ASSISTANT: Monitoring Button 0 on GPIO 0
+I (4848) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0
+I (4857) AI_AUDIO_ASSISTANT: LED task started, monitoring GPIO 1
+I (4864) gpio: GPIO[1]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0
+I (4882) TCP_CLIENT: Successfully connected
+I (7867) AI_AUDIO_ASSISTANT: Button 0 Pressed
+E (9883) TCP_CLIENT: recv header failed: errno 11
+I (10257) AI_AUDIO_ASSISTANT: Button 0 Released
+I (10314) AI_AUDIO_ASSISTANT: Writing WAV file to /spiffs/rec_0.wav, size: 168960
+I (10992) AI_AUDIO_ASSISTANT: WAV file written successfully
+
+***ERROR*** A stack overflow in task button_task has been detected.
+
+
+Backtrace: 0x40375c6a:0x3fcd6300 0x4037e551:0x3fcd6320 0x403812c6:0x3fcd6340 0x4037fc3b:0x3fcd63c0 0x403813d4:0x3fcd63e0 0x403813ca:0x3c0f1388 |<-CORRUPTED
+0x40375c6a: panic_abort at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/panic.c:452
+
+0x4037e551: esp_system_abort at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/esp_system_chip.c:84
+
+0x403812c6: vApplicationStackOverflowHook at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:581
+
+0x4037fc3b: vTaskSwitchContext at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/tasks.c:3728
+
+0x403813d4: _frxt_dispatch at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/portasm.S:450
+
+0x403813ca: _frxt_int_exit at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/portasm.S:245
+
+
+
+
+
+ELF file SHA256: 24ea3ca14327657e
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40375aec
+0x40375aec: esp_restart_noos_dig at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/esp_system_chip.c:57 (discriminator 1)
+
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3818,len:0x18e8
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xda4
+load:0x403cc700,len:0x3084
+entry 0x403c9934
+I (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader
+I (26) boot: compile time Dec  6 2025 20:58:22
+I (26) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (34) qio_mode: Enabling default flash chip QIO
+I (39) boot.esp32s3: Boot SPI Speed : 80MHz
+I (44) boot.esp32s3: SPI Mode       : QIO
+I (49) boot.esp32s3: SPI Flash Size : 16MB
+I (54) boot: Enabling RNG early entropy source...
+I (59) boot: Partition Table:
+I (63) boot: ## Label            Usage          Type ST Offset   Length
+I (70) boot:  0 nvs              WiFi data        01 02 00009000 00004000
+I (77) boot:  1 otadata          OTA data         01 00 0000d000 00002000
+I (85) boot:  2 phy_init         RF data          01 01 0000f000 00001000
+I (92) boot:  3 factory          factory app      00 00 00010000 00200000
+I (100) boot:  4 storage          Unknown data     01 82 00210000 00100000
+I (107) boot: End of partition table
+I (112) boot: Defaulting to factory image
+I (116) esp_image: segment 0: paddr=00010020 vaddr=3c0c0020 size=2bf2ch (180012) map
+I (152) esp_image: segment 1: paddr=0003bf54 vaddr=3fc99400 size=040c4h ( 16580) load
+I (156) esp_image: segment 2: paddr=00040020 vaddr=42000020 size=b27e0h (731104) map
+I (269) esp_image: segment 3: paddr=000f2808 vaddr=3fc9d4c4 size=00b4ch (  2892) load
+I (270) esp_image: segment 4: paddr=000f335c vaddr=40374000 size=153c8h ( 86984) load
+I (300) boot: Loaded app from partition at offset 0x10000
+I (300) boot: Disabling RNG early entropy source...
+I (312) cpu_start: Multicore app
+I (312) octal_psram: vendor id    : 0x0d (AP)
+I (312) octal_psram: dev id       : 0x02 (generation 3)
+I (315) octal_psram: density      : 0x03 (64 Mbit)
+I (321) octal_psram: good-die     : 0x01 (Pass)
+I (326) octal_psram: Latency      : 0x01 (Fixed)
+I (331) octal_psram: VCC          : 0x01 (3V)
+I (336) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (342) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (348) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (354) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (360) octal_psram: DriveStrength: 0x00 (1/1)
+I (366) MSPI Timing: PSRAM timing tuning index: 4
+I (370) esp_psram: Found 8MB PSRAM device
+I (375) esp_psram: Speed: 80MHz
+I (379) cpu_start: Pro cpu up.
+I (382) cpu_start: Starting app cpu, entry point is 0x403756d4
+0x403756d4: call_start_cpu1 at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/cpu_start.c:157
+
+I (0) cpu_start: App cpu up.
+I (835) esp_psram: SPI SRAM memory test OK
+I (844) cpu_start: Pro cpu start user code
+I (844) cpu_start: cpu freq: 240000000 Hz
+I (844) cpu_start: Application information:
+I (847) cpu_start: Project name:     lyj_esp32
+I (852) cpu_start: App version:      ce44581-dirty
+I (857) cpu_start: Compile time:     Dec  6 2025 20:57:13
+I (863) cpu_start: ELF file SHA256:  24ea3ca14327657e...
+I (869) cpu_start: ESP-IDF:          HEAD-HASH-NOTFOUND
+I (875) cpu_start: Min chip rev:     v0.0
+I (880) cpu_start: Max chip rev:     v0.99
+I (885) cpu_start: Chip rev:         v0.2
+I (890) heap_init: Initializing. RAM available for dynamic allocation:
+I (897) heap_init: At 3FCA1AB0 len 00047C60 (287 KiB): DRAM
+I (903) heap_init: At 3FCE9710 len 00005724 (21 KiB): STACK/DRAM
+I (910) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (916) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM
+I (922) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (930) spi_flash: detected chip: boya
+I (934) spi_flash: flash io: qio
+W (938) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h
+I (950) sleep: Configure to isolate all GPIO pins in sleep state
+I (957) sleep: Enable automatic switching of GPIO sleep configuration
+I (964) app_start: Starting scheduler on CPU0
+I (969) app_start: Starting scheduler on CPU1
+I (969) main_task: Started on CPU0
+I (979) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (987) main_task: Calling app_main()
+I (1006) AI_AUDIO_ASSISTANT: Initializing SPIFFS
+I (1065) AI_AUDIO_ASSISTANT: Partition size: total: 956561, used: 502
+I (1067) pp: pp rom version: e7ae62f
+I (1067) net80211: net80211 rom version: e7ae62f
+I (1072) wifi:wifi driver task: 3fcb46f8, prio:23, stack:6656, core=0
+I (1086) wifi:wifi firmware version: 91b9630
+I (1086) wifi:wifi certification version: v7.0
+I (1086) wifi:config NVS flash: enabled
+I (1089) wifi:config nano formating: disabled
+I (1093) wifi:Init data frame dynamic rx buffer num: 32
+I (1098) wifi:Init static rx mgmt buffer num: 5
+I (1102) wifi:Init management short buffer num: 32
+I (1107) wifi:Init static tx buffer num: 16
+I (1111) wifi:Init tx cache buffer num: 32
+I (1114) wifi:Init static tx FG buffer num: 2
+I (1119) wifi:Init static rx buffer size: 1600
+I (1123) wifi:Init static rx buffer num: 10
+I (1127) wifi:Init dynamic rx buffer num: 32
+I (1131) wifi_init: rx ba win: 6
+I (1134) wifi_init: tcpip mbox: 32
+I (1139) wifi_init: udp mbox: 6
+I (1142) wifi_init: tcp mbox: 6
+I (1146) wifi_init: tcp tx win: 5744
+I (1150) wifi_init: tcp rx win: 5744
+I (1155) wifi_init: tcp mss: 1440
+I (1159) wifi_init: WiFi IRAM OP enabled
+I (1163) wifi_init: WiFi RX IRAM OP enabled
+I (1170) phy_init: phy_version 620,ec7ec30,Sep  5 2023,13:49:13
+I (1214) wifi:mode : sta (50:78:7d:17:56:5c)
+I (1214) wifi:enable tsf
+I (1220) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (1221) wifi:state: init -> auth (b0)
+I (1224) wifi:state: auth -> init (1c0)
+I (1224) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (3643) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (3644) wifi:state: init -> auth (b0)
+I (3656) wifi:state: auth -> assoc (0)
+I (3698) wifi:state: assoc -> run (10)
+I (3719) wifi:connected with vivo S16, aid = 3, channel 1, BW20, bssid = 92:c0:e2:ab:48:6c
+I (3720) wifi:security: WPA2-PSK, phy: bgn, rssi: -48
+I (3724) wifi:pm start, type: 1
+
+I (3724) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (3743) wifi:<ba-add>idx:0 (ifx:0, 92:c0:e2:ab:48:6c), tid:0, ssn:0, winSize:64
+I (3768) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (4733) esp_netif_handlers: sta ip: 192.168.250.14, mask: 255.255.255.0, gw: 192.168.250.48
+I (4816) I2S_MANAGER: I2S initialized in Full Duplex mode
+I (4817) I2S_MANAGER: I2S already initialized
+I (4819) TCP_CLIENT: Connecting to 192.168.250.250:8888...
+I (4823) AI_AUDIO_ASSISTANT: Monitoring Button 0 on GPIO 0
+I (4828) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (4833) AI_AUDIO_ASSISTANT: LED task started, monitoring GPIO 1
+I (4842) TCP_CLIENT: Successfully connected
+I (4844) gpio: GPIO[1]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+E (9849) TCP_CLIENT: recv header failed: errno 11
+I (12850) TCP_CLIENT: Connecting to 192.168.250.250:8888...
+I (12856) TCP_CLIENT: Successfully connected
+I (15238) AI_AUDIO_ASSISTANT: Button 0 Pressed
+I (17088) AI_AUDIO_ASSISTANT: Button 0 Released
+I (17144) AI_AUDIO_ASSISTANT: Writing WAV file to /spiffs/rec_0.wav, size: 134144
+I (17798) AI_AUDIO_ASSISTANT: WAV file written successfully
+
+***ERROR*** A stack overflow in task button_task has been detected.
+
+
+Backtrace: 0x40375c6a:0x3fcd7160 0x4037e551:0x3fcd7180 0x403812c6:0x3fcd71a0 0x4037fc3b:0x3fcd7220 0x403813d4:0x3fcd7240 0x403813ca:0x00000000 |<-CORRUPTED
+0x40375c6a: panic_abort at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/panic.c:452
+
+0x4037e551: esp_system_abort at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/esp_system_chip.c:84
+
+0x403812c6: vApplicationStackOverflowHook at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/port.c:581
+
+0x4037fc3b: vTaskSwitchContext at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/tasks.c:3728
+
+0x403813d4: _frxt_dispatch at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/portasm.S:450
+
+0x403813ca: _frxt_int_exit at C:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos/FreeRTOS-Kernel/portable/xtensa/portasm.S:245
+
+
+
+
+
+ELF file SHA256: 24ea3ca14327657e
+
+Rebooting...
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x3 (RTC_SW_SYS_RST),boot:0xb (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40375aec
+0x40375aec: esp_restart_noos_dig at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/esp_system_chip.c:57 (discriminator 1)
+
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3818,len:0x18e8
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xda4
+load:0x403cc700,len:0x3084
+entry 0x403c9934
+I (26) boot: ESP-IDF HEAD-HASH-NOTFOUND 2nd stage bootloader
+I (26) boot: compile time Dec  6 2025 20:58:22
+I (26) boot: Multicore bootloader
+I (30) boot: chip revision: v0.2
+I (34) qio_mode: Enabling default flash chip QIO
+I (39) boot.esp32s3: Boot SPI Speed : 80MHz
+I (44) boot.esp32s3: SPI Mode       : QIO
+I (49) boot.esp32s3: SPI Flash Size : 16MB
+I (54) boot: Enabling RNG early entropy source...
+I (59) boot: Partition Table:
+I (63) boot: ## Label            Usage          Type ST Offset   Length
+I (70) boot:  0 nvs              WiFi data        01 02 00009000 00004000
+I (77) boot:  1 otadata          OTA data         01 00 0000d000 00002000
+I (85) boot:  2 phy_init         RF data          01 01 0000f000 00001000
+I (92) boot:  3 factory          factory app      00 00 00010000 00200000
+I (100) boot:  4 storage          Unknown data     01 82 00210000 00100000
+I (107) boot: End of partition table
+I (112) boot: Defaulting to factory image
+I (116) esp_image: segment 0: paddr=00010020 vaddr=3c0c0020 size=2bf2ch (180012) map
+I (152) esp_image: segment 1: paddr=0003bf54 vaddr=3fc99400 size=040c4h ( 16580) load
+I (156) esp_image: segment 2: paddr=00040020 vaddr=42000020 size=b27e0h (731104) map
+I (269) esp_image: segment 3: paddr=000f2808 vaddr=3fc9d4c4 size=00b4ch (  2892) load
+I (270) esp_image: segment 4: paddr=000f335c vaddr=40374000 size=153c8h ( 86984) load
+I (300) boot: Loaded app from partition at offset 0x10000
+I (300) boot: Disabling RNG early entropy source...
+I (312) cpu_start: Multicore app
+I (312) octal_psram: vendor id    : 0x0d (AP)
+I (312) octal_psram: dev id       : 0x02 (generation 3)
+I (315) octal_psram: density      : 0x03 (64 Mbit)
+I (321) octal_psram: good-die     : 0x01 (Pass)
+I (326) octal_psram: Latency      : 0x01 (Fixed)
+I (331) octal_psram: VCC          : 0x01 (3V)
+I (336) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (342) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (348) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (354) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (360) octal_psram: DriveStrength: 0x00 (1/1)
+I (366) MSPI Timing: PSRAM timing tuning index: 4
+I (370) esp_psram: Found 8MB PSRAM device
+I (375) esp_psram: Speed: 80MHz
+I (379) cpu_start: Pro cpu up.
+I (382) cpu_start: Starting app cpu, entry point is 0x403756d4
+0x403756d4: call_start_cpu1 at C:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/port/cpu_start.c:157
+
+I (0) cpu_start: App cpu up.
+I (835) esp_psram: SPI SRAM memory test OK
+I (844) cpu_start: Pro cpu start user code
+I (844) cpu_start: cpu freq: 240000000 Hz
+I (844) cpu_start: Application information:
+I (847) cpu_start: Project name:     lyj_esp32
+I (852) cpu_start: App version:      ce44581-dirty
+I (857) cpu_start: Compile time:     Dec  6 2025 20:57:13
+I (863) cpu_start: ELF file SHA256:  24ea3ca14327657e...
+I (869) cpu_start: ESP-IDF:          HEAD-HASH-NOTFOUND
+I (875) cpu_start: Min chip rev:     v0.0
+I (880) cpu_start: Max chip rev:     v0.99
+I (885) cpu_start: Chip rev:         v0.2
+I (890) heap_init: Initializing. RAM available for dynamic allocation:
+I (897) heap_init: At 3FCA1AB0 len 00047C60 (287 KiB): DRAM
+I (903) heap_init: At 3FCE9710 len 00005724 (21 KiB): STACK/DRAM
+I (910) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (916) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM
+I (922) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (930) spi_flash: detected chip: boya
+I (934) spi_flash: flash io: qio
+W (938) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h
+I (950) sleep: Configure to isolate all GPIO pins in sleep state
+I (957) sleep: Enable automatic switching of GPIO sleep configuration
+I (964) app_start: Starting scheduler on CPU0
+I (969) app_start: Starting scheduler on CPU1
+I (969) main_task: Started on CPU0
+I (979) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (987) main_task: Calling app_main()
+I (1006) AI_AUDIO_ASSISTANT: Initializing SPIFFS
+I (1065) AI_AUDIO_ASSISTANT: Partition size: total: 956561, used: 502
+I (1067) pp: pp rom version: e7ae62f
+I (1067) net80211: net80211 rom version: e7ae62f
+I (1072) wifi:wifi driver task: 3fcb46f8, prio:23, stack:6656, core=0
+I (1086) wifi:wifi firmware version: 91b9630
+I (1086) wifi:wifi certification version: v7.0
+I (1086) wifi:config NVS flash: enabled
+I (1089) wifi:config nano formating: disabled
+I (1093) wifi:Init data frame dynamic rx buffer num: 32
+I (1098) wifi:Init static rx mgmt buffer num: 5
+I (1102) wifi:Init management short buffer num: 32
+I (1107) wifi:Init static tx buffer num: 16
+I (1111) wifi:Init tx cache buffer num: 32
+I (1114) wifi:Init static tx FG buffer num: 2
+I (1119) wifi:Init static rx buffer size: 1600
+I (1123) wifi:Init static rx buffer num: 10
+I (1127) wifi:Init dynamic rx buffer num: 32
+I (1131) wifi_init: rx ba win: 6
+I (1134) wifi_init: tcpip mbox: 32
+I (1139) wifi_init: udp mbox: 6
+I (1142) wifi_init: tcp mbox: 6
+I (1146) wifi_init: tcp tx win: 5744
+I (1150) wifi_init: tcp rx win: 5744
+I (1155) wifi_init: tcp mss: 1440
+I (1159) wifi_init: WiFi IRAM OP enabled
+I (1163) wifi_init: WiFi RX IRAM OP enabled
+I (1170) phy_init: phy_version 620,ec7ec30,Sep  5 2023,13:49:13
+I (1215) wifi:mode : sta (50:78:7d:17:56:5c)
+I (1215) wifi:enable tsf
+I (1222) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (1222) wifi:state: init -> auth (b0)
+I (1227) wifi:state: auth -> init (1c0)
+I (1227) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (3641) wifi:new:<1,0>, old:<1,0>, ap:<255,255>, sta:<1,0>, prof:1
+I (3641) wifi:state: init -> auth (b0)
+I (3646) wifi:state: auth -> assoc (0)
+I (3691) wifi:state: assoc -> run (10)
+I (3713) wifi:connected with vivo S16, aid = 5, channel 1, BW20, bssid = 92:c0:e2:ab:48:6c
+I (3714) wifi:security: WPA2-PSK, phy: bgn, rssi: -41
+I (3718) wifi:pm start, type: 1
+
+I (3718) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (3729) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (3740) wifi:<ba-add>idx:0 (ifx:0, 92:c0:e2:ab:48:6c), tid:0, ssn:0, winSize:64
+I (4109) wifi:<ba-add>idx:1 (ifx:0, 92:c0:e2:ab:48:6c), tid:6, ssn:2, winSize:64
+I (4728) esp_netif_handlers: sta ip: 192.168.250.14, mask: 255.255.255.0, gw: 192.168.250.48
+I (4828) I2S_MANAGER: I2S initialized in Full Duplex mode
+I (4829) I2S_MANAGER: I2S already initialized
+I (4831) TCP_CLIENT: Connecting to 192.168.250.250:8888...
+I (4835) AI_AUDIO_ASSISTANT: Monitoring Button 0 on GPIO 0
+I (4840) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (4850) AI_AUDIO_ASSISTANT: LED task started, monitoring GPIO 1
+I (4856) gpio: GPIO[1]| InputEn: 0| OutputEn: 1| OpenDrain: 0| Pullup: 0| Pulldown: 0| Intr:0 
+I (4865) TCP_CLIENT: Successfully connected
+E (9871) TCP_CLIENT: recv header failed: errno 11
+I (12872) TCP_CLIENT: Connecting to 192.168.250.250:8888...
+I (12886) TCP_CLIENT: Successfully connected
+
+PS C:\Users\Kevin\Desktop\python\pythonProject7> cd luyinji 
+PS C:\Users\Kevin\Desktop\python\pythonProject7\luyinji> python manage.py runserver_with_tcp 192.168.250.250:8000 --tcp-port 8888                                                                                                                             
+创建TCP服务器锁文件: 192.168.250.250:8888 (PID: 11968)                                                                         
+AudioService初始化完成
+[OK] 讯飞TTS服务初始化完成
+TCP服务器启动成功，监听 192.168.250.250:8888
+等待客户端连接...
+TCP服务器已在运行 (PID: 11968): 192.168.250.250:8888
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+December 09, 2025 - 10:05:27
+Django version 5.2, using settings 'luyinji.settings'
+Starting development server at http://192.168.250.250:8000/
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.    
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:60116
+IP地址: 192.168.250.14
+端口: 60116
+连接时间: 2025-12-09 10:05:31
+==================================================
+等待接收消息头，客户端: 192.168.250.14:60116
+接收到原始数据: 0000003101
+收到消息头，类型: 1, 长度: 49, 客户端: 192.168.250.14:60116
+收到数据块，大小: 49, 总计: 49/49
+消息体接收完成，开始处理消息
+收到消息，类型: 1, 数据长度: 49, 客户端: 192.168.250.14:60116
+调用_handle_device_registration，客户端: 192.168.250.14:60116
+等待接收消息头，客户端: 192.168.250.14:60116
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:60424
+IP地址: 192.168.250.14
+端口: 60424
+连接时间: 2025-12-09 10:05:54
+==================================================
+等待接收消息头，客户端: 192.168.250.14:60424
+接收到原始数据: 0000003101
+收到消息头，类型: 1, 长度: 49, 客户端: 192.168.250.14:60424
+收到数据块，大小: 49, 总计: 49/49
+消息体接收完成，开始处理消息
+收到消息，类型: 1, 数据长度: 49, 客户端: 192.168.250.14:60424
+调用_handle_device_registration，客户端: 192.168.250.14:60424
+等待接收消息头，客户端: 192.168.250.14:60424
+接收消息头超时，客户端: 192.168.250.14:60116
+等待接收消息头，客户端: 192.168.250.14:60116
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:57947
+IP地址: 192.168.250.14
+端口: 57947
+连接时间: 2025-12-09 10:06:04
+==================================================
+等待接收消息头，客户端: 192.168.250.14:57947
+接收到原始数据: 0000003101
+收到消息头，类型: 1, 长度: 49, 客户端: 192.168.250.14:57947
+收到数据块，大小: 49, 总计: 49/49
+消息体接收完成，开始处理消息
+收到消息，类型: 1, 数据长度: 49, 客户端: 192.168.250.14:57947
+调用_handle_device_registration，客户端: 192.168.250.14:57947
+等待接收消息头，客户端: 192.168.250.14:57947
+接收消息头超时，客户端: 192.168.250.14:60424
+等待接收消息头，客户端: 192.168.250.14:60424
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:60629
+IP地址: 192.168.250.14
+端口: 60629
+连接时间: 2025-12-09 10:06:24
+==================================================
+等待接收消息头，客户端: 192.168.250.14:60629
+接收到原始数据: 0000003101
+收到消息头，类型: 1, 长度: 49, 客户端: 192.168.250.14:60629
+收到数据块，大小: 49, 总计: 49/49
+消息体接收完成，开始处理消息
+收到消息，类型: 1, 数据长度: 49, 客户端: 192.168.250.14:60629
+调用_handle_device_registration，客户端: 192.168.250.14:60629
+等待接收消息头，客户端: 192.168.250.14:60629
+接收消息头超时，客户端: 192.168.250.14:60116
+等待接收消息头，客户端: 192.168.250.14:60116
+接收消息头超时，客户端: 192.168.250.14:57947
+接收消息头出错: [WinError 10038] 在一个非套接字上尝试了一个操作。，客户端: 192.168.250.14:60424
+接收消息头出错: [WinError 10038] 在一个非套接字上尝试了一个操作。，客户端: 192.168.250.14:60629
+接收消息头出错: [WinError 10038] 在一个非套接字上尝试了一python manage.py runserver_with_tcp 192.168.250.250:8000 --tcp-port 8888C:\Users\Kevin\Desktop\python\pythonProject7\luyinji>       
+创建TCP服务器锁文件: 192.168.250.250:8888 (PID: 30232)
+AudioService初始化完成
+[OK] 讯飞TTS服务初始化完成
+TCP服务器启动失败: [WinError 10049] 在其上下文中，该请求的地址
+无效。
+Exception in thread Thread-1 (start_tcp_server):
+Traceback (most recent call last):
+  File "C:\Users\Kevin\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "C:\Users\Kevin\AppData\Local\Programs\Python\Python312\Lib\threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\Kevin\Desktop\python\pythonProject7\luyinji\app01\management\commands\runserver_with_tcp.py", line 90, in start_tcp_server
+    tcp_server_instance.start()
+  File "C:\Users\Kevin\Desktop\python\pythonProject7\luyinji\app01\tcp_server.py", line 135, in start
+    self.server_socket.bind((self.host, self.port))
+OSError: [WinError 10049] 在其上下文中，该请求的地址无效。     
+Traceback (most recent call last):
+  File "C:\Users\Kevin\Desktop\python\pythonProject7\luyinji\manage.py", line 22, in <module>
+    main()
+  File "C:\Users\Kevin\Desktop\python\pythonProject7\luyinji\manage.py", line 18, in main
+    execute_from_command_line(sys.argv)
+  File "C:\Users\Kevin\Desktop\python\pythonProject1\.venv\Lib\site-packages\django\core\management\__init__.py", line 442, in execute_from_command_line
+    utility.execute()
+  File "C:\Users\Kevin\Desktop\python\pythonProject1\.venv\Lib\site-packages\django\core\management\__init__.py", line 436, in execute
+    self.fetch_command(subcommand).run_from_argv(self.argv)    
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kevin\Desktop\python\pythonProject1\.venv\Lib\site-packages\django\core\management\__init__.py", line 275, in fetch_command
+    klass = load_command_class(app_name, subcommand)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kevin\Desktop\python\pythonProject1\.venv\Lib\site-packages\django\core\management\__init__.py", line 48, in load_command_class
+    module = import_module("%s.management.commands.%s" % (app_name, name))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kevin\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "C:\Users\Kevin\Desktop\python\pythonProject7\luyinji\app01\management\commands\runserver_with_tcp.py", line 3, in <module>
+    from ...tcp_server import get_tcp_server
+  File "C:\Users\Kevin\Desktop\python\pythonProject7\luyinji\app01\tcp_server.py", line 9, in <module>
+    from .services.audio_service import AudioService
+  File "C:\Users\Kevin\Desktop\python\pythonProject7\luyinji\app01\services\audio_service.py", line 9, in <module>
+    import whisper
+  File "C:\Users\Kevin\Desktop\python\pythonProject1\.venv\Lib\site-packages\whisper\__init__.py", line 8, in <module>        
+    import torch
+  File "C:\Users\Kevin\Desktop\python\pythonProject1\.venv\Lib\site-packages\torch\__init__.py", line 2126, in <module>       
+    from torch import _VF as _VF, functional as functional  # usort: skip
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^     
+  File "C:\Users\Kevin\Desktop\python\pythonProject1\.venv\Lib\site-packages\torch\functional.py", line 8, in <module>        
+    import torch.nn.functional as F
+  File "C:\Users\Kevin\Desktop\python\pythonProject1\.venv\Lib\site-packages\torch\nn\__init__.py", line 8, in <module>       
+    from torch.nn.modules import *  # usort: skip # noqa: F403
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Kevin\Desktop\python\pythonProject1\.venv\Lib\site-packages\torch\nn\modules\__init__.py", line 157, in <module>
+    from .rnn import GRU, GRUCell, LSTM, LSTMCell, RNN, RNNBase, RNNCell, RNNCellBase
+  File "C:\Users\Kevin\Desktop\python\pythonProject1\.venv\Lib\site-packages\torch\nn\modules\rnn.py", line 14, in <module>   
+    from torch.nn.utils.rnn import PackedSequence
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1322, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1262, in _find_spec
+  File "<frozen importlib._bootstrap_external>", line 1528, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 1502, in _get_spec
+  File "<frozen importlib._bootstrap_external>", line 1608, in find_spec
+  File "<frozen importlib._bootstrap_external>", line 67, in _relax_case
+KeyboardInterrupt
+正在停止TCP服务器...
+PS C:\Users\Kevin\Desktop\python\pythonProject7\luyinji> python manage.py runserver_with_tcp 192.168.250.250:8000 --tcp-port 8888
+创建TCP服务器锁文件: 192.168.250.250:8888 (PID: 15692)
+AudioService初始化完成
+[OK] 讯飞TTS服务初始化完成
+TCP服务器启动成功，监听 192.168.250.250:8888
+等待客户端连接...
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:55648
+IP地址: 192.168.250.14
+端口: 55648
+连接时间: 2025-12-09 11:23:36
+==================================================
+等待接收消息头，客户端: 192.168.250.14:55648
+接收到原始数据: 0000002104
+收到消息头，类型: 4, 长度: 33, 客户端: 192.168.250.14:55648    
+收到数据块，大小: 33, 总计: 33/33
+消息体接收完成，开始处理消息
+收到消息，类型: 4, 数据长度: 33, 客户端: 192.168.250.14:55648  
+调用_handle_heartbeat，客户端: 192.168.250.14:55648
+等待接收消息头，客户端: 192.168.250.14:55648
+接收到原始数据: None
+消息头接收失败或不完整，客户端: 192.168.250.14:55648
+TCP服务器已在运行 (PID: 15692): 192.168.250.250:8888
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:55649
+IP地址: 192.168.250.14
+端口: 55649
+连接时间: 2025-12-09 11:23:49
+==================================================
+等待接收消息头，客户端: 192.168.250.14:55649
+接收到原始数据: 0000002104
+收到消息头，类型: 4, 长度: 33, 客户端: 192.168.250.14:55649    
+收到数据块，大小: 33, 总计: 33/33
+消息体接收完成，开始处理消息
+收到消息，类型: 4, 数据长度: 33, 客户端: 192.168.250.14:55649  
+调用_handle_heartbeat，客户端: 192.168.250.14:55649
+等待接收消息头，客户端: 192.168.250.14:55649
+December 09, 2025 - 11:23:50
+Django version 5.2, using settings 'luyinji.settings'
+Starting development server at http://192.168.250.250:8000/    
+Quit the server with CTRL-BREAK.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.   
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:63208
+IP地址: 192.168.250.14
+端口: 63208
+连接时间: 2025-12-09 11:23:59
+==================================================
+等待接收消息头，客户端: 192.168.250.14:63208
+接收到原始数据: None
+消息头接收失败或不完整，客户端: 192.168.250.14:63208
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:63209
+IP地址: 192.168.250.14
+端口: 63209
+连接时间: 2025-12-09 11:24:07
+==================================================
+等待接收消息头，客户端: 192.168.250.14:63209
+接收到原始数据: 0000002004
+收到消息头，类型: 4, 长度: 32, 客户端: 192.168.250.14:63209    
+收到数据块，大小: 32, 总计: 32/32
+消息体接收完成，开始处理消息
+收到消息，类型: 4, 数据长度: 32, 客户端: 192.168.250.14:63209  
+调用_handle_heartbeat，客户端: 192.168.250.14:63209
+等待接收消息头，客户端: 192.168.250.14:63209
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:55084
+IP地址: 192.168.250.14
+端口: 55084
+连接时间: 2025-12-09 11:24:17
+==================================================
+等待接收消息头，客户端: 192.168.250.14:55084
+接收消息头超时，客户端: 192.168.250.14:55649
+等待接收消息头，客户端: 192.168.250.14:55649
+接收到原始数据: None
+消息头接收失败或不完整，客户端: 192.168.250.14:55084
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:55085
+IP地址: 192.168.250.14
+端口: 55085
+连接时间: 2025-12-09 11:24:25
+==================================================
+等待接收消息头，客户端: 192.168.250.14:55085
+接收到原始数据: 0000002004
+收到消息头，类型: 4, 长度: 32, 客户端: 192.168.250.14:55085    
+收到数据块，大小: 32, 总计: 32/32
+消息体接收完成，开始处理消息
+收到消息，类型: 4, 数据长度: 32, 客户端: 192.168.250.14:55085  
+调用_handle_heartbeat，客户端: 192.168.250.14:55085
+等待接收消息头，客户端: 192.168.250.14:55085
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:51209
+IP地址: 192.168.250.14
+端口: 51209
+连接时间: 2025-12-09 11:24:36
+==================================================
+等待接收消息头，客户端: 192.168.250.14:51209
+接收消息头超时，客户端: 192.168.250.14:63209
+等待接收消息头，客户端: 192.168.250.14:63209
+接收到原始数据: None
+消息头接收失败或不完整，客户端: 192.168.250.14:51209
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:51210
+IP地址: 192.168.250.14
+端口: 51210
+连接时间: 2025-12-09 11:24:44
+==================================================
+等待接收消息头，客户端: 192.168.250.14:51210
+接收到原始数据: 0000002004
+收到消息头，类型: 4, 长度: 32, 客户端: 192.168.250.14:51210    
+收到数据块，大小: 32, 总计: 32/32
+消息体接收完成，开始处理消息
+收到消息，类型: 4, 数据长度: 32, 客户端: 192.168.250.14:51210  
+调用_handle_heartbeat，客户端: 192.168.250.14:51210
+等待接收消息头，客户端: 192.168.250.14:51210
+接收消息头超时，客户端: 192.168.250.14:55649
+等待接收消息头，客户端: 192.168.250.14:55649
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:50927
+IP地址: 192.168.250.14
+端口: 50927
+连接时间: 2025-12-09 11:24:55
+==================================================
+等待接收消息头，客户端: 192.168.250.14:50927
+接收消息头超时，客户端: 192.168.250.14:55085
+等待接收消息头，客户端: 192.168.250.14:55085
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:59947
+IP地址: 192.168.250.14
+端口: 59947
+连接时间: 2025-12-09 11:25:08
+==================================================
+等待接收消息头，客户端: 192.168.250.14:59947
+接收消息头超时，客户端: 192.168.250.14:63209
+等待接收消息头，客户端: 192.168.250.14:63209
+接收消息头超时，客户端: 192.168.250.14:51210
+等待接收消息头，客户端: 192.168.250.14:51210
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:65122
+IP地址: 192.168.250.14
+端口: 65122
+连接时间: 2025-12-09 11:25:17
+==================================================
+等待接收消息头，客户端: 192.168.250.14:65122
+接收消息头超时，客户端: 192.168.250.14:55649
+等待接收消息头，客户端: 192.168.250.14:55649
+接收到原始数据: None
+消息头接收失败或不完整，客户端: 192.168.250.14:65122
+接收消息头超时，客户端: 192.168.250.14:50927
+等待接收消息头，客户端: 192.168.250.14:50927
+接收消息头超时，客户端: 192.168.250.14:55085
+等待接收消息头，客户端: 192.168.250.14:55085
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:54246
+IP地址: 192.168.250.14
+端口: 54246
+连接时间: 2025-12-09 11:25:28
+==================================================
+等待接收消息头，客户端: 192.168.250.14:54246
+接收到原始数据: None
+消息头接收失败或不完整，客户端: 192.168.250.14:54246
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:54247
+IP地址: 192.168.250.14
+端口: 54247
+连接时间: 2025-12-09 11:25:36
+==================================================
+等待接收消息头，客户端: 192.168.250.14:54247
+接收消息头超时，客户端: 192.168.250.14:59947
+等待接收消息头，客户端: 192.168.250.14:59947
+接收到原始数据: 0000002004
+收到消息头，类型: 4, 长度: 32, 客户端: 192.168.250.14:54247    
+收到数据块，大小: 32, 总计: 32/32
+消息体接收完成，开始处理消息
+收到消息，类型: 4, 数据长度: 32, 客户端: 192.168.250.14:54247  
+调用_handle_heartbeat，客户端: 192.168.250.14:54247
+等待接收消息头，客户端: 192.168.250.14:54247
+接收消息头超时，客户端: 192.168.250.14:63209
+等待接收消息头，客户端: 192.168.250.14:63209
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:50623
+IP地址: 192.168.250.14
+端口: 50623
+连接时间: 2025-12-09 11:25:46
+==================================================
+等待接收消息头，客户端: 192.168.250.14:50623
+接收消息头超时，客户端: 192.168.250.14:51210
+等待接收消息头，客户端: 192.168.250.14:51210
+接收消息头超时，客户端: 192.168.250.14:55649
+等待接收消息头，客户端: 192.168.250.14:55649
+接收到原始数据: None
+消息头接收失败或不完整，客户端: 192.168.250.14:50623
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:50624
+IP地址: 192.168.250.14
+端口: 50624
+连接时间: 2025-12-09 11:25:54
+==================================================
+等待接收消息头，客户端: 192.168.250.14:50624
+接收消息头超时，客户端: 192.168.250.14:50927
+等待接收消息头，客户端: 192.168.250.14:50927
+接收到原始数据: 0000002004
+收到消息头，类型: 4, 长度: 32, 客户端: 192.168.250.14:50624    
+收到数据块，大小: 32, 总计: 32/32
+消息体接收完成，开始处理消息
+收到消息，类型: 4, 数据长度: 32, 客户端: 192.168.250.14:50624  
+调用_handle_heartbeat，客户端: 192.168.250.14:50624
+等待接收消息头，客户端: 192.168.250.14:50624
+接收消息头超时，客户端: 192.168.250.14:55085
+等待接收消息头，客户端: 192.168.250.14:55085
+接收到原始数据: None
+消息头接收失败或不完整，客户端: 192.168.250.14:50624
+==================================================
+新TCP客户端连接!
+客户端ID: 192.168.250.14:50625
+IP地址: 192.168.250.14
+端口: 50625
+连接时间: 2025-12-09 11:26:04
+==================================================
+等待接收消息头，客户端: 192.168.250.14:50625
+接收到原始数据: 0000002004
+收到消息头，类型: 4, 长度: 32, 客户端: 192.168.250.14:50625    
+收到数据块，大小: 32, 总计: 32/32
+消息体接收完成，开始处理消息
+收到消息，类型: 4, 数据长度: 32, 客户端: 192.168.250.14:50625  
+调用_handle_heartbeat，客户端: 192.168.250.14:50625
+等待接收消息头，客户端: 192.168.250.14:50625
+接收消息头超时，客户端: 192.168.250.14:59947
+等待接收消息头，客户端: 192.168.250.14:59947
+接收消息头超时，客户端: 192.168.250.14:54247
+等待接收消息头，客户端: 192.168.250.14:54247
+接收消息头超时，客户端: 192.168.250.14:63209
+等待接收消息头，客户端: 192.168.250.14:63209
+接收到原始数据: None
+消息头接收失败或不完整，客户端: 192.168.250.14:50625
+正在停止TCP服务器...
+接收消息头出错: [WinError 10038] 在一个非套接字上尝试了一个操作。，客户端: 192.168.250.14:55649
+接收消息头出错: [WinError 10038] 在一个非套接字上尝试了一个操作。，客户端: 192.168.250.14:63209
+接收消息头出错: [WinError 10038] 在一个非套接字上尝试了一个操作。，客户端: 192.168.250.14:55085
+接收消息头出错: [WinError 10038] 在一个非套接字上尝试了一个操作。，客户端: 192.168.250.14:51210
+接收消息头出错: [WinError 10038] 在一个非套接字上尝试了一个操作。，客户端: 192.168.250.14:50927
+接收消息头出错: [WinError 10038] 在一个非套接字上尝试了一个操作。，客户端: 192.168.250.14:54247
+接收消息头出错: [WinError 10038] 在一个非套接字上尝试了一个操作。，客户端: 192.168.250.14:59947
+PS C:\Users\Kevin\Desktop\python\pythonProject7\l
