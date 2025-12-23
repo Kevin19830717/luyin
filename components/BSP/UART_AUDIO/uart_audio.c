@@ -18,6 +18,7 @@
 #include "esp_log.h"
 #include "xl9555.h"
 #include <string.h>
+#include "esp_heap_caps.h"
 
 static const char *TAG = "UART_AUDIO";
 
@@ -33,6 +34,10 @@ static audio_format_t g_audio_format = AUDIO_FORMAT_PCM;  /* 当前音频格式 
 /* 音频缓冲区 */
 static uint8_t *g_audio_buf = NULL;
 static QueueHandle_t g_play_queue = NULL;
+static uint8_t *g_record_pcm_buf = NULL;
+static size_t g_record_pcm_pos = 0;
+static size_t g_record_pcm_max = 0;
+static volatile bool g_recording_active = false;
 
 /* 帧解析状态 */
 typedef enum {
@@ -353,9 +358,7 @@ static void uart_rx_task(void *arg)
  */
 static void record_task(void *arg)
 {
-    /* 增大缓冲区以减少串口发送次数，降低数据丢失 */
-    #define RECORD_BUF_SIZE  2048  /* 每次读取的立体声数据大小 */
-    
+    #define RECORD_BUF_SIZE  2048
     uint8_t *buf = heap_caps_malloc(RECORD_BUF_SIZE, MALLOC_CAP_DMA);
     if (!buf) {
         ESP_LOGE(TAG, "录音缓冲区分配失败");
@@ -380,6 +383,14 @@ static void record_task(void *arg)
                 }
                 
                 size_t mono_bytes = stereo_samples * sizeof(int16_t);
+                if (g_recording_active && g_record_pcm_buf && g_record_pcm_max > 0) {
+                    size_t remain = g_record_pcm_max - g_record_pcm_pos;
+                    size_t copy = mono_bytes <= remain ? mono_bytes : remain;
+                    if (copy > 0) {
+                        memcpy(g_record_pcm_buf + g_record_pcm_pos, buf, copy);
+                        g_record_pcm_pos += copy;
+                    }
+                }
                 
                 /* 分包发送以避免单包过大 */
                 size_t offset = 0;
@@ -407,7 +418,6 @@ esp_err_t uart_audio_init(uart_port_t uart_num, int tx_pin, int rx_pin)
     esp_err_t ret = ESP_OK;
     
     g_uart_num = uart_num;
-    
     /* 串口配置 */
     uart_config_t uart_config = {
         .baud_rate = UART_AUDIO_BAUD_RATE,
@@ -438,6 +448,15 @@ esp_err_t uart_audio_init(uart_port_t uart_num, int tx_pin, int rx_pin)
     if (ret != ESP_OK) {
         ESP_LOGE(TAG, "串口驱动安装失败");
         return ret;
+    }
+
+    if (g_record_pcm_buf == NULL) {
+        g_record_pcm_max = AUDIO_SAMPLE_RATE * AUDIO_BITS_PER_SAMPLE / 8 * AUDIO_CHANNELS * 5;
+        g_record_pcm_buf = heap_caps_malloc(g_record_pcm_max, MALLOC_CAP_DEFAULT);
+        if (!g_record_pcm_buf) {
+            ESP_LOGE(TAG, "录音PCM缓冲区分配失败");
+            return ESP_ERR_NO_MEM;
+        }
     }
     
     /* 分配音频缓冲区（2倍大小，用于单声道转立体声） */
@@ -501,6 +520,8 @@ esp_err_t uart_audio_start_record(void)
         return ESP_ERR_INVALID_STATE;
     }
     
+    g_record_pcm_pos = 0;
+    g_recording_active = true;
     g_mode = MODE_RECORDING;
     es8388_adda_cfg(0, 1);
     es8388_input_cfg(0);
@@ -517,8 +538,22 @@ esp_err_t uart_audio_start_record(void)
 void uart_audio_stop_record(void)
 {
     if (g_mode == MODE_RECORDING) {
+        g_recording_active = false;
         g_mode = MODE_IDLE;
         i2s_trx_stop();
         ESP_LOGI(TAG, "停止录音");
     }
+}
+
+bool uart_audio_get_record_data(const uint8_t **buf, size_t *len)
+{
+    if (!buf || !len) {
+        return false;
+    }
+    if (!g_record_pcm_buf || g_record_pcm_pos == 0) {
+        return false;
+    }
+    *buf = g_record_pcm_buf;
+    *len = g_record_pcm_pos;
+    return true;
 }

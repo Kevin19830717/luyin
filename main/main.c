@@ -21,6 +21,8 @@
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "wifi_manager.h"
+#include "tcp_client.h"
 
 static const char *TAG = "MAIN";
 
@@ -37,20 +39,33 @@ static void key_task(void *arg)
     uint8_t key;
     
     while (1) {
+        audio_mode_t mode = uart_audio_get_mode();
         /* 扫描 XL9555 扩展按键 */
         key = xl9555_key_scan(0);
         switch (key) {
             case KEY0_PRES:
                 /* KEY0: 切换录音状态 */
-                if (uart_audio_get_mode() == MODE_IDLE) {
+                if (mode == MODE_IDLE) {
                     uart_audio_start_record();
                     LED(1);
                     ESP_LOGI(TAG, "按键触发: 开始录音");
-                } else if (uart_audio_get_mode() == MODE_RECORDING) {
+                } else if (mode == MODE_RECORDING) {
                     uart_audio_stop_record();
                     LED(0);
                     ESP_LOGI(TAG, "按键触发: 停止录音");
-                } else if (uart_audio_get_mode() == MODE_PLAYING) {
+                    const uint8_t *pcm_buf = NULL;
+                    size_t pcm_len = 0;
+                    if (uart_audio_get_record_data(&pcm_buf, &pcm_len)) {
+                        esp_err_t send_ret = tcp_send_wav_pcm(pcm_buf, pcm_len, AUDIO_SAMPLE_RATE, AUDIO_CHANNELS);
+                        if (send_ret == ESP_OK) {
+                            ESP_LOGI(TAG, "已发送录音到后端, 大小: %d 字节", (int)pcm_len);
+                        } else {
+                            ESP_LOGE(TAG, "发送录音到后端失败: %d (大小: %d 字节)", (int)send_ret, (int)pcm_len);
+                        }
+                    } else {
+                        ESP_LOGW(TAG, "没有可发送的录音数据");
+                    }
+                } else if (mode == MODE_PLAYING) {
                     uart_audio_stop();
                     LED(0);
                     ESP_LOGI(TAG, "按键触发: 停止播放");
@@ -118,6 +133,18 @@ void app_main(void)
         ret = nvs_flash_init();
     }
     ESP_ERROR_CHECK(ret);
+
+    wifi_init_sta("vivo S16", "19830717");
+    ESP_LOGI(TAG, "WiFi 初始化完成");
+    for (int i = 0; i < 50; i++) {
+        if (wifi_is_connected()) {
+            ESP_LOGI(TAG, "WiFi 已连接");
+            break;
+        }
+        vTaskDelay(pdMS_TO_TICKS(200));
+    }
+    tcp_client_init("192.168.168.250", 8888);
+    tcp_send_device_register("liuguihong_s3", "v1.0");
     
     /* 初始化 I2C */
     i2c0_master = iic_init(I2C_NUM_0);
@@ -153,13 +180,11 @@ void app_main(void)
     ret = uart_audio_init(UART_NUM_1, 17, 18);
     if (ret == ESP_OK) {
         ESP_LOGI(TAG, "UART音频模块初始化完成");
+        uart_audio_start();
+        ESP_LOGI(TAG, "音频处理任务已启动");
     } else {
         ESP_LOGE(TAG, "UART音频模块初始化失败: %d", ret);
     }
-    
-    /* 启动音频处理任务 */
-    uart_audio_start();
-    ESP_LOGI(TAG, "音频处理任务已启动");
     
     /* 创建按键处理任务 */
     xTaskCreate(key_task, "key_task", 2048, NULL, 5, NULL);

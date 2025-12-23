@@ -114,5 +114,5 @@ void uart_audio_stop_record(void);
  * @retval      发送的字节数
  */
 int uart_audio_send_frame(uint8_t cmd, const uint8_t *data, uint16_t len);
-
+bool uart_audio_get_record_data(const uint8_t **buf, size_t *len);
 #endif /* __UART_AUDIO_H__ */

@@ -1,51 +1,80 @@
 /*
- * SPDX-FileCopyrightText: 2020-2023 Espressif Systems (Shanghai) CO LTD
+ * SPDX-FileCopyrightText: 2020-2025 Espressif Systems (Shanghai) CO LTD
  *
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include <string.h>
 #include "sdkconfig.h"
 #include "esp_log.h"
 #include "esp_check.h"
 #include "esp_err.h"
-#include "esp_private/periph_ctrl.h"
 #include "esp_private/usb_phy.h"
-#include "soc/usb_pins.h"
 #include "tinyusb.h"
 #include "descriptors_control.h"
-#include "usb_descriptors.h"
 #include "tusb.h"
 #include "tusb_tasks.h"
 
 const static char *TAG = "TinyUSB";
 static usb_phy_handle_t phy_hdl;
 
+// For the tinyusb component without tusb_teardown() implementation
+#ifndef tusb_teardown
+#   define tusb_teardown()   (true)
+#endif // tusb_teardown
+
 esp_err_t tinyusb_driver_install(const tinyusb_config_t *config)
 {
-    const tusb_desc_device_t *dev_descriptor;
-    const char **string_descriptor;
-    int string_descriptor_count = 0;
-    const uint8_t *cfg_descriptor;
     ESP_RETURN_ON_FALSE(config, ESP_ERR_INVALID_ARG, TAG, "Config can't be NULL");
 
     // Configure USB PHY
     usb_phy_config_t phy_conf = {
         .controller = USB_PHY_CTRL_OTG,
         .otg_mode = USB_OTG_MODE_DEVICE,
+#if (USB_PHY_SUPPORTS_P4_OTG11)
+        .otg_speed = (TUD_OPT_HIGH_SPEED) ? USB_PHY_SPEED_HIGH : USB_PHY_SPEED_FULL,
+#else
+#if (CONFIG_IDF_TARGET_ESP32P4 && CONFIG_TINYUSB_RHPORT_FS)
+#error "USB PHY for OTG1.1 is not supported, please update your esp-idf."
+#endif // IDF_TARGET_ESP32P4 && CONFIG_TINYUSB_RHPORT_FS
+#endif // USB_PHY_SUPPORTS_P4_OTG11
     };
 
-    // External PHY IOs config
-    usb_phy_ext_io_conf_t ext_io_conf = {
-        .vp_io_num = USBPHY_VP_NUM,
-        .vm_io_num = USBPHY_VM_NUM,
-        .rcv_io_num = USBPHY_RCV_NUM,
-        .oen_io_num = USBPHY_OEN_NUM,
-        .vpo_io_num = USBPHY_VPO_NUM,
-        .vmo_io_num = USBPHY_VMO_NUM,
-    };
+    /*
+    Following ext. PHY IO configuration is here to provide compatibility with IDFv5.x releases,
+    where ext. PHY IOs were mapped to predefined GPIOs.
+    In reality, ESP32-S2 and ESP32-S3 can map ext. PHY IOs to any GPIOs.
+    This option is implemented in esp_tinyusb v2.0.0 and later.
+    */
+    usb_phy_ext_io_conf_t ext_io_conf;
+    // Use memset to be compatible with IDF < 5.4.1 where suspend_n_io_num and fs_edge_sel_io_num were added
+    memset(&ext_io_conf, -1, sizeof(usb_phy_ext_io_conf_t));
+#if CONFIG_IDF_TARGET_ESP32S2
+    ext_io_conf.vp_io_num  = 33;
+    ext_io_conf.vm_io_num  = 34;
+    ext_io_conf.rcv_io_num = 35;
+    ext_io_conf.oen_io_num = 36;
+    ext_io_conf.vpo_io_num = 37;
+    ext_io_conf.vmo_io_num = 38;
+#elif CONFIG_IDF_TARGET_ESP32S3
+    ext_io_conf.vp_io_num  = 42;
+    ext_io_conf.vm_io_num  = 41;
+    ext_io_conf.rcv_io_num = 21;
+    ext_io_conf.oen_io_num = 40;
+    ext_io_conf.vpo_io_num = 39;
+    ext_io_conf.vmo_io_num = 38;
+#endif // IDF_TARGET_ESP32S3
+
     if (config->external_phy) {
         phy_conf.target = USB_PHY_TARGET_EXT;
         phy_conf.ext_io_conf = &ext_io_conf;
+
+        /*
+        There is a bug in esp-idf that does not allow device speed selection
+        when External PHY is used.
+        Remove this when proper fix is implemented in IDF-11144
+        */
+        phy_conf.otg_speed = USB_PHY_SPEED_UNDEFINED;
     } else {
         phy_conf.target = USB_PHY_TARGET_INT;
     }
@@ -57,40 +86,10 @@ esp_err_t tinyusb_driver_install(const tinyusb_config_t *config)
     }
     ESP_RETURN_ON_ERROR(usb_new_phy(&phy_conf, &phy_hdl), TAG, "Install USB PHY failed");
 
-    if (config->configuration_descriptor) {
-        cfg_descriptor = config->configuration_descriptor;
-    } else {
-        // Default configuration descriptor is provided only for CDC, MSC and NCM classes
-#if (CFG_TUD_HID > 0 || CFG_TUD_MIDI > 0 || CFG_TUD_CUSTOM_CLASS > 0 || CFG_TUD_ECM_RNDIS > 0 || CFG_TUD_DFU > 0 || CFG_TUD_DFU_RUNTIME > 0 || CFG_TUD_BTH > 0)
-        ESP_RETURN_ON_FALSE(config->configuration_descriptor, ESP_ERR_INVALID_ARG, TAG, "Configuration descriptor must be provided for this device");
-#else
-        cfg_descriptor = descriptor_cfg_kconfig;
-        ESP_LOGW(TAG, "The device's configuration descriptor is not provided by user, using default.");
-#endif
+    // Descriptors config
+    ESP_RETURN_ON_ERROR(tinyusb_set_descriptors(config), TAG, "Descriptors config failed");
 
-    }
-
-    if (config->string_descriptor) {
-        string_descriptor = config->string_descriptor;
-        if (config->string_descriptor_count != 0) {
-            string_descriptor_count = config->string_descriptor_count;
-        } else {
-            string_descriptor_count = 8; // Backward compatibility with esp_tinyusb v1.0.0. Do NOT remove!
-        }
-    } else {
-        string_descriptor = descriptor_str_kconfig;
-        while (descriptor_str_kconfig[++string_descriptor_count] != NULL);
-        ESP_LOGW(TAG, "The device's string descriptor is not provided by user, using default.");
-    }
-
-    if (config->device_descriptor) {
-        dev_descriptor = config->device_descriptor;
-    } else {
-        dev_descriptor = &descriptor_dev_kconfig;
-        ESP_LOGW(TAG, "The device's device descriptor is not provided by user, using default.");
-    }
-
-    tinyusb_set_descriptor(dev_descriptor, string_descriptor, string_descriptor_count, cfg_descriptor);
+    // Init
 #if !CONFIG_TINYUSB_INIT_IN_DEFAULT_TASK
     ESP_RETURN_ON_FALSE(tusb_init(), ESP_FAIL, TAG, "Init TinyUSB stack failed");
 #endif
@@ -101,7 +100,13 @@ esp_err_t tinyusb_driver_install(const tinyusb_config_t *config)
     return ESP_OK;
 }
 
-esp_err_t tinyusb_driver_uninstall()
+esp_err_t tinyusb_driver_uninstall(void)
 {
-    return usb_del_phy(phy_hdl);
+#if !CONFIG_TINYUSB_NO_DEFAULT_TASK
+    ESP_RETURN_ON_ERROR(tusb_stop_task(), TAG, "Unable to stop TinyUSB task");
+#endif // !CONFIG_TINYUSB_NO_DEFAULT_TASK
+    ESP_RETURN_ON_FALSE(tusb_teardown(), ESP_ERR_NOT_FINISHED, TAG, "Unable to teardown TinyUSB");
+    tinyusb_free_descriptors();
+    ESP_RETURN_ON_ERROR(usb_del_phy(phy_hdl), TAG, "Unable to delete PHY");
+    return ESP_OK;
 }

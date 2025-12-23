@@ -88,7 +88,7 @@ python tools/audio_tool.py COM9 record -d 10 -o output.wav
 python tools/audio_tool.py COM9 play audio.wav
 
 # 播放 MP3 文件 (ESP32 硬件解码)
-python tools/audio_tool.py COM9 play music.mp3
+python tools/audio_tool.py COM3 play input.mp3
 
 # 握手测试
 python tools/audio_tool.py COM9 handshake
