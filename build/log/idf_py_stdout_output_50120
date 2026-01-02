@@ -1,0 +1,29 @@
+-- IDF_TARGET is not set, guessed 'esp32s3' from sdkconfig 'C:/Users/Kevin/Desktop/python/pythonProject7/liuguihong/36_bootloader/sdkconfig'
+-- Found Git: C:/Program Files/Git/cmd/git.exe (found version "2.45.1.windows.1") 
+-- ccache will be used for faster recompilation
+-- The C compiler identification is GNU 12.2.0
+-- The CXX compiler identification is GNU 12.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: C:/Espressif/tools/xtensa-esp32s3-elf/esp-12.2.0_20230208/xtensa-esp32s3-elf/bin/xtensa-esp32s3-elf-gcc.exe
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: C:/Espressif/tools/xtensa-esp32s3-elf/esp-12.2.0_20230208/xtensa-esp32s3-elf/bin/xtensa-esp32s3-elf-gcc.exe - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: C:/Espressif/tools/xtensa-esp32s3-elf/esp-12.2.0_20230208/xtensa-esp32s3-elf/bin/xtensa-esp32s3-elf-g++.exe - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Building ESP-IDF components for target esp32s3
+NOTICE: Current idf-component-manager default lock file version is 2.0.0, but found 1.0.0 in C:\Users\Kevin\Desktop\python\pythonProject7\liuguihong\36_bootloader\dependencies.lock. Recreating lock file with the current version.
+NOTICE: Manifest files have changed, solving dependencies.
+.NOTICE: Updating lock file at C:\Users\Kevin\Desktop\python\pythonProject7\liuguihong\36_bootloader\dependencies.lock
+NOTICE: Deleting 3 unused components
+NOTICE:  espressif__esp_audio_codec
+NOTICE:  espressif__tinyusb
+NOTICE:  espressif__esp_tinyusb
+NOTICE: Processing 1 dependencies:
+NOTICE: [1/1] idf (5.1.2)
+-- Configuring incomplete, errors occurred!
+See also "C:/Users/Kevin/Desktop/python/pythonProject7/liuguihong/36_bootloader/build/CMakeFiles/CMakeOutput.log".

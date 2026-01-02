@@ -136,8 +136,8 @@ static void process_frame(uint8_t cmd, const uint8_t *data, uint16_t len)
                 es8388_adda_cfg(1, 0);      /* DAC开启 */
                 es8388_output_cfg(1, 1);    /* 输出通道开启 */
                 es8388_sai_cfg(0, 3);       /* 设置I2S模式: 标准I2S, 16bit */
-                es8388_hpvol_set(30);       /* 设置耳机音量 */
-                es8388_spkvol_set(30);      /* 设置喇叭音量 */
+                es8388_hpvol_set(20);       /* 设置耳机音量 */
+                es8388_spkvol_set(0);      /* 设置喇叭音量 */
                 i2s_trx_start();
                 
                 /* 如果是 MP3 格式，初始化解码器 */
@@ -556,4 +556,74 @@ bool uart_audio_get_record_data(const uint8_t **buf, size_t *len)
     *buf = g_record_pcm_buf;
     *len = g_record_pcm_pos;
     return true;
+}
+
+void uart_audio_start_network_mp3(void)
+{
+    if (g_mode != MODE_IDLE) {
+        return;
+    }
+    g_audio_format = AUDIO_FORMAT_MP3;
+    g_mode = MODE_PLAYING;
+    xl9555_pin_write(SPK_EN_IO, 0);
+    es8388_adda_cfg(1, 0);
+    es8388_output_cfg(1, 1);
+    es8388_sai_cfg(0, 3);
+    es8388_hpvol_set(20);
+    es8388_spkvol_set(0);
+    i2s_trx_start();
+    if (!mp3_decoder_is_initialized()) {
+        mp3_decoder_init();
+    }
+}
+
+void uart_audio_feed_network_mp3(const uint8_t *data, size_t len)
+{
+    if (g_mode != MODE_PLAYING || !data || len == 0 || !g_audio_buf) {
+        return;
+    }
+    if (g_audio_format != AUDIO_FORMAT_MP3) {
+        return;
+    }
+    mp3_decoder_feed(data, len);
+    static int last_sample_rate = 0;
+    int decode_count = 0;
+    while (decode_count < 3) {
+        int sample_rate = 0;
+        int channels = 0;
+        int samples = mp3_decoder_get_pcm((int16_t *)g_audio_buf, FRAME_MAX_DATA_SIZE / sizeof(int16_t), &sample_rate, &channels);
+        if (samples <= 0) {
+            break;
+        }
+        decode_count++;
+        if (sample_rate > 0 && sample_rate != last_sample_rate) {
+            i2s_set_samplerate_bits_sample(sample_rate, 16);
+            last_sample_rate = sample_rate;
+        }
+        if (channels == 1) {
+            int16_t *mono = (int16_t *)g_audio_buf;
+            static int16_t stereo_buf[4096];
+            for (int i = samples - 1; i >= 0; i--) {
+                stereo_buf[i * 2] = mono[i];
+                stereo_buf[i * 2 + 1] = mono[i];
+            }
+            i2s_tx_write((uint8_t *)stereo_buf, samples * 4);
+        } else {
+            size_t pcm_bytes = samples * channels * sizeof(int16_t);
+            i2s_tx_write(g_audio_buf, pcm_bytes);
+        }
+    }
+}
+
+void uart_audio_stop_network_mp3(void)
+{
+    if (g_mode == MODE_PLAYING) {
+        g_mode = MODE_IDLE;
+        i2s_trx_stop();
+        xl9555_pin_write(SPK_EN_IO, 1);
+        if (mp3_decoder_is_initialized()) {
+            mp3_decoder_deinit();
+        }
+        g_audio_format = AUDIO_FORMAT_PCM;
+    }
 }

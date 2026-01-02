@@ -99,8 +99,8 @@ uint8_t es8388_init(i2c_obj_t self)
 
     ret_val |= es8388_write_reg(0x17, 0x18);    /* DAC 音频数据为16bit */
     ret_val |= es8388_write_reg(0x18, 0x02);    /* DAC 配置 MCLK/采样率=256 */
-    ret_val |= es8388_write_reg(0x1A, 0x00);    /* DAC数字音量控制将信号衰减 L  设置为最小！！！ */
-    ret_val |= es8388_write_reg(0x1B, 0x00);    /* DAC数字音量控制将信号衰减 R  设置为最小！！！ */
+    ret_val |= es8388_write_reg(0x1A, 0x00);    /* DAC数字音量0dB L */
+    ret_val |= es8388_write_reg(0x1B, 0x00);    /* DAC数字音量0dB R */
     ret_val |= es8388_write_reg(0x27, 0xB8);    /* L混频器 */
     ret_val |= es8388_write_reg(0x2A, 0xB8);    /* R混频器 */
     vTaskDelay(100);

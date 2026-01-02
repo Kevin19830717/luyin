@@ -1,7 +1,7 @@
 {
     "version":            "1",
     "project_name":       "bootloader",
-    "project_version":    "3677b0b-dirty",
+    "project_version":    "SNAPSHOT_2025_12_23-dirty",
     "project_path":       "C:/Users/Kevin/Desktop/python/pythonProject7/liuguihong/36_bootloader",
     "idf_path":           "C:/Espressif/frameworks/esp-idf-v5.1.2",
     "build_dir":          "C:/Users/Kevin/Desktop/python/pythonProject7/liuguihong/36_bootloader/build",

@@ -5,7 +5,9 @@ set(src_dirs
             KEY
             ES8388
             I2S
-            UART_AUDIO)
+            UART_AUDIO
+            ../../../../s3_LCD/36_bootloader/components/BSP/SPI
+            ../../../../s3_LCD/36_bootloader/components/BSP/LCD)
 
 set(include_dirs
             IIC
@@ -14,7 +16,9 @@ set(include_dirs
             KEY
             ES8388
             I2S
-            UART_AUDIO)
+            UART_AUDIO
+            ../../../../s3_LCD/36_bootloader/components/BSP/SPI
+            ../../../../s3_LCD/36_bootloader/components/BSP/LCD)
 
 set(requires
             driver

@@ -23,11 +23,38 @@
 #include "freertos/task.h"
 #include "wifi_manager.h"
 #include "tcp_client.h"
+#include "lcd.h"
+#include "spi.h"
+#include <string.h>
 
 static const char *TAG = "MAIN";
 
 /* I2C 主机句柄 */
 i2c_obj_t i2c0_master;
+
+static volatile bool s_tts_playing = false;
+static volatile TickType_t s_tts_last_chunk_ticks = 0;
+
+static void on_ai_text_received(const char *text, uint32_t file_id, double timestamp);
+static void on_tts_audio_received(const uint8_t *data, size_t size);
+static void tts_monitor_task(void *arg);
+
+static void ai_text_display(const char *text)
+{
+    if (!text || text[0] == '\0') {
+        return;
+    }
+    uint16_t margin = 10;
+    uint16_t bubble_x = margin;
+    uint16_t bubble_y = 40;
+    uint16_t bubble_w = lcd_self.width > margin * 2 ? lcd_self.width - margin * 2 : lcd_self.width;
+    uint16_t bubble_h = lcd_self.height > 80 ? lcd_self.height - 80 : lcd_self.height;
+    uint16_t bubble_x2 = bubble_x + bubble_w - 1;
+    uint16_t bubble_y2 = bubble_y + bubble_h - 1;
+    lcd_fill(bubble_x, bubble_y, bubble_x2, bubble_y2, BLUE);
+    lcd_draw_rectangle(bubble_x, bubble_y, bubble_x2, bubble_y2, WHITE);
+    lcd_show_string(bubble_x + 6, bubble_y + 6, bubble_w - 12, bubble_h - 12, 16, (char *)text, WHITE);
+}
 
 /**
  * @brief       按键处理任务
@@ -114,6 +141,82 @@ static void led_status_task(void *arg)
     }
 }
 
+static void extract_ai_reply(const char *json, char *out, size_t out_size)
+{
+    if (!json || !out || out_size == 0) {
+        return;
+    }
+    const char *key1 = "\"ai_reply\":\"";
+    const char *key2 = "\"response\":\"";
+    const char *p = strstr(json, key1);
+    if (!p) {
+        p = strstr(json, key2);
+        if (p) {
+            p += strlen(key2);
+        }
+    } else {
+        p += strlen(key1);
+    }
+    if (!p) {
+        size_t len = strlen(json);
+        if (len >= out_size) {
+            len = out_size - 1;
+        }
+        memcpy(out, json, len);
+        out[len] = '\0';
+        return;
+    }
+    size_t i = 0;
+    while (p[i] && p[i] != '"' && i < out_size - 1) {
+        out[i] = p[i];
+        i++;
+    }
+    out[i] = '\0';
+}
+
+static void on_ai_text_received(const char *text, uint32_t file_id, double timestamp)
+{
+    char buf[256];
+    buf[0] = '\0';
+    extract_ai_reply(text, buf, sizeof(buf));
+    const char *to_show = buf[0] == '\0' ? text : buf;
+    if (buf[0] == '\0') {
+        ESP_LOGI(TAG, "AI文本: %s", text);
+    } else {
+        ESP_LOGI(TAG, "AI回复: %s", buf);
+    }
+    ai_text_display(to_show);
+}
+
+static void on_tts_audio_received(const uint8_t *data, size_t size)
+{
+    if (!data || size == 0) {
+        return;
+    }
+    if (!s_tts_playing) {
+        uart_audio_start_network_mp3();
+        s_tts_playing = true;
+    }
+    uart_audio_feed_network_mp3(data, size);
+    s_tts_last_chunk_ticks = xTaskGetTickCount();
+}
+
+static void tts_monitor_task(void *arg)
+{
+    const TickType_t interval = pdMS_TO_TICKS(500);
+    const TickType_t timeout = pdMS_TO_TICKS(2000);
+    while (1) {
+        if (s_tts_playing) {
+            TickType_t now = xTaskGetTickCount();
+            if (now - s_tts_last_chunk_ticks > timeout) {
+                uart_audio_stop_network_mp3();
+                s_tts_playing = false;
+            }
+        }
+        vTaskDelay(interval);
+    }
+}
+
 /**
  * @brief       程序入口
  */
@@ -143,12 +246,16 @@ void app_main(void)
         }
         vTaskDelay(pdMS_TO_TICKS(200));
     }
-    tcp_client_init("192.168.168.250", 8888);
+    tcp_client_init("192.168.29.250", 8888);
     tcp_send_device_register("liuguihong_s3", "v1.0");
+    tcp_register_callbacks(on_ai_text_received, on_tts_audio_received);
     
     /* 初始化 I2C */
     i2c0_master = iic_init(I2C_NUM_0);
     ESP_LOGI(TAG, "I2C 初始化完成");
+
+    spi2_init();
+    ESP_LOGI(TAG, "SPI 初始化完成");
     
     /* 初始化 LED */
     led_init();
@@ -166,6 +273,10 @@ void app_main(void)
     /* 初始化 ES8388 音频芯片 */
     es8388_init(i2c0_master);
     ESP_LOGI(TAG, "ES8388 初始化完成");
+
+    lcd_init();
+    lcd_clear(WHITE);
+    ESP_LOGI(TAG, "LCD 初始化完成");
     
     /* 初始化 I2S */
     ret = i2s_init();
@@ -191,6 +302,7 @@ void app_main(void)
     
     /* 创建LED状态任务 */
     xTaskCreate(led_status_task, "led_status", 2048, NULL, 3, NULL);
+    xTaskCreate(tts_monitor_task, "tts_monitor", 2048, NULL, 4, NULL);
     
     ESP_LOGI(TAG, "========================================");
     ESP_LOGI(TAG, "   系统启动完成!");

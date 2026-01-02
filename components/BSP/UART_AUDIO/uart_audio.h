@@ -115,4 +115,7 @@ void uart_audio_stop_record(void);
  */
 int uart_audio_send_frame(uint8_t cmd, const uint8_t *data, uint16_t len);
 bool uart_audio_get_record_data(const uint8_t **buf, size_t *len);
+void uart_audio_start_network_mp3(void);
+void uart_audio_feed_network_mp3(const uint8_t *data, size_t len);
+void uart_audio_stop_network_mp3(void);
 #endif /* __UART_AUDIO_H__ */

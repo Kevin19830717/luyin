@@ -1,0 +1,6 @@
+-- ccache will be used for faster recompilation
+-- Building ESP-IDF components for target esp32s3
+NOTICE: Current idf-component-manager default lock file version is 2.0.0, but found 1.0.0 in C:\Users\Kevin\Desktop\python\pythonProject7\liuguihong\36_bootloader\dependencies.lock. Recreating lock file with the current version.
+NOTICE: Manifest files have changed, solving dependencies.
+-- Configuring incomplete, errors occurred!
+See also "C:/Users/Kevin/Desktop/python/pythonProject7/liuguihong/36_bootloader/build/CMakeFiles/CMakeOutput.log".
