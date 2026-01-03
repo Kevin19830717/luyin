@@ -1,5 +1,6 @@
 idf_component_register(
-    SRC_DIRS 
+    SRCS
+        "main.c"
+    INCLUDE_DIRS
         "."
-    INCLUDE_DIRS 
-        ".")
+)

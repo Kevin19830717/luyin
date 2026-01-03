@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "D:\Espressif\python_env\idf5.1_py3.11_env\Lib\site-packages\kconfgen\__main__.py", line 16, in <module>
+    main()
+  File "D:\Espressif\python_env\idf5.1_py3.11_env\Lib\site-packages\kconfgen\core.py", line 364, in main
+    deprecated_options.replace(sdkconfig_in=name, sdkconfig_out=temp_file1)
+  File "D:\Espressif\python_env\idf5.1_py3.11_env\Lib\site-packages\kconfgen\core.py", line 97, in replace
+    for line_num, line in enumerate(f_in, start=1):
+UnicodeDecodeError: 'gbk' codec can't decode byte 0xaa in position 10: illegal multibyte sequence
+CMake Error at D:/Espressif/frameworks/esp-idf-v5.1.2/tools/cmake/kconfig.cmake:176 (message):
+  Failed to run kconfgen
+  (D:/Espressif/python_env/idf5.1_py3.11_env/Scripts/python.exe;-m;kconfgen;--list-separator=semicolon;--kconfig;D:/Espressif/frameworks/esp-idf-v5.1.2/Kconfig;--sdkconfig-rename;D:/Espressif/frameworks/esp-idf-v5.1.2/sdkconfig.rename;--config;C:/Users/Kevin/Desktop/python/pythonProject7/36_bootloader/sdkconfig;--defaults;C:/Users/Kevin/Desktop/python/pythonProject7/36_bootloader/sdkconfig.defaults;--env-file;C:/Users/Kevin/Desktop/python/pythonProject7/36_bootloader/build/config.env).
+  Error 1
+Call Stack (most recent call first):
+  D:/Espressif/frameworks/esp-idf-v5.1.2/tools/cmake/build.cmake:611 (__kconfig_generate_config)
+  D:/Espressif/frameworks/esp-idf-v5.1.2/tools/cmake/project.cmake:547 (idf_build_process)
+  CMakeLists.txt:19 (project)
+
+

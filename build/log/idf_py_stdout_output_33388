@@ -1,0 +1,11 @@
+-- ccache will be used for faster recompilation
+-- Building ESP-IDF components for target esp32s3
+Processing 4 dependencies:
+[1/4] espressif/esp_audio_codec (2.4.0)
+[2/4] espressif/esp_tinyusb (1.7.6~2)
+[3/4] espressif/tinyusb (0.19.0~2)
+[4/4] idf (5.1.2)
+-- Project sdkconfig file C:/Users/Kevin/Desktop/python/pythonProject7/36_bootloader/sdkconfig
+Loading defaults file C:/Users/Kevin/Desktop/python/pythonProject7/36_bootloader/sdkconfig.defaults...
+-- Configuring incomplete, errors occurred!
+See also "C:/Users/Kevin/Desktop/python/pythonProject7/36_bootloader/build/CMakeFiles/CMakeOutput.log".
