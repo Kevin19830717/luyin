@@ -4,10 +4,11 @@ import json
 import time
 import struct
 import os
+import logging
+import asyncio
 from .services.ai_service import AIService
 from .services.conversation_service import conversation_service
-from .services.audio_service import AudioService
-import logging
+from .services.audio_service import AudioService, XfyunTTSService
 
 logger = logging.getLogger(__name__)
 
@@ -37,6 +38,7 @@ class ESP32TCPServer:
         # 初始化服务
         self.ai_service = AIService()
         self.audio_service = AudioService()
+        self.tts_service = XfyunTTSService()
         print("AudioService初始化完成")
 
         if host and port:
@@ -153,7 +155,6 @@ class ESP32TCPServer:
 
         try:
             while self.running:
-                print(f"等待接收消息头，客户端: {client_id}")
                 try:
                     header = b""
                     while len(header) < 5:
@@ -216,16 +217,12 @@ class ESP32TCPServer:
         print(f"收到消息，类型: {msg_type}, 数据长度: {len(data)}, 客户端: {client_id}")
         try:
             if msg_type == 1:  # 注册设备
-                print(f"调用_handle_device_registration，客户端: {client_id}")
                 self._handle_device_registration(client_socket, client_id, data)
             elif msg_type == 2:  # 音频数据 (OPUS)
-                print(f"调用_handle_audio_data，客户端: {client_id}")
                 self._handle_audio_data(client_socket, client_id, data)
             elif msg_type == 3:  # 纯文字消息
-                print(f"调用_handle_text_message，客户端: {client_id}")
                 self._handle_text_message(client_socket, client_id, data)
             elif msg_type == 4:  # 心跳
-                print(f"调用_handle_heartbeat，客户端: {client_id}")
                 self._handle_heartbeat(client_socket, client_id, data)
             else:
                 print(f"未知消息类型: {msg_type} 来自客户端: {client_id}")
@@ -362,6 +359,9 @@ class ESP32TCPServer:
             print(f"语音转文字结果: '{text}'")
             print("=" * 50)
 
+            ai_reply = ""
+            tts_filename = ""
+
             if text:
                 print("开始调用星火大模型生成回复...")
                 try:
@@ -373,20 +373,64 @@ class ESP32TCPServer:
                     error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
                     ai_reply = ""
                     print(f"AI生成失败，返回空回复: {error_msg}")
+
+                if ai_reply:
+                    try:
+                        tts_filename = f"AI回复文件{file_id}.mp3"
+                        tts_filepath = os.path.join(received_files_dir, tts_filename)
+
+                        def _send_tts_chunk(chunk):
+                            try:
+                                header = struct.pack('>I', len(chunk)) + bytes([MSG_TYPE_TTS_AUDIO])
+                                client_socket.sendall(header + chunk)
+                            except Exception as e2:
+                                msg = str(e2).encode('utf-8').decode('utf-8', errors='ignore')
+                                print(f"发送TTS音频块失败: {msg}")
+
+                        print(f"开始调用讯飞TTS生成语音文件并流式发送: {tts_filepath}")
+                        self.tts_service.tts_to_file(ai_reply, tts_filepath, on_chunk=_send_tts_chunk)
+                        print(f"讯飞TTS生成完成: {tts_filepath}")
+                    except Exception as e:
+                        tts_filename = ""
+                        error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
+                        print(f"讯飞TTS生成失败，忽略TTS: {error_msg}")
             else:
-                ai_reply = ""
-                print("语音转文字结果为空，跳过AI调用")
+                print("语音转文字结果为空，跳过AI调用和TTS")
 
             response = {
                 'type': 'audio_processed',
                 'text': text,
                 'ai_reply': ai_reply,
                 'wav_file': wav_filename,
+                'tts_file': "",
                 'file_id': file_id,
                 'timestamp': time.time()
             }
             self._send_response(client_socket, MSG_TYPE_AI_TEXT, response)
-            print(f"音频处理完成，发送响应，客户端: {client_id}")
+            print("已发送AI文本响应，开始处理TTS")
+
+            if ai_reply:
+                try:
+                    tts_filename = f"AI回复文件{file_id}.mp3"
+                    tts_filepath = os.path.join(received_files_dir, tts_filename)
+
+                    def _send_tts_chunk(chunk):
+                        try:
+                            header = struct.pack('>I', len(chunk)) + bytes([MSG_TYPE_TTS_AUDIO])
+                            client_socket.sendall(header + chunk)
+                        except Exception as e2:
+                            msg = str(e2).encode('utf-8').decode('utf-8', errors='ignore')
+                            print(f"发送TTS音频块失败: {msg}")
+
+                    print(f"开始调用讯飞TTS生成语音文件并流式发送: {tts_filepath}")
+                    self.tts_service.tts_to_file(ai_reply, tts_filepath, on_chunk=_send_tts_chunk)
+                    print(f"讯飞TTS生成完成: {tts_filepath}")
+                except Exception as e:
+                    tts_filename = ""
+                    error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
+                    print(f"讯飞TTS生成失败，忽略TTS: {error_msg}")
+
+            print(f"音频处理完成，客户端: {client_id}")
 
         except Exception as e:
             error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
@@ -464,7 +508,7 @@ class ESP32TCPServer:
             except Exception:
                 pass
 
-            json_str = json.dumps(response_data, ensure_ascii=True)
+            json_str = json.dumps(response_data, ensure_ascii=False)
             json_data = json_str.encode('utf-8')
             length = len(json_data)
 

@@ -10,6 +10,13 @@ import numpy as np
 import whisper
 from django.conf import settings
 import contextlib
+import asyncio
+import base64
+import datetime
+import hashlib
+import hmac
+import ssl
+import json
 try:
     import opencc
 except ImportError:
@@ -326,3 +333,115 @@ class AudioService:
             error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
             print(f"OPUS流处理和保存错误: {error_msg}")
             return ""
+
+
+try:
+    import websockets
+except ImportError:
+    websockets = None
+
+
+def _tts_rfc1123_date():
+    return datetime.datetime.now(datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S GMT")
+
+
+def _tts_create_signed_url(ws_url, api_key, api_secret):
+    from urllib.parse import urlencode, urlparse
+    parsed = urlparse(ws_url)
+    host = parsed.hostname or ""
+    path = parsed.path or "/"
+    date = _tts_rfc1123_date()
+    signature_origin = f"host: {host}\n" f"date: {date}\n" f"GET {path} HTTP/1.1"
+    signature_sha = hmac.new(
+        api_secret.encode("utf-8"),
+        signature_origin.encode("utf-8"),
+        digestmod=hashlib.sha256,
+    ).digest()
+    signature_sha_base64 = base64.b64encode(signature_sha).decode("utf-8")
+    authorization_origin = (
+        f'api_key="{api_key}", algorithm="hmac-sha256", '
+        f'headers="host date request-line", signature="{signature_sha_base64}"'
+    )
+    authorization = base64.b64encode(authorization_origin.encode("utf-8")).decode("utf-8")
+    query = urlencode({"authorization": authorization, "date": date, "host": host})
+    return f"{ws_url}?{query}"
+
+
+class XfyunTTSService:
+    def __init__(self):
+        self.url = getattr(settings, "XFYUN_TTS_URL", os.getenv("XFYUN_TTS_URL", "wss://tts-api.xfyun.cn/v2/tts"))
+        self.app_id = getattr(settings, "XFYUN_APP_ID", os.getenv("XFYUN_APP_ID", ""))
+        self.api_key = getattr(settings, "XFYUN_API_KEY", os.getenv("XFYUN_API_KEY", ""))
+        self.api_secret = getattr(settings, "XFYUN_API_SECRET", os.getenv("XFYUN_API_SECRET", ""))
+        self.voice = getattr(settings, "XFYUN_TTS_VOICE", os.getenv("XFYUN_TTS_VOICE", "xiaoyan"))
+        self.sample_rate = int(getattr(settings, "XFYUN_TTS_SAMPLE_RATE", os.getenv("XFYUN_TTS_SAMPLE_RATE", "16000")))
+        self.speed = int(getattr(settings, "XFYUN_TTS_SPEED", os.getenv("XFYUN_TTS_SPEED", "50")))
+        self.volume = int(getattr(settings, "XFYUN_TTS_VOLUME", os.getenv("XFYUN_TTS_VOLUME", "50")))
+        self.pitch = int(getattr(settings, "XFYUN_TTS_PITCH", os.getenv("XFYUN_TTS_PITCH", "50")))
+
+    def _ensure_client(self):
+        if websockets is None:
+            raise RuntimeError("websockets not available for XFYUN TTS")
+
+    async def _tts_stream_async(self, text, on_chunk=None):
+        self._ensure_client()
+        if not text.strip():
+            raise ValueError("text is empty")
+        if not self.app_id or not self.api_key or not self.api_secret:
+            raise RuntimeError("XFYUN TTS credentials not configured")
+        signed_url = _tts_create_signed_url(self.url, self.api_key, self.api_secret)
+        req = {
+            "common": {"app_id": self.app_id},
+            "business": {
+                "aue": "lame",
+                "sfl": 1,
+                "auf": f"audio/L16;rate={self.sample_rate}",
+                "vcn": self.voice,
+                "tte": "utf8",
+                "speed": self.speed,
+                "volume": self.volume,
+                "pitch": self.pitch,
+            },
+            "data": {
+                "status": 2,
+                "text": base64.b64encode(text.encode("utf-8")).decode("utf-8"),
+            },
+        }
+        ssl_context = ssl.create_default_context()
+        audio_chunks = []
+        async with websockets.connect(signed_url, ssl=ssl_context) as ws:
+            await ws.send(json.dumps(req, ensure_ascii=False))
+            while True:
+                msg = await ws.recv()
+                if not msg:
+                    break
+                data = json.loads(msg)
+                code = data.get("code", 0)
+                if code != 0:
+                    raise RuntimeError(f"TTS error {code}: {data.get('message', '')}")
+                payload = data.get("data", {})
+                audio_b64 = payload.get("audio")
+                if audio_b64:
+                    chunk = base64.b64decode(audio_b64)
+                    audio_chunks.append(chunk)
+                    if on_chunk is not None:
+                        on_chunk(chunk)
+                if payload.get("status") == 2:
+                    break
+        audio_data = b"".join(audio_chunks)
+        if not audio_data:
+            raise RuntimeError("empty audio from TTS")
+        return audio_data
+
+    def tts_to_file(self, text, output_path, on_chunk=None):
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = None
+        if loop and loop.is_running():
+            raise RuntimeError("tts_to_file cannot be called from a running event loop")
+        audio_data = asyncio.run(self._tts_stream_async(text, on_chunk=on_chunk))
+        os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)
+        with open(output_path, "wb") as f:
+            f.write(audio_data)
+        return output_path
