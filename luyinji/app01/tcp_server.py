@@ -373,27 +373,6 @@ class ESP32TCPServer:
                     error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
                     ai_reply = ""
                     print(f"AI生成失败，返回空回复: {error_msg}")
-
-                if ai_reply:
-                    try:
-                        tts_filename = f"AI回复文件{file_id}.mp3"
-                        tts_filepath = os.path.join(received_files_dir, tts_filename)
-
-                        def _send_tts_chunk(chunk):
-                            try:
-                                header = struct.pack('>I', len(chunk)) + bytes([MSG_TYPE_TTS_AUDIO])
-                                client_socket.sendall(header + chunk)
-                            except Exception as e2:
-                                msg = str(e2).encode('utf-8').decode('utf-8', errors='ignore')
-                                print(f"发送TTS音频块失败: {msg}")
-
-                        print(f"开始调用讯飞TTS生成语音文件并流式发送: {tts_filepath}")
-                        self.tts_service.tts_to_file(ai_reply, tts_filepath, on_chunk=_send_tts_chunk)
-                        print(f"讯飞TTS生成完成: {tts_filepath}")
-                    except Exception as e:
-                        tts_filename = ""
-                        error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
-                        print(f"讯飞TTS生成失败，忽略TTS: {error_msg}")
             else:
                 print("语音转文字结果为空，跳过AI调用和TTS")
 
@@ -414,17 +393,32 @@ class ESP32TCPServer:
                     tts_filename = f"AI回复文件{file_id}.mp3"
                     tts_filepath = os.path.join(received_files_dir, tts_filename)
 
-                    def _send_tts_chunk(chunk):
-                        try:
-                            header = struct.pack('>I', len(chunk)) + bytes([MSG_TYPE_TTS_AUDIO])
-                            client_socket.sendall(header + chunk)
-                        except Exception as e2:
-                            msg = str(e2).encode('utf-8').decode('utf-8', errors='ignore')
-                            print(f"发送TTS音频块失败: {msg}")
-
-                    print(f"开始调用讯飞TTS生成语音文件并流式发送: {tts_filepath}")
-                    self.tts_service.tts_to_file(ai_reply, tts_filepath, on_chunk=_send_tts_chunk)
+                    print(f"开始调用讯飞TTS生成语音文件: {tts_filepath}")
+                    self.tts_service.tts_to_file(ai_reply, tts_filepath)
                     print(f"讯飞TTS生成完成: {tts_filepath}")
+
+                    if os.path.exists(tts_filepath):
+                        with open(tts_filepath, "rb") as f:
+                            mp3_data = f.read()
+
+                        total_len = len(mp3_data)
+                        chunk_size = 512
+                        sent = 0
+                        print(f"开始通过TCP发送TTS MP3数据，总长度: {total_len} 字节")
+                        for i in range(0, total_len, chunk_size):
+                            chunk = mp3_data[i:i + chunk_size]
+                            sent += len(chunk)
+                            header = struct.pack('>I', len(chunk)) + bytes([MSG_TYPE_TTS_AUDIO])
+                            try:
+                                client_socket.sendall(header + chunk)
+                            except Exception as e2:
+                                msg = str(e2).encode('utf-8').decode('utf-8', errors='ignore')
+                                print(f"发送TTS音频块失败: {msg}")
+                                break
+                            time.sleep(0.02)
+                        print(f"TTS MP3发送完成，实际发送: {sent} 字节")
+                    else:
+                        print(f"TTS文件不存在，无法发送: {tts_filepath}")
                 except Exception as e:
                     tts_filename = ""
                     error_msg = str(e).encode('utf-8').decode('utf-8', errors='ignore')
