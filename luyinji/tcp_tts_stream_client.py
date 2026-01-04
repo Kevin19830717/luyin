@@ -5,7 +5,7 @@ import subprocess
 import sys
 import os
 
-SERVER_HOST = "192.168.29.250"
+SERVER_HOST = "172.31.202.250"
 SERVER_PORT = 8888
 
 MSG_TYPE_REGISTER = 1
