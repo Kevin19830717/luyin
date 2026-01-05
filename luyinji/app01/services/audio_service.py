@@ -17,6 +17,11 @@ import hashlib
 import hmac
 import ssl
 import json
+import time
+import random
+import string
+import requests
+from urllib.parse import urlencode, quote
 try:
     import opencc
 except ImportError:
@@ -73,7 +78,6 @@ class AudioService:
     def get_model(cls):
         if cls._model is None:
             cls._ensure_ffmpeg()
-            # 加载 Whisper 模型（基础版）
             cls._model = whisper.load_model("base")
         return cls._model
 
@@ -92,51 +96,30 @@ class AudioService:
             return "00:00"
 
     def convert_to_text(self, audio_path):
-        """转换音频文件为文字（原有方法保持不变）"""
         if not os.path.exists(audio_path):
             raise FileNotFoundError(f"音频文件不存在: {audio_path}")
 
         try:
-            self._ensure_ffmpeg()
-            model = self.get_model()
-            # 使用 Whisper 进行语音识别，指定简体中文
-            result = model.transcribe(audio_path, fp16=False, language="zh")
-            text = result["text"]
-
-            # 繁简转换
-            if opencc:
-                try:
-                    converter = opencc.OpenCC('t2s')  # 繁体转简体
-                    text = converter.convert(text)
-                except Exception as e:
-                    print(f"繁简转换错误: {e}")
-
-            return text
+            client = SparkIatClient()
+            return client.transcribe_file(audio_path)
         except Exception as e:
-            print(f"Whisper 识别错误: {e}")
+            print(f"讯飞转写错误: {e}")
             return ""
 
     def process_pcm_stream(self, pcm_data, sample_rate=16000, channels=1, sample_width=2):
-        """
-        处理PCM音频流数据
-        ESP32-S3通常输出16位单声道PCM数据
-        """
         try:
-            # 将PCM数据转换为numpy数组
-            if isinstance(pcm_data, bytes):
-                # 假设是16位有符号整数
-                audio_array = np.frombuffer(pcm_data, dtype=np.int16)
-                # 归一化到[-1, 1]范围
-                audio_array = audio_array.astype(np.float32) / 32768.0
-            else:
-                audio_array = np.array(pcm_data, dtype=np.float32)
-
-            # 如果是立体声，转换为单声道
-            if channels == 2:
-                audio_array = audio_array.reshape(-1, 2).mean(axis=1)
-
-            return self._transcribe_audio_array(audio_array, sample_rate)
-
+            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as temp_wav:
+                temp_wav_path = temp_wav.name
+            try:
+                with wave.open(temp_wav_path, "wb") as wf:
+                    wf.setnchannels(channels)
+                    wf.setsampwidth(sample_width)
+                    wf.setframerate(sample_rate)
+                    wf.writeframes(pcm_data if isinstance(pcm_data, (bytes, bytearray)) else bytes(pcm_data))
+                return self.convert_to_text(temp_wav_path)
+            finally:
+                if os.path.exists(temp_wav_path):
+                    os.remove(temp_wav_path)
         except Exception as e:
             print(f"PCM流处理错误: {e}")
             return ""
@@ -203,13 +186,25 @@ class AudioService:
         elif format_type.lower() == 'opus':
             return self.process_opus_stream(audio_data, **kwargs)
         elif format_type.lower() == 'wav':
-            # 处理WAV文件数据
             return self._process_wav_data(audio_data)
         elif format_type.lower() == 'raw':
-            # 处理原始音频数据
             return self.process_pcm_stream(audio_data, **kwargs)
         else:
             raise ValueError(f"不支持的音频格式: {format_type}")
+
+    def _process_wav_data(self, wav_data):
+        try:
+            with tempfile.NamedTemporaryFile(suffix='.wav', delete=False) as temp_wav:
+                temp_wav.write(wav_data)
+                temp_wav_path = temp_wav.name
+            try:
+                return self.convert_to_text(temp_wav_path)
+            finally:
+                if os.path.exists(temp_wav_path):
+                    os.remove(temp_wav_path)
+        except Exception as e:
+            print(f"WAV数据处理错误: {e}")
+            return ""
 
     def _transcribe_audio_array(self, audio_array, sample_rate):
         """使用Whisper转写音频数组"""
@@ -257,6 +252,287 @@ class AudioService:
         except Exception as e:
             print(f"OPUS到WAV转换错误: {e}")
             return None
+
+
+class IflyAsrClient:
+    def __init__(self, app_id, access_key_id, access_key_secret, base_url, language):
+        self.app_id = app_id
+        self.access_key_id = access_key_id
+        self.access_key_secret = access_key_secret
+        self.base_url = (base_url or "https://office-api-ist-dx.iflyaisol.com").rstrip("/")
+        self.language = language or "autodialect"
+
+    def _now_str(self):
+        return datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S+0800")
+
+    def _random_str(self, length=16):
+        alphabet = string.ascii_letters + string.digits
+        return "".join(random.choice(alphabet) for _ in range(length))
+
+    def _build_signature(self, params):
+        items = []
+        for k in sorted(params.keys()):
+            if k == "signature":
+                continue
+            v = params[k]
+            if v is None:
+                continue
+            v_str = str(v)
+            if v_str == "":
+                continue
+            items.append(f"{quote(k, safe='')}={quote(v_str, safe='')}")
+        base_string = "&".join(items)
+        digest = hmac.new(
+            self.access_key_secret.encode("utf-8"),
+            base_string.encode("utf-8"),
+            hashlib.sha1,
+        ).digest()
+        return base64.b64encode(digest).decode("utf-8")
+
+    def _upload(self, file_path, duration_ms):
+        with open(file_path, "rb") as f:
+            data = f.read()
+        file_size = len(data)
+        file_name = os.path.basename(file_path)
+        params = {
+            "appId": self.app_id,
+            "accessKeyId": self.access_key_id,
+            "dateTime": self._now_str(),
+            "signatureRandom": self._random_str(),
+            "fileSize": str(file_size),
+            "fileName": file_name,
+            "duration": str(int(duration_ms)),
+            "language": self.language,
+        }
+        signature = self._build_signature(params)
+        url = f"{self.base_url}/v2/upload?{urlencode(params)}"
+        headers = {
+            "Content-Type": "application/octet-stream",
+            "signature": signature,
+        }
+        resp = requests.post(url, headers=headers, data=data, timeout=30)
+        resp.raise_for_status()
+        body = resp.json()
+        if body.get("code") != "000000":
+            raise RuntimeError(f"Ifly upload error: {body}")
+        content = body.get("content", {})
+        order_info = content.get("orderInfo") or {}
+        order_id = order_info.get("orderId") or content.get("orderId")
+        if not order_id:
+            raise RuntimeError(f"Ifly upload no orderId: {body}")
+        estimate = content.get("taskEstimateTime") or 0
+        return order_id, int(estimate)
+
+    def _get_result_once(self, order_id):
+        params = {
+            "appId": self.app_id,
+            "accessKeyId": self.access_key_id,
+            "dateTime": self._now_str(),
+            "signatureRandom": self._random_str(),
+            "orderId": order_id,
+        }
+        signature = self._build_signature(params)
+        url = f"{self.base_url}/v2/getResult?{urlencode(params)}"
+        headers = {"signature": signature}
+        resp = requests.get(url, headers=headers, timeout=15)
+        resp.raise_for_status()
+        body = resp.json()
+        if body.get("code") != "000000":
+            raise RuntimeError(f"Ifly getResult error: {body}")
+        content = body.get("content", {})
+        order_info = content.get("orderInfo") or {}
+        status = order_info.get("status")
+        order_result = content.get("orderResult") or ""
+        if not order_result:
+            return status, ""
+        text = self._extract_text_from_order_result(order_result)
+        return status, text
+
+    def _extract_text_from_order_result(self, order_result):
+        try:
+            outer = json.loads(order_result)
+        except Exception:
+            return str(order_result)
+        lattice = outer.get("lattice") or []
+        texts = []
+        for item in lattice:
+            json_1best = item.get("json_1best")
+            if not json_1best:
+                continue
+            try:
+                inner = json.loads(json_1best)
+            except Exception:
+                continue
+            st = inner.get("st") or {}
+            for rt in st.get("rt", []):
+                for ws in rt.get("ws", []):
+                    for cw in ws.get("cw", []):
+                        w = cw.get("w")
+                        if w:
+                            texts.append(w)
+        return "".join(texts).strip()
+
+    def transcribe_file(self, file_path, timeout=300):
+        duration_ms = 0
+        try:
+            with contextlib.closing(wave.open(file_path, "rb")) as wf:
+                frames = wf.getnframes()
+                rate = wf.getframerate()
+                if rate > 0:
+                    duration_ms = int(frames / float(rate) * 1000)
+        except Exception:
+            try:
+                size = os.path.getsize(file_path)
+                duration_ms = int(size / (16000 * 2) * 1000)
+            except Exception:
+                duration_ms = 60000
+        order_id, estimate = self._upload(file_path, duration_ms or 60000)
+        start = time.time()
+        wait = max(2, min(estimate / 1000.0, 10))
+        time.sleep(wait)
+        while True:
+            status, text = self._get_result_once(order_id)
+            if status == 3 and text:
+                return text
+            if status == -1:
+                raise RuntimeError("Ifly ASR failed")
+            if time.time() - start > timeout:
+                raise RuntimeError("Ifly ASR timeout")
+            time.sleep(3)
+
+
+class SparkIatClient:
+    def __init__(self):
+        self.ws_url = "wss://iat.cn-huabei-1.xf-yun.com/v1"
+        self.app_id = getattr(settings, "SPARK_APP_ID", "")
+        self.api_key = getattr(settings, "SPARK_API_KEY", "")
+        self.api_secret = getattr(settings, "SPARK_API_SECRET", "")
+
+    def _rfc1123_date(self):
+        return datetime.datetime.now(datetime.timezone.utc).strftime("%a, %d %b %Y %H:%M:%S GMT")
+
+    def _create_signed_url(self):
+        from urllib.parse import urlencode, urlparse
+        parsed = urlparse(self.ws_url)
+        host = parsed.hostname or ""
+        path = parsed.path or "/"
+        date = self._rfc1123_date()
+        signature_origin = f"host: {host}\n" f"date: {date}\n" f"GET {path} HTTP/1.1"
+        signature_sha = hmac.new(
+            self.api_secret.encode("utf-8"),
+            signature_origin.encode("utf-8"),
+            digestmod=hashlib.sha256,
+        ).digest()
+        signature_sha_base64 = base64.b64encode(signature_sha).decode("utf-8")
+        authorization_origin = (
+            f'api_key="{self.api_key}", algorithm="hmac-sha256", '
+            f'headers="host date request-line", signature="{signature_sha_base64}"'
+        )
+        authorization = base64.b64encode(authorization_origin.encode("utf-8")).decode("utf-8")
+        query = urlencode({"authorization": authorization, "date": date, "host": host})
+        return f"{self.ws_url}?{query}"
+
+    async def _transcribe_async(self, file_path):
+        if websockets is None:
+            raise RuntimeError("websockets not available for Spark IAT")
+        if not self.app_id or not self.api_key or not self.api_secret:
+            raise RuntimeError("Spark IAT credentials not configured")
+
+        signed_url = self._create_signed_url()
+
+        with open(file_path, "rb") as f:
+            audio_data = f.read()
+
+        frame_size = 1280
+        interval_ms = 40
+
+        header = {
+            "app_id": self.app_id,
+        }
+        parameter = {
+            "iat": {
+                "domain": "slm",
+                "language": "mul_cn",
+                "accent": "mandarin",
+            }
+        }
+
+        ssl_context = ssl.create_default_context()
+        result_texts = []
+
+        async with websockets.connect(signed_url, ssl=ssl_context) as ws:
+            first_chunk = audio_data[:frame_size]
+            await ws.send(
+                json.dumps(
+                    {
+                        "header": {"app_id": self.app_id, "status": 0},
+                        "parameter": parameter,
+                        "payload": {
+                            "audio": {
+                                "audio": base64.b64encode(first_chunk).decode("utf-8"),
+                                "encoding": "raw",
+                            }
+                        },
+                    },
+                    ensure_ascii=False,
+                )
+            )
+
+            idx = frame_size
+            while idx < len(audio_data):
+                chunk = audio_data[idx : idx + frame_size]
+                idx += frame_size
+                status = 1 if idx < len(audio_data) else 2
+                await asyncio.sleep(interval_ms / 1000.0)
+                await ws.send(
+                    json.dumps(
+                        {
+                            "header": {"app_id": self.app_id, "status": status},
+                            "parameter": parameter if status == 1 else {},
+                            "payload": {
+                                "audio": {
+                                    "audio": base64.b64encode(chunk).decode("utf-8"),
+                                    "encoding": "raw",
+                                }
+                            },
+                        },
+                        ensure_ascii=False,
+                    )
+                )
+                if status == 2:
+                    break
+
+            while True:
+                msg = await ws.recv()
+                if not msg:
+                    break
+                data = json.loads(msg)
+                code = data.get("code", 0)
+                if code != 0:
+                    raise RuntimeError(f"Spark IAT error {code}: {data.get('message', '')}")
+                payload = data.get("payload") or {}
+                result = payload.get("result") or {}
+                ws_list = []
+                for ws_item in result.get("ws", []):
+                    for cw in ws_item.get("cw", []):
+                        w = cw.get("w")
+                        if w:
+                            ws_list.append(w)
+                if ws_list:
+                    result_texts.append("".join(ws_list))
+                if data.get("status") == 2 or result.get("ls") == 1:
+                    break
+
+        return "".join(result_texts).strip()
+
+    def transcribe_file(self, file_path):
+        try:
+            loop = asyncio.get_running_loop()
+        except RuntimeError:
+            loop = None
+        if loop and loop.is_running():
+            raise RuntimeError("SparkIatClient cannot be called from running event loop")
+        return asyncio.run(self._transcribe_async(file_path))
 
     def _process_wav_data(self, wav_data):
         """处理WAV格式的音频数据"""

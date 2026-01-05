@@ -80,18 +80,10 @@ TEMPLATES = [
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'lyj',
-        'USER': 'root',
-        'PASSWORD': '',
-        'HOST': 'localhost',
-        'PORT': '3306',
-        'OPTIONS': {
-            'charset': 'utf8mb4',
-        },
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
@@ -171,7 +163,13 @@ XFYUN_TTS_SPEED = 50
 XFYUN_TTS_VOLUME = 50
 XFYUN_TTS_PITCH = 50
 
+IFLY_ASR_APP_ID = os.getenv("IFLY_ASR_APP_ID", SPARK_APP_ID)
+IFLY_ASR_ACCESS_KEY_ID = os.getenv("IFLY_ASR_ACCESS_KEY_ID", SPARK_API_KEY)
+IFLY_ASR_ACCESS_KEY_SECRET = os.getenv("IFLY_ASR_ACCESS_KEY_SECRET", SPARK_API_SECRET)
+IFLY_ASR_BASE_URL = os.getenv("IFLY_ASR_BASE_URL", "https://office-api-ist-dx.iflyaisol.com")
+IFLY_ASR_LANGUAGE = os.getenv("IFLY_ASR_LANGUAGE", "autodialect")
+
 # 禁用Daphne的响应缓冲
 ASGI_THREADS = 1
 DAPHNE_BUFFER_SIZE = 1
-WHISPER_MODEL_NAME = "small"      # 或 "large-v2"，看你机器吃不吃得消
+WHISPER_MODEL_NAME = "base"      # 或 "large-v2"，看你机器吃不吃得消
