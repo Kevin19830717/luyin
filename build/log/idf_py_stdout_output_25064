@@ -1,0 +1,158 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3818,len:0x1454
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xc00
+load:0x403cc700,len:0x2e04
+entry 0x403c9908
+I (27) boot: ESP-IDF v5.1.2-dirty 2nd stage bootloader
+I (27) boot: compile time Jan  4 2026 14:51:25
+I (27) boot: Multicore bootloader
+I (28) boot: chip revision: v0.2
+I (30) boot.esp32s3: Boot SPI Speed : 80MHz
+I (34) boot.esp32s3: SPI Mode       : DIO
+I (38) boot.esp32s3: SPI Flash Size : 16MB
+I (42) boot: Enabling RNG early entropy source...
+I (46) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (55) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (68) boot:  2 factory          factory app      00 00 00010000 00300000
+I (75) boot:  3 vfs              Unknown data     01 81 003f0000 00800000
+I (81) boot:  4 storage          Unknown data     01 82 00c00000 00400000
+I (88) boot: End of partition table
+I (91) esp_image: segment 0: paddr=00010020 vaddr=3c0e0020 size=52each (339628) map
+I (160) esp_image: segment 1: paddr=00062ed4 vaddr=3fc9a600 size=04960h ( 18784) load
+I (164) esp_image: segment 2: paddr=0006783c vaddr=40374000 size=087dch ( 34780) load
+I (172) esp_image: segment 3: paddr=00070020 vaddr=42000020 size=db004h (897028) map
+I (333) esp_image: segment 4: paddr=0014b02c vaddr=4037c7dc size=0dd38h ( 56632) load
+I (355) boot: Loaded app from partition at offset 0x10000
+I (355) boot: Disabling RNG early entropy source...
+I (365) cpu_start: Multicore app
+I (365) octal_psram: vendor id    : 0x0d (AP)
+I (365) octal_psram: dev id       : 0x02 (generation 3)
+I (366) octal_psram: density      : 0x03 (64 Mbit)
+I (370) octal_psram: good-die     : 0x01 (Pass)
+I (374) octal_psram: Latency      : 0x01 (Fixed)
+I (379) octal_psram: VCC          : 0x01 (3V)
+I (383) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (388) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (393) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (397) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (402) octal_psram: DriveStrength: 0x00 (1/1)
+I (407) MSPI Timing: PSRAM timing tuning index: 5
+I (411) esp_psram: Found 8MB PSRAM device
+I (415) esp_psram: Speed: 80MHz
+I (418) cpu_start: Pro cpu up.
+I (420) cpu_start: Starting app cpu, entry point is 0x40375714
+I (0) cpu_start: App cpu up.
+I (878) esp_psram: SPI SRAM memory test OK
+I (887) cpu_start: Pro cpu start user code
+I (887) cpu_start: cpu freq: 160000000 Hz
+I (887) cpu_start: Application information:
+I (888) cpu_start: Project name:     audio_serial_transfer_lgh2
+I (893) cpu_start: App version:      84c58a7-dirty
+I (898) cpu_start: Compile time:     Jan  4 2026 22:00:40
+I (903) cpu_start: ELF file SHA256:  b80698a1...
+I (907) cpu_start: ESP-IDF:          v5.1.2-dirty
+I (912) cpu_start: Min chip rev:     v0.0
+I (915) cpu_start: Max chip rev:     v0.99 
+I (919) cpu_start: Chip rev:         v0.2
+I (923) heap_init: Initializing. RAM available for dynamic allocation:
+I (929) heap_init: At 3FCA7388 len 00042388 (264 KiB): DRAM
+I (934) heap_init: At 3FCE9710 len 00005724 (21 KiB): STACK/DRAM
+I (940) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (945) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM
+I (951) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (958) spi_flash: detected chip: boya
+I (961) spi_flash: flash io: dio
+W (964) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h
+I (975) sleep: Configure to isolate all GPIO pins in sleep state
+I (981) sleep: Enable automatic switching of GPIO sleep configuration
+I (987) app_start: Starting scheduler on CPU0
+I (991) app_start: Starting scheduler on CPU1
+I (991) main_task: Started on CPU0
+I (1001) esp_psram: Reserving pool of 48K of internal memory for DMA/internal allocations
+I (1011) main_task: Calling app_main()
+I (1011) MAIN: ========================================
+I (1011) MAIN:    ESP32-S3 音频串口传输系统 (lgh2)
+I (1021) MAIN:    采样率: 16kHz, 16bit, 单声道
+I (1021) MAIN: ========================================
+I (1051) pp: pp rom version: e7ae62f
+I (1051) net80211: net80211 rom version: e7ae62f
+I (1061) wifi:wifi driver task: 3fcbd994, prio:23, stack:6656, core=0
+I (1071) wifi:wifi firmware version: 91b9630
+I (1071) wifi:wifi certification version: v7.0
+I (1071) wifi:config NVS flash: enabled
+I (1071) wifi:config nano formating: disabled
+I (1071) wifi:Init data frame dynamic rx buffer num: 32
+I (1081) wifi:Init static rx mgmt buffer num: 5
+I (1081) wifi:Init management short buffer num: 32
+I (1091) wifi:Init static tx buffer num: 16
+I (1091) wifi:Init tx cache buffer num: 32
+I (1101) wifi:Init static tx FG buffer num: 2
+I (1101) wifi:Init static rx buffer size: 1600
+I (1101) wifi:Init static rx buffer num: 10
+I (1111) wifi:Init dynamic rx buffer num: 32
+I (1111) wifi_init: rx ba win: 6
+I (1111) wifi_init: tcpip mbox: 32
+I (1121) wifi_init: udp mbox: 6
+I (1121) wifi_init: tcp mbox: 6
+I (1121) wifi_init: tcp tx win: 5760
+I (1131) wifi_init: tcp rx win: 5760
+I (1131) wifi_init: tcp mss: 1440
+I (1131) wifi_init: WiFi IRAM OP enabled
+I (1141) wifi_init: WiFi RX IRAM OP enabled
+I (1141) phy_init: phy_version 620,ec7ec30,Sep  5 2023,13:49:13
+I (1241) wifi:mode : sta (50:78:7d:17:56:5c)
+I (1241) wifi:enable tsf
+I (1241) MAIN: WiFi 初始化已启动，等待连接...
+I (1281) wifi:new:<11,2>, old:<1,0>, ap:<255,255>, sta:<11,2>, prof:1
+I (1281) wifi:state: init -> auth (b0)
+I (2281) wifi:state: auth -> init (200)
+I (2281) wifi:new:<11,0>, old:<11,2>, ap:<255,255>, sta:<11,2>, prof:1
+I (4771) wifi:new:<11,2>, old:<11,0>, ap:<255,255>, sta:<11,2>, prof:1
+I (4771) wifi:state: init -> auth (b0)
+I (4801) wifi:state: auth -> assoc (0)
+I (4851) wifi:state: assoc -> run (10)
+I (4911) wifi:connected with REDMI K90, aid = 4, channel 11, 40D, bssid = 7e:26:f4:c8:e6:c0
+I (4911) wifi:security: WPA2-PSK, phy: bgn, rssi: -11
+I (4921) wifi:pm start, type: 1
+
+I (4921) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (4981) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (4991) wifi:<ba-add>idx:0 (ifx:0, 7e:26:f4:c8:e6:c0), tid:0, ssn:0, winSize:64
+I (5931) esp_netif_handlers: sta ip: 10.251.75.14, mask: 255.255.255.0, gw: 10.251.75.96
+I (6041) MAIN: WiFi 已连接
+I (6041) MAIN: I2C 初始化完成
+I (6041) gpio: GPIO[1]| InputEn: 1| OutputEn: 1| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (6041) MAIN: LED 初始化完成
+I (6041) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (6051) MAIN: KEY 初始化完成
+I (6051) gpio: GPIO[40]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (6061) MAIN: XL9555 初始化完成
+I (8071) ESP8388: ESP8388 Success!!!
+I (8071) MAIN: ES8388 初始化完成
+I (8071) MAIN: I2S 初始化完成
+I (8071) UART_AUDIO: 串口音频模块初始化完成, UART1, 波特率: 230400
+I (8071) MAIN: UART音频模块初始化完成
+I (8081) UART_AUDIO: 串口接收任务启动 (批量读取模式)
+I (8081) UART_AUDIO: 音频处理任务启动
+I (8081) UART_AUDIO: 录音任务启动
+I (8091) MAIN: 音频处理任务已启动
+I (8091) MAIN: ========================================
+I (8101) MAIN:    系统启动完成!
+I (8101) MAIN:    KEY0: 录音并发送到后端
+I (8111) MAIN:    KEY1: 返回空闲模式
+I (8111) MAIN:    音频串口: UART1 (TX=17, RX=18)
+I (8111) MAIN:    日志串口: UART0 (USB)
+I (8121) MAIN: ========================================
+I (8121) main_task: Returned from app_main()
+I (11801) UART_AUDIO: 开始录音
+I (11801) MAIN: 按键触发: 开始录音
+I (12401) UART_AUDIO: 停止录音
+I (12401) MAIN: 按键触发: 停止录音
+E (12401) MAIN: 发送录音到后端失败: 259 (大小: 20480 字节)

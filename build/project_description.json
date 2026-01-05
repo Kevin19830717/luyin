@@ -1,7 +1,7 @@
 {
     "version":            "1",
     "project_name":       "audio_serial_transfer_lgh2",
-    "project_version":    "84c58a7-dirty",
+    "project_version":    "93591d1-dirty",
     "project_path":       "C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader",
     "idf_path":           "D:/Espressif/frameworks/esp-idf-v5.1.2",
     "build_dir":          "C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build",

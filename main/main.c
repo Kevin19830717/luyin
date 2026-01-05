@@ -182,7 +182,7 @@ void app_main(void)
         vTaskDelay(pdMS_TO_TICKS(200));
     }
 
-    tcp_client_init("172.31.202.250", 8888);
+    tcp_client_init("10.164.12.141", 8888);
     tcp_register_callbacks(on_ai_text_received, on_tts_audio_received);
     tcp_send_device_register("lgh2_s3", "v1.0");
 
