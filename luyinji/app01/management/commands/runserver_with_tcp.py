@@ -27,13 +27,13 @@ class Command(RunserverCommand):
         parser.add_argument(
             '--tcp-host',
             type=str,
-            default='172.31.202.250',
-            help='TCP服务器主机地址 (默认: 172.31.202.250)',
+            default='10.164.12.141',
+            help='TCP服务器主机地址 (默认: 10.164.12.141)',
         )
 
     def handle(self, *args, **options):
         # 获取TCP服务器配置
-        tcp_host = options.get('tcp_host', '172.31.202.250')
+        tcp_host = options.get('tcp_host', '10.164.12.141')
         tcp_port = options.get('tcp_port', 8888)
 
         # 检查锁文件和进程状态

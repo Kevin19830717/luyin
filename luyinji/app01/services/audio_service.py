@@ -100,10 +100,11 @@ class AudioService:
             raise FileNotFoundError(f"音频文件不存在: {audio_path}")
 
         try:
-            client = SparkIatClient()
-            return client.transcribe_file(audio_path)
+            self._ensure_ffmpeg()
+            audio = whisper.load_audio(audio_path)
+            return self._transcribe_audio_array(audio, 16000)
         except Exception as e:
-            print(f"讯飞转写错误: {e}")
+            print(f"Whisper转写错误: {e}")
             return ""
 
     def process_pcm_stream(self, pcm_data, sample_rate=16000, channels=1, sample_width=2):
@@ -440,11 +441,15 @@ class SparkIatClient:
 
         signed_url = self._create_signed_url()
 
-        with open(file_path, "rb") as f:
-            audio_data = f.read()
+        try:
+            with contextlib.closing(wave.open(file_path, "rb")) as wf:
+                frames = wf.getnframes()
+                audio_data = wf.readframes(frames)
+        except Exception:
+            with open(file_path, "rb") as f:
+                audio_data = f.read()
 
         frame_size = 1280
-        interval_ms = 40
 
         header = {
             "app_id": self.app_id,
@@ -471,6 +476,7 @@ class SparkIatClient:
                             "audio": {
                                 "audio": base64.b64encode(first_chunk).decode("utf-8"),
                                 "encoding": "raw",
+                                "status": 0,
                             }
                         },
                     },
@@ -480,10 +486,9 @@ class SparkIatClient:
 
             idx = frame_size
             while idx < len(audio_data):
-                chunk = audio_data[idx : idx + frame_size]
+                chunk = audio_data[idx: idx + frame_size]
                 idx += frame_size
                 status = 1 if idx < len(audio_data) else 2
-                await asyncio.sleep(interval_ms / 1000.0)
                 await ws.send(
                     json.dumps(
                         {
@@ -493,6 +498,7 @@ class SparkIatClient:
                                 "audio": {
                                     "audio": base64.b64encode(chunk).decode("utf-8"),
                                     "encoding": "raw",
+                                    "status": status,
                                 }
                             },
                         },

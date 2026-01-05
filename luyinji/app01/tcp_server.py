@@ -333,9 +333,13 @@ class ESP32TCPServer:
                 with open(wav_filepath, 'wb') as f:
                     f.write(audio_data)
                 print("WAV文件已保存，开始语音转文字处理...")
+                if len(audio_data) > 44:
+                    pcm_data = audio_data[44:]
+                else:
+                    pcm_data = audio_data
                 text = self.audio_service.process_audio_stream(
-                    audio_data,
-                    format_type='wav',
+                    pcm_data,
+                    format_type='pcm',
                     sample_rate=sample_rate,
                     channels=channels
                 )
