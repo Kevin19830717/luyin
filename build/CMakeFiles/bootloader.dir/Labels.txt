@@ -1,13 +1,13 @@
 # Target labels
  bootloader
 # Source files and their labels
-D:/Code/36_bootloader/build/CMakeFiles/bootloader
-D:/Code/36_bootloader/build/CMakeFiles/bootloader.rule
-D:/Code/36_bootloader/build/CMakeFiles/bootloader-complete.rule
-D:/Code/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
-D:/Code/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
-D:/Code/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
-D:/Code/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
-D:/Code/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
-D:/Code/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
-D:/Code/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule
+C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/CMakeFiles/bootloader
+C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/CMakeFiles/bootloader.rule
+C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/CMakeFiles/bootloader-complete.rule
+C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-build.rule
+C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-configure.rule
+C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-download.rule
+C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-install.rule
+C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-mkdir.rule
+C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-patch.rule
+C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/bootloader-prefix/src/bootloader-stamp/bootloader-update.rule

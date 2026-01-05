@@ -1,0 +1,62 @@
+[0/1] Re-running CMake...
+-- ccache will be used for faster recompilation
+-- Building ESP-IDF components for target esp32s3
+Processing 4 dependencies:
+[1/4] espressif/esp_audio_codec (2.4.0)
+[2/4] espressif/esp_tinyusb (1.7.6~2)
+[3/4] espressif/tinyusb (0.19.0~2)
+[4/4] idf (5.1.2)
+-- Project sdkconfig file C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/sdkconfig
+-- App "audio_serial_transfer_lgh2" version: 84c58a7-dirty
+-- Adding linker script C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/esp-idf/esp_system/ld/memory.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system/ld/esp32s3/sections.ld.in
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_rom/esp32s3/ld/esp32s3.rom.newlib.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script D:/Espressif/frameworks/esp-idf-v5.1.2/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- Components: BSP NET app_trace app_update bootloader bootloader_support bt cmock console cxx driver efuse esp-tls esp_adc esp_app_format esp_coex esp_common esp_eth esp_event esp_gdbstub esp_hid esp_http_client esp_http_server esp_https_ota esp_https_server esp_hw_support esp_lcd esp_local_ctrl esp_mm esp_netif esp_netif_stack esp_partition esp_phy esp_pm esp_psram esp_ringbuf esp_rom esp_system esp_timer esp_wifi espcoredump espressif__esp_audio_codec espressif__esp_tinyusb espressif__tinyusb esptool_py fatfs freertos hal heap http_parser idf_test ieee802154 json log lwip main mbedtls mqtt newlib nvs_flash openthread partition_table perfmon protobuf-c protocomm pthread sdmmc soc spi_flash spiffs tcp_transport touch_element ulp unity usb vfs wear_levelling wifi_provisioning wpa_supplicant xtensa
+-- Component paths: C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/components/BSP C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/components/NET D:/Espressif/frameworks/esp-idf-v5.1.2/components/app_trace D:/Espressif/frameworks/esp-idf-v5.1.2/components/app_update D:/Espressif/frameworks/esp-idf-v5.1.2/components/bootloader D:/Espressif/frameworks/esp-idf-v5.1.2/components/bootloader_support D:/Espressif/frameworks/esp-idf-v5.1.2/components/bt D:/Espressif/frameworks/esp-idf-v5.1.2/components/cmock D:/Espressif/frameworks/esp-idf-v5.1.2/components/console D:/Espressif/frameworks/esp-idf-v5.1.2/components/cxx D:/Espressif/frameworks/esp-idf-v5.1.2/components/driver D:/Espressif/frameworks/esp-idf-v5.1.2/components/efuse D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp-tls D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_adc D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_app_format D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_coex D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_common D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_eth D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_event D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_gdbstub D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_hid D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_http_client D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_http_server D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_https_ota D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_https_server D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_hw_support D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_lcd D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_local_ctrl D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_mm D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_netif D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_netif_stack D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_partition D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_phy D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_pm D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_psram D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_ringbuf D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_rom D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_system D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_timer D:/Espressif/frameworks/esp-idf-v5.1.2/components/esp_wifi D:/Espressif/frameworks/esp-idf-v5.1.2/components/espcoredump C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/managed_components/espressif__esp_audio_codec C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/managed_components/espressif__esp_tinyusb C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/managed_components/espressif__tinyusb D:/Espressif/frameworks/esp-idf-v5.1.2/components/esptool_py D:/Espressif/frameworks/esp-idf-v5.1.2/components/fatfs D:/Espressif/frameworks/esp-idf-v5.1.2/components/freertos D:/Espressif/frameworks/esp-idf-v5.1.2/components/hal D:/Espressif/frameworks/esp-idf-v5.1.2/components/heap D:/Espressif/frameworks/esp-idf-v5.1.2/components/http_parser D:/Espressif/frameworks/esp-idf-v5.1.2/components/idf_test D:/Espressif/frameworks/esp-idf-v5.1.2/components/ieee802154 D:/Espressif/frameworks/esp-idf-v5.1.2/components/json D:/Espressif/frameworks/esp-idf-v5.1.2/components/log D:/Espressif/frameworks/esp-idf-v5.1.2/components/lwip C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/main D:/Espressif/frameworks/esp-idf-v5.1.2/components/mbedtls D:/Espressif/frameworks/esp-idf-v5.1.2/components/mqtt D:/Espressif/frameworks/esp-idf-v5.1.2/components/newlib D:/Espressif/frameworks/esp-idf-v5.1.2/components/nvs_flash D:/Espressif/frameworks/esp-idf-v5.1.2/components/openthread D:/Espressif/frameworks/esp-idf-v5.1.2/components/partition_table D:/Espressif/frameworks/esp-idf-v5.1.2/components/perfmon D:/Espressif/frameworks/esp-idf-v5.1.2/components/protobuf-c D:/Espressif/frameworks/esp-idf-v5.1.2/components/protocomm D:/Espressif/frameworks/esp-idf-v5.1.2/components/pthread D:/Espressif/frameworks/esp-idf-v5.1.2/components/sdmmc D:/Espressif/frameworks/esp-idf-v5.1.2/components/soc D:/Espressif/frameworks/esp-idf-v5.1.2/components/spi_flash D:/Espressif/frameworks/esp-idf-v5.1.2/components/spiffs D:/Espressif/frameworks/esp-idf-v5.1.2/components/tcp_transport D:/Espressif/frameworks/esp-idf-v5.1.2/components/touch_element D:/Espressif/frameworks/esp-idf-v5.1.2/components/ulp D:/Espressif/frameworks/esp-idf-v5.1.2/components/unity D:/Espressif/frameworks/esp-idf-v5.1.2/components/usb D:/Espressif/frameworks/esp-idf-v5.1.2/components/vfs D:/Espressif/frameworks/esp-idf-v5.1.2/components/wear_levelling D:/Espressif/frameworks/esp-idf-v5.1.2/components/wifi_provisioning D:/Espressif/frameworks/esp-idf-v5.1.2/components/wpa_supplicant D:/Espressif/frameworks/esp-idf-v5.1.2/components/xtensa
+-- Configuring done
+-- Generating done
+-- Build files have been written to: C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build
+[1/956] Generating memory.ld linker script...
+[2/956] Generating ../../partition_table/partition-table.bin
+FAILED: partition_table/partition-table.bin C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/partition_table/partition-table.bin 
+cmd.exe /C "cd /D C:\Users\Kevin\Desktop\python\pythonProject7\lgh2\36_bootloader\build\esp-idf\partition_table && D:\Espressif\python_env\idf5.1_py3.11_env\Scripts\python.exe D:/Espressif/frameworks/esp-idf-v5.1.2/components/partition_table/gen_esp32part.py -q --offset 0x8000 --flash-size 2MB -- C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/partitions-16MiB.csv C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/partition_table/partition-table.bin && D:\Espressif\tools\cmake\3.24.0\bin\cmake.exe -E echo "Partition table binary generated. Contents:" && D:\Espressif\tools\cmake\3.24.0\bin\cmake.exe -E echo ******************************************************************************* && D:\Espressif\python_env\idf5.1_py3.11_env\Scripts\python.exe D:/Espressif/frameworks/esp-idf-v5.1.2/components/partition_table/gen_esp32part.py -q --offset 0x8000 --flash-size 2MB -- C:/Users/Kevin/Desktop/python/pythonProject7/lgh2/36_bootloader/build/partition_table/partition-table.bin && D:\Espressif\tools\cmake\3.24.0\bin\cmake.exe -E echo *******************************************************************************"
+Partitions tables occupies 16.0MB of flash (16777216 bytes) which does not fit in configured flash size 2MB. Change the flash size in menuconfig under the 'Serial Flasher Config' menu.
+[3/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/poly1305.c.obj
+[4/956] Building C object esp-idf/mbedtls/mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/Hacl_Curve25519_joined.c.obj
+[5/956] Building C object esp-idf/mbedtls/mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/x25519.c.obj
+[6/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/aesni.c.obj
+[7/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/bignum_mod_raw.c.obj
+[8/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/aesce.c.obj
+[9/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/bignum_mod.c.obj
+[10/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/chachapoly.c.obj
+[11/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/chacha20.c.obj
+[12/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/dhm.c.obj
+[13/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/camellia.c.obj
+[14/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/des.c.obj
+[15/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/platform_util.c.obj
+[16/956] Building C object esp-idf/mbedtls/mbedtls/3rdparty/everest/CMakeFiles/everest.dir/library/everest.c.obj
+[17/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/constant_time.c.obj
+[18/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/base64.c.obj
+[19/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/aria.c.obj
+[20/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/asn1parse.c.obj
+[21/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ccm.c.obj
+[22/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/bignum.c.obj
+[23/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/cmac.c.obj
+[24/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/asn1write.c.obj
+[25/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/ctr_drbg.c.obj
+[26/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/aes.c.obj
+[27/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/bignum_core.c.obj
+[28/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/cipher_wrap.c.obj
+[29/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/cipher.c.obj
+[30/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_cipher.c.obj
+[31/956] Building C object esp-idf/mbedtls/mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/p256-m/p256-m.c.obj
+[32/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_aead.c.obj
+[33/956] Building C object esp-idf/mbedtls/mbedtls/3rdparty/p256-m/CMakeFiles/p256m.dir/p256-m_driver_entrypoints.c.obj
+[34/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto_client.c.obj
+[35/956] Building C object esp-idf/mbedtls/mbedtls/library/CMakeFiles/mbedcrypto.dir/psa_crypto.c.obj
+ninja: build stopped: subcommand failed.

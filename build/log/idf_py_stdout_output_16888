@@ -1,0 +1,1731 @@
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3818,len:0x1454
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xc00
+load:0x403cc700,len:0x2e04
+entry 0x403c9908
+I (27) boot: ESP-IDF v5.1.2-dirty 2nd stage bootloader
+I (27) boot: compile time Jan  4 2026 14:51:25
+I (27) boot: Multicore bootloader
+I (28) boot: chip revision: v0.2
+I (30) boot.esp32s3: Boot SPI Speed : 80MHz
+I (34) boot.esp32s3: SPI Mode       : DIO
+I (38) boot.esp32s3: SPI Flash Size : 16MB
+I (42) boot: Enabling RNG early entropy source...
+I (46) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (55) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (68) boot:  2 factory          factory app      00 00 00010000 00300000
+I (75) boot:  3 vfs              Unknown data     01 81 003f0000 00800000
+I (81) boot:  4 storage          Unknown data     01 82 00c00000 00400000
+I (88) boot: End of partition table
+I (91) esp_image: segment 0: paddr=00010020 vaddr=3c0e0020 size=52each (339628) map
+I (160) esp_image: segment 1: paddr=00062ed4 vaddr=3fc9a600 size=04960h ( 18784) load
+I (164) esp_image: segment 2: paddr=0006783c vaddr=40374000 size=087dch ( 34780) load
+I (172) esp_image: segment 3: paddr=00070020 vaddr=42000020 size=db004h (897028) map
+I (333) esp_image: segment 4: paddr=0014b02c vaddr=4037c7dc size=0dd38h ( 56632) load
+I (355) boot: Loaded app from partition at offset 0x10000
+I (355) boot: Disabling RNG early entropy source...
+I (365) cpu_start: Multicore app
+I (365) octal_psram: vendor id    : 0x0d (AP)
+I (365) octal_psram: dev id       : 0x02 (generation 3)
+I (366) octal_psram: density      : 0x03 (64 Mbit)
+I (370) octal_psram: good-die     : 0x01 (Pass)
+I (374) octal_psram: Latency      : 0x01 (Fixed)
+I (379) octal_psram: VCC          : 0x01 (3V)
+I (383) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (388) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (393) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (397) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (402) octal_psram: DriveStrength: 0x00 (1/1)
+I (407) MSPI Timing: PSRAM timing tuning index: 5
+I (411) esp_psram: Found 8MB PSRAM device
+I (415) esp_psram: Speed: 80MHz
+I (418) cpu_start: Pro cpu up.
+I (420) cpu_start: Starting app cpu, entry point is 0x40375714
+I (0) cpu_start: App cpu up.
+I (878) esp_psram: SPI SRAM memory test OK
+I (887) cpu_start: Pro cpu start user code
+I (887) cpu_start: cpu freq: 160000000 Hz
+I (887) cpu_start: Application information:
+I (888) cpu_start: Project name:     audio_serial_transfer_lgh2
+I (893) cpu_start: App version:      84c58a7-dirty
+I (898) cpu_start: Compile time:     Jan  4 2026 22:00:40
+I (903) cpu_start: ELF file SHA256:  b80698a1...
+I (907) cpu_start: ESP-IDF:          v5.1.2-dirty
+I (912) cpu_start: Min chip rev:     v0.0
+I (915) cpu_start: Max chip rev:     v0.99 
+I (919) cpu_start: Chip rev:         v0.2
+I (923) heap_init: Initializing. RAM available for dynamic allocation:
+I (929) heap_init: At 3FCA7388 len 00042388 (264 KiB): DRAM
+I (934) heap_init: At 3FCE9710 len 00005724 (21 KiB): STACK/DRAM
+I (940) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (945) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM
+I (951) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (958) spi_flash: detected chip: boya
+I (961) spi_flash: flash io: dio
+W (964) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h
+I (975) sleep: Configure to isolate all GPIO pins in sleep state
+I (981) sleep: Enable automatic switching of GPIO sleep configuration
+I (987) app_start: Starting scheduler on CPU0
+I (991) app_start: Starting scheduler on CPU1
+I (991) main_task: Started on CPU0
+I (1001) esp_psram: Reserving pool of 48K of internal memory for DMA/internal allocations
+I (1011) main_task: Calling app_main()
+I (1011) MAIN: ========================================
+I (1011) MAIN:    ESP32-S3 音频串口传输系统 (lgh2)
+I (1021) MAIN:    采样率: 16kHz, 16bit, 单声道
+I (1021) MAIN: ========================================
+I (1051) pp: pp rom version: e7ae62f
+I (1051) net80211: net80211 rom version: e7ae62f
+I (1061) wifi:wifi driver task: 3fcbd994, prio:23, stack:6656, core=0
+I (1071) wifi:wifi firmware version: 91b9630
+I (1071) wifi:wifi certification version: v7.0
+I (1071) wifi:config NVS flash: enabled
+I (1071) wifi:config nano formating: disabled
+I (1071) wifi:Init data frame dynamic rx buffer num: 32
+I (1081) wifi:Init static rx mgmt buffer num: 5
+I (1081) wifi:Init management short buffer num: 32
+I (1091) wifi:Init static tx buffer num: 16
+I (1091) wifi:Init tx cache buffer num: 32
+I (1101) wifi:Init static tx FG buffer num: 2
+I (1101) wifi:Init static rx buffer size: 1600
+I (1101) wifi:Init static rx buffer num: 10
+I (1111) wifi:Init dynamic rx buffer num: 32
+I (1111) wifi_init: rx ba win: 6
+I (1111) wifi_init: tcpip mbox: 32
+I (1121) wifi_init: udp mbox: 6
+I (1121) wifi_init: tcp mbox: 6
+I (1121) wifi_init: tcp tx win: 5760
+I (1131) wifi_init: tcp rx win: 5760
+I (1131) wifi_init: tcp mss: 1440
+I (1131) wifi_init: WiFi IRAM OP enabled
+I (1141) wifi_init: WiFi RX IRAM OP enabled
+I (1141) phy_init: phy_version 620,ec7ec30,Sep  5 2023,13:49:13
+I (1191) wifi:mode : sta (50:78:7d:17:56:5c)
+I (1191) wifi:enable tsf
+I (1191) MAIN: WiFi 初始化已启动，等待连接...
+I (1201) wifi:new:<11,2>, old:<1,0>, ap:<255,255>, sta:<11,2>, prof:1
+I (1201) wifi:state: init -> auth (b0)
+I (2201) wifi:state: auth -> init (200)
+I (2201) wifi:new:<11,0>, old:<11,2>, ap:<255,255>, sta:<11,2>, prof:1
+I (4621) wifi:new:<11,2>, old:<11,0>, ap:<255,255>, sta:<11,2>, prof:1
+I (4621) wifi:state: init -> auth (b0)
+I (4631) wifi:state: auth -> assoc (0)
+I (4651) wifi:state: assoc -> run (10)
+I (4671) wifi:connected with REDMI K90, aid = 4, channel 11, 40D, bssid = 5a:4c:bd:1c:a5:6f
+I (4671) wifi:security: WPA2-PSK, phy: bgn, rssi: -28
+I (4671) wifi:pm start, type: 1
+
+I (4671) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (4701) wifi:<ba-add>idx:0 (ifx:0, 5a:4c:bd:1c:a5:6f), tid:0, ssn:1, winSize:64
+I (4721) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (5681) esp_netif_handlers: sta ip: 172.31.202.14, mask: 255.255.255.0, gw: 172.31.202.26
+I (5791) MAIN: WiFi 已连接
+I (5791) MAIN: I2C 初始化完成
+I (5791) gpio: GPIO[1]| InputEn: 1| OutputEn: 1| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (5791) MAIN: LED 初始化完成
+I (5791) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (5801) MAIN: KEY 初始化完成
+I (5801) gpio: GPIO[40]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (5811) MAIN: XL9555 初始化完成
+I (7821) ESP8388: ESP8388 Success!!!
+I (7821) MAIN: ES8388 初始化完成
+I (7821) MAIN: I2S 初始化完成
+I (7821) UART_AUDIO: 串口音频模块初始化完成, UART1, 波特率: 230400
+I (7821) MAIN: UART音频模块初始化完成
+I (7831) UART_AUDIO: 串口接收任务启动 (批量读取模式)
+I (7831) UART_AUDIO: 音频处理任务启动
+I (7831) UART_AUDIO: 录音任务启动
+I (7841) MAIN: 音频处理任务已启动
+I (7841) MAIN: ========================================
+I (7851) MAIN:    系统启动完成!
+I (7851) MAIN:    KEY0: 录音并发送到后端
+I (7861) MAIN:    KEY1: 返回空闲模式
+I (7861) MAIN:    音频串口: UART1 (TX=17, RX=18)
+I (7861) MAIN:    日志串口: UART0 (USB)
+I (7871) MAIN: ========================================
+I (7871) main_task: Returned from app_main()
+I (20151) UART_AUDIO: 开始录音
+I (20151) MAIN: 按键触发: 开始录音
+I (21001) UART_AUDIO: 停止录音
+I (21001) MAIN: 按键触发: 停止录音
+E (21001) MAIN: 发送录音到后端失败: 259 (大小: 26624 字节)
+I (49451) UART_AUDIO: 开始录音
+I (49451) MAIN: 按键触发: 开始录音
+I (53451) UART_AUDIO: 停止录音
+I (53451) MAIN: 按键触发: 停止录音
+I (53701) MAIN: 已发送录音到后端, 大小: 98304 字节
+I (59721) MAIN: AI 文本响应: file_id=0, time=0.000000, text={"type": "audio_processed", "text": "第二档456790", "ai_reply": "您提到的“第二档456790”这个表述，我无法准确理解其具体含义。如果您能提供更多的上下文信息或详细说明，我将更好地帮助您。", "wav_file": "对话测试文件1.wav", "tts_file": "", "file_id": 1, "timestamp": 1767535628.53905}
+I (61771) MP3_DEC: MP3 解码器初始化完成 (输出缓冲区: 8192 字节)
+I (61771) MP3_DEC: 缓冲区前8字节: FF F3 68 C4 00 00 00 00
+I (61771) MP3_DEC: 解码 #1: ret=0, consumed=216, decoded=1152, pos=0, len=512
+I (61781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61831) MP3_DEC: 解码 #11: ret=0, consumed=216, decoded=1152, pos=0, len=616
+I (61831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61981) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (61991) MP3_DEC: 解码 #21: ret=0, consumed=216, decoded=1152, pos=216, len=640
+I (62001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62231) MP3_DEC: 解码 #31: ret=0, consumed=216, decoded=1152, pos=432, len=664
+I (62231) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62361) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62521) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62551) MP3_DEC: 解码 #41: ret=0, consumed=216, decoded=1152, pos=216, len=552
+I (62551) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62591) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62681) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62841) MP3_DEC: 解码 #51: ret=0, consumed=216, decoded=1152, pos=0, len=656
+I (62841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (62971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63031) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63161) MP3_DEC: 解码 #61: ret=0, consumed=216, decoded=1152, pos=432, len=680
+I (63161) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63321) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63481) MP3_DEC: 解码 #71: ret=0, consumed=216, decoded=1152, pos=216, len=568
+I (63481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63771) MP3_DEC: 解码 #81: ret=0, consumed=216, decoded=1152, pos=0, len=672
+I (63771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63961) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (63991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64091) MP3_DEC: 解码 #91: ret=0, consumed=216, decoded=1152, pos=432, len=696
+I (64091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64121) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64151) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64281) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64381) MP3_DEC: 解码 #101: ret=0, consumed=216, decoded=1152, pos=0, len=584
+I (64381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64601) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64691) MP3_DEC: 解码 #111: ret=-3, consumed=0, decoded=0, pos=432, len=608
+I (64701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64761) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64951) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (64981) MP3_DEC: 解码 #121: ret=0, consumed=216, decoded=1152, pos=216, len=712
+I (64991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65111) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65241) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65311) MP3_DEC: 解码 #131: ret=0, consumed=216, decoded=1152, pos=0, len=600
+I (65311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65401) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65561) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65591) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65621) MP3_DEC: 解码 #141: ret=-3, consumed=0, decoded=0, pos=432, len=624
+I (65631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65721) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65911) MP3_DEC: 解码 #151: ret=0, consumed=216, decoded=1152, pos=0, len=512
+I (65911) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (65981) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66201) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66271) MP3_DEC: 解码 #161: ret=0, consumed=216, decoded=1152, pos=0, len=616
+I (66271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66361) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66551) MP3_DEC: 解码 #171: ret=0, consumed=216, decoded=1152, pos=216, len=640
+I (66551) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66681) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66841) MP3_DEC: 解码 #181: ret=0, consumed=216, decoded=1152, pos=432, len=664
+I (66841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (66971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67031) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67161) MP3_DEC: 解码 #191: ret=0, consumed=216, decoded=1152, pos=216, len=552
+I (67161) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67321) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67351) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67451) MP3_DEC: 解码 #201: ret=0, consumed=216, decoded=1152, pos=0, len=656
+I (67451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67551) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67641) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67771) MP3_DEC: 解码 #211: ret=0, consumed=216, decoded=1152, pos=432, len=680
+I (67771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (67991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68091) MP3_DEC: 解码 #221: ret=0, consumed=216, decoded=1152, pos=216, len=568
+I (68091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68121) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68151) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68281) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68381) MP3_DEC: 解码 #231: ret=0, consumed=216, decoded=1152, pos=0, len=672
+I (68381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68601) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68701) MP3_DEC: 解码 #241: ret=0, consumed=216, decoded=1152, pos=432, len=696
+I (68701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68761) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68951) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (68981) MP3_DEC: 解码 #251: ret=0, consumed=216, decoded=1152, pos=0, len=584
+I (68991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69081) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69241) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69301) MP3_DEC: 解码 #261: ret=-3, consumed=0, decoded=0, pos=432, len=608
+I (69311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69561) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69591) MP3_DEC: 解码 #271: ret=0, consumed=216, decoded=1152, pos=216, len=712
+I (69591) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69721) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69911) MP3_DEC: 解码 #281: ret=0, consumed=216, decoded=1152, pos=0, len=600
+I (69911) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (69941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70111) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70201) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70231) MP3_DEC: 解码 #291: ret=-3, consumed=0, decoded=0, pos=432, len=624
+I (70231) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70361) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70521) MP3_DEC: 解码 #301: ret=0, consumed=216, decoded=1152, pos=0, len=512
+I (70521) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70681) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70871) MP3_DEC: 解码 #311: ret=0, consumed=216, decoded=1152, pos=0, len=616
+I (70881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (70971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71031) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71161) MP3_DEC: 解码 #321: ret=0, consumed=216, decoded=1152, pos=216, len=640
+I (71161) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71321) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71351) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71451) MP3_DEC: 解码 #331: ret=0, consumed=216, decoded=1152, pos=432, len=664
+I (71451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71641) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71771) MP3_DEC: 解码 #341: ret=0, consumed=216, decoded=1152, pos=216, len=552
+I (71771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (71961) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72061) MP3_DEC: 解码 #351: ret=0, consumed=216, decoded=1152, pos=0, len=656
+I (72061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72121) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72151) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72381) MP3_DEC: 解码 #361: ret=0, consumed=216, decoded=1152, pos=432, len=680
+I (72381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72601) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72701) MP3_DEC: 解码 #371: ret=0, consumed=216, decoded=1152, pos=216, len=568
+I (72701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72761) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72951) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (72991) MP3_DEC: 解码 #381: ret=0, consumed=216, decoded=1152, pos=0, len=672
+I (72991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73081) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73111) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73241) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73301) MP3_DEC: 解码 #391: ret=0, consumed=216, decoded=1152, pos=432, len=696
+I (73301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73401) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73561) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73591) MP3_DEC: 解码 #401: ret=0, consumed=216, decoded=1152, pos=0, len=584
+I (73591) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73911) MP3_DEC: 解码 #411: ret=-3, consumed=0, decoded=0, pos=432, len=608
+I (73921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (73981) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74201) MP3_DEC: 解码 #421: ret=0, consumed=216, decoded=1152, pos=216, len=712
+I (74201) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74231) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74361) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74521) MP3_DEC: 解码 #431: ret=0, consumed=216, decoded=1152, pos=0, len=600
+I (74521) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74551) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74681) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74841) MP3_DEC: 解码 #441: ret=-3, consumed=0, decoded=0, pos=432, len=624
+I (74841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (74971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75031) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75131) MP3_DEC: 解码 #451: ret=0, consumed=216, decoded=1152, pos=0, len=512
+I (75131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75231) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75321) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75351) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75481) MP3_DEC: 解码 #461: ret=0, consumed=216, decoded=1152, pos=0, len=616
+I (75481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75641) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75771) MP3_DEC: 解码 #471: ret=0, consumed=216, decoded=1152, pos=216, len=640
+I (75771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75961) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (75991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76061) MP3_DEC: 解码 #481: ret=0, consumed=216, decoded=1152, pos=432, len=664
+I (76061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76121) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76151) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76281) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76381) MP3_DEC: 解码 #491: ret=0, consumed=216, decoded=1152, pos=216, len=552
+I (76381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (76501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (78841) MP3_DEC: MP3 解码器已释放
+I (84211) UART_AUDIO: 开始录音
+I (84211) MAIN: 按键触发: 开始录音
+I (87961) UART_AUDIO: 停止录音
+I (87961) MAIN: 按键触发: 停止录音
+I (88211) MAIN: 已发送录音到后端, 大小: 92160 字节
+I (92901) MAIN: AI 文本响应: file_id=0, time=0.000000, text={"type": "audio_processed", "text": "接上下人工最能的发展力程", "ai_reply": "您的问题似乎有些模糊，无法确定具体想要了解的内容。如果您是在询问关于人工智能（AI）的发展进程，那么我可以提供一些相关信息。\n\n人工智能是计算机科学的一个分支，它试图理解和构建智能的实体，使机器能够模拟人类的思维和行为，进行学习、推理、解决问题、理解语言等。近年来，人工智能取得了显著的进步，特别是在机器学习、深度学习、自然语言处理等领域。\n\n在人工智能的发展过程中，有许多重要的里程碑和突破。例如，20世纪50年代，图灵提出了“图灵测试”，这是判断机器是否具有智能的标准。1997年，IBM的深蓝击败了国际象棋世界冠军卡斯帕罗夫，标志着人工智能在棋类游戏领域的突破。2016年，AlphaGo战胜围棋世界冠军李世石，再次证明了人工智能的强大实力。此外，近年来，人工智能在医疗、金融、交通等领域也取得了广泛的应用。\n\n总之，人工智能的发展是一个不断探索和创新的过程，未来还将继续取得更多的突破和进展。", "wav_file": "对话测试文件2.wav", "tts_file": "", "file_id": 2, "timestamp": 1767535661.608614}
+I (96381) MP3_DEC: MP3 解码器初始化完成 (输出缓冲区: 8192 字节)
+I (96381) MP3_DEC: 缓冲区前8字节: FF F3 68 C4 00 00 00 00
+I (96381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96401) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96401) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96401) MP3_DEC: 解码 #501: ret=-3, consumed=0, decoded=0, pos=432, len=592
+I (96421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96461) MP3_DEC: 解码 #511: ret=0, consumed=216, decoded=1152, pos=216, len=696
+I (96461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96641) MP3_DEC: 解码 #521: ret=0, consumed=216, decoded=1152, pos=432, len=720
+I (96641) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96961) MP3_DEC: 解码 #531: ret=0, consumed=216, decoded=1152, pos=216, len=608
+I (96961) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (96991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97121) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97151) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97251) MP3_DEC: 解码 #541: ret=0, consumed=216, decoded=1152, pos=0, len=712
+I (97251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97281) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97571) MP3_DEC: 解码 #551: ret=0, consumed=216, decoded=1152, pos=216, len=520
+I (97571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97601) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97761) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97891) MP3_DEC: 解码 #561: ret=0, consumed=216, decoded=1152, pos=216, len=624
+I (97891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (97981) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98081) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98111) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98171) MP3_DEC: 解码 #571: ret=0, consumed=216, decoded=1152, pos=432, len=648
+I (98181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98401) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98491) MP3_DEC: 解码 #581: ret=0, consumed=216, decoded=1152, pos=216, len=536
+I (98491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98561) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98591) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98721) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98781) MP3_DEC: 解码 #591: ret=0, consumed=216, decoded=1152, pos=0, len=640
+I (98781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98911) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (98971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99071) MP3_DEC: 解码 #601: ret=0, consumed=216, decoded=1152, pos=216, len=664
+I (99071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99201) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99231) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99361) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99421) MP3_DEC: 解码 #611: ret=0, consumed=216, decoded=1152, pos=0, len=552
+I (99431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99521) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99551) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99741) MP3_DEC: 解码 #621: ret=-3, consumed=0, decoded=0, pos=432, len=576
+I (99741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (99931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100031) MP3_DEC: 解码 #631: ret=0, consumed=216, decoded=1152, pos=216, len=680
+I (100031) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100161) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100321) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100351) MP3_DEC: 解码 #641: ret=0, consumed=216, decoded=1152, pos=0, len=568
+I (100351) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100641) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100671) MP3_DEC: 解码 #651: ret=-3, consumed=0, decoded=0, pos=432, len=592
+I (100671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100961) MP3_DEC: 解码 #661: ret=0, consumed=216, decoded=1152, pos=216, len=696
+I (100961) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (100991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101151) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101251) MP3_DEC: 解码 #671: ret=0, consumed=216, decoded=1152, pos=432, len=720
+I (101251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101281) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101571) MP3_DEC: 解码 #681: ret=0, consumed=216, decoded=1152, pos=216, len=608
+I (101571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101601) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101761) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101851) MP3_DEC: 解码 #691: ret=0, consumed=216, decoded=1152, pos=0, len=712
+I (101851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (101951) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102081) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102111) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102171) MP3_DEC: 解码 #701: ret=0, consumed=216, decoded=1152, pos=216, len=520
+I (102171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102241) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102401) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102491) MP3_DEC: 解码 #711: ret=0, consumed=216, decoded=1152, pos=216, len=624
+I (102491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102591) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102721) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102781) MP3_DEC: 解码 #721: ret=0, consumed=216, decoded=1152, pos=432, len=648
+I (102781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102911) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (102981) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103101) MP3_DEC: 解码 #731: ret=0, consumed=216, decoded=1152, pos=216, len=536
+I (103101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103201) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103231) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103361) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103391) MP3_DEC: 解码 #741: ret=0, consumed=216, decoded=1152, pos=0, len=640
+I (103391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103521) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103551) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103681) MP3_DEC: 解码 #751: ret=0, consumed=216, decoded=1152, pos=216, len=664
+I (103681) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (103971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104031) MP3_DEC: 解码 #761: ret=0, consumed=216, decoded=1152, pos=0, len=552
+I (104031) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104161) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104321) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104351) MP3_DEC: 解码 #771: ret=-3, consumed=0, decoded=0, pos=432, len=576
+I (104351) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104641) MP3_DEC: 解码 #781: ret=0, consumed=216, decoded=1152, pos=216, len=680
+I (104641) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104961) MP3_DEC: 解码 #791: ret=0, consumed=216, decoded=1152, pos=0, len=568
+I (104961) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (104991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105121) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105281) MP3_DEC: 解码 #801: ret=-3, consumed=0, decoded=0, pos=432, len=592
+I (105281) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105571) MP3_DEC: 解码 #811: ret=0, consumed=216, decoded=1152, pos=216, len=696
+I (105571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105601) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105761) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105851) MP3_DEC: 解码 #821: ret=0, consumed=216, decoded=1152, pos=432, len=720
+I (105861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105951) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (105981) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106081) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106111) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106171) MP3_DEC: 解码 #831: ret=0, consumed=216, decoded=1152, pos=216, len=608
+I (106171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106241) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106401) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106461) MP3_DEC: 解码 #841: ret=0, consumed=216, decoded=1152, pos=0, len=712
+I (106461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106561) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106721) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106781) MP3_DEC: 解码 #851: ret=0, consumed=216, decoded=1152, pos=216, len=520
+I (106781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106911) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (106971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107101) MP3_DEC: 解码 #861: ret=0, consumed=216, decoded=1152, pos=216, len=624
+I (107101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107201) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107231) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107361) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107391) MP3_DEC: 解码 #871: ret=0, consumed=216, decoded=1152, pos=432, len=648
+I (107391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107521) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107551) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107681) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107711) MP3_DEC: 解码 #881: ret=0, consumed=216, decoded=1152, pos=216, len=536
+I (107711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (107971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108001) MP3_DEC: 解码 #891: ret=0, consumed=216, decoded=1152, pos=0, len=640
+I (108001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108161) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108291) MP3_DEC: 解码 #901: ret=0, consumed=216, decoded=1152, pos=216, len=664
+I (108291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108351) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108641) MP3_DEC: 解码 #911: ret=0, consumed=216, decoded=1152, pos=0, len=552
+I (108641) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108961) MP3_DEC: 解码 #921: ret=-3, consumed=0, decoded=0, pos=432, len=576
+I (108961) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (108991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109121) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109151) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109251) MP3_DEC: 解码 #931: ret=0, consumed=216, decoded=1152, pos=216, len=680
+I (109251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109281) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109571) MP3_DEC: 解码 #941: ret=0, consumed=216, decoded=1152, pos=0, len=568
+I (109571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109601) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109881) MP3_DEC: 解码 #951: ret=-3, consumed=0, decoded=0, pos=432, len=592
+I (109891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109951) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (109981) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110081) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110111) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110171) MP3_DEC: 解码 #961: ret=0, consumed=216, decoded=1152, pos=216, len=696
+I (110181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110241) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110401) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110461) MP3_DEC: 解码 #971: ret=0, consumed=216, decoded=1152, pos=432, len=720
+I (110461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110561) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110591) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110721) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110781) MP3_DEC: 解码 #981: ret=0, consumed=216, decoded=1152, pos=216, len=608
+I (110781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (110971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111071) MP3_DEC: 解码 #991: ret=0, consumed=216, decoded=1152, pos=0, len=712
+I (111071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111231) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111361) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111391) MP3_DEC: 解码 #1001: ret=0, consumed=216, decoded=1152, pos=216, len=520
+I (111391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111521) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111551) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111681) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111711) MP3_DEC: 解码 #1011: ret=0, consumed=216, decoded=1152, pos=216, len=624
+I (111711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (111971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112001) MP3_DEC: 解码 #1021: ret=0, consumed=216, decoded=1152, pos=432, len=648
+I (112001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112031) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112161) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112321) MP3_DEC: 解码 #1031: ret=0, consumed=216, decoded=1152, pos=216, len=536
+I (112321) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112611) MP3_DEC: 解码 #1041: ret=0, consumed=216, decoded=1152, pos=0, len=640
+I (112611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112891) MP3_DEC: 解码 #1051: ret=0, consumed=216, decoded=1152, pos=216, len=664
+I (112891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112961) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (112991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113121) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113151) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113251) MP3_DEC: 解码 #1061: ret=0, consumed=216, decoded=1152, pos=0, len=552
+I (113251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113281) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113561) MP3_DEC: 解码 #1071: ret=-3, consumed=0, decoded=0, pos=432, len=576
+I (113571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113601) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113761) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113851) MP3_DEC: 解码 #1081: ret=0, consumed=216, decoded=1152, pos=216, len=680
+I (113851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113951) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (113981) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114111) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114171) MP3_DEC: 解码 #1091: ret=0, consumed=216, decoded=1152, pos=0, len=568
+I (114171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114241) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114401) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114491) MP3_DEC: 解码 #1101: ret=-3, consumed=0, decoded=0, pos=432, len=592
+I (114501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114561) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114591) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114721) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114781) MP3_DEC: 解码 #1111: ret=0, consumed=216, decoded=1152, pos=216, len=696
+I (114781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114911) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (114971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115071) MP3_DEC: 解码 #1121: ret=0, consumed=216, decoded=1152, pos=432, len=720
+I (115071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115201) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115361) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115391) MP3_DEC: 解码 #1131: ret=0, consumed=216, decoded=1152, pos=216, len=608
+I (115391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115551) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115661) MAIN: 按键触发: 返回空闲
+I (115681) MP3_DEC: 解码 #1141: ret=0, consumed=216, decoded=1152, pos=0, len=712
+I (115681) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (115971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116001) MP3_DEC: 解码 #1151: ret=0, consumed=216, decoded=1152, pos=216, len=520
+I (116001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116031) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116161) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116321) MP3_DEC: 解码 #1161: ret=0, consumed=216, decoded=1152, pos=216, len=624
+I (116321) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116351) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116611) MP3_DEC: 解码 #1171: ret=0, consumed=216, decoded=1152, pos=432, len=648
+I (116611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116641) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116931) MP3_DEC: 解码 #1181: ret=0, consumed=216, decoded=1152, pos=216, len=536
+I (116931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (116991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117121) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117151) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117211) MP3_DEC: 解码 #1191: ret=0, consumed=216, decoded=1152, pos=0, len=640
+I (117221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117281) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117501) MP3_DEC: 解码 #1201: ret=0, consumed=216, decoded=1152, pos=216, len=664
+I (117501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117601) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117691) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117761) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117861) MP3_DEC: 解码 #1211: ret=0, consumed=216, decoded=1152, pos=0, len=552
+I (117861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117951) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (117981) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118081) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118171) MP3_DEC: 解码 #1221: ret=-3, consumed=0, decoded=0, pos=432, len=576
+I (118181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118241) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118461) MP3_DEC: 解码 #1231: ret=0, consumed=216, decoded=1152, pos=216, len=680
+I (118461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118561) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118591) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118721) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118781) MP3_DEC: 解码 #1241: ret=0, consumed=216, decoded=1152, pos=0, len=568
+I (118781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118911) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (118941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119101) MP3_DEC: 解码 #1251: ret=-3, consumed=0, decoded=0, pos=432, len=592
+I (119101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119201) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119231) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119311) UART_AUDIO: 录音任务退出
+I (119321) UART_AUDIO: 串口接收任务退出
+I (119331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (119411) MAIN: 按键触发: 停止播放
+I (121261) UART_AUDIO: 开始录音
+I (121261) MAIN: 按键触发: 开始录音
+I (125711) UART_AUDIO: 停止录音
+I (125711) MAIN: 按键触发: 停止录音
+W (125711) MAIN: 没有可发送的录音数据
+I (132611) UART_AUDIO: 开始录音
+I (132611) MAIN: 按键触发: 开始录音
+I (137011) UART_AUDIO: 停止录音
+I (137011) MAIN: 按键触发: 停止录音
+W (137011) MAIN: 没有可发送的录音数据
+I (142061) UART_AUDIO: 开始录音
+I (142061) MAIN: 按键触发: 开始录音
+I (144811) UART_AUDIO: 停止录音
+I (144811) MAIN: 按键触发: 停止录音
+W (144811) MAIN: 没有可发送的录音数据
+I (157661) UART_AUDIO: 开始录音
+I (157661) MAIN: 按键触发: 开始录音
+I (159911) UART_AUDIO: 停止录音
+I (159911) MAIN: 按键触发: 停止录音
+W (159911) MAIN: 没有可发送的录音数据
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x2b (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce3818,len:0x1454
+load:0x403c9700,len:0x4
+load:0x403c9704,len:0xc00
+load:0x403cc700,len:0x2e04
+entry 0x403c9908
+I (27) boot: ESP-IDF v5.1.2-dirty 2nd stage bootloader
+I (27) boot: compile time Jan  4 2026 14:51:25
+I (27) boot: Multicore bootloader
+I (28) boot: chip revision: v0.2
+I (30) boot.esp32s3: Boot SPI Speed : 80MHz
+I (34) boot.esp32s3: SPI Mode       : DIO
+I (38) boot.esp32s3: SPI Flash Size : 16MB
+I (42) boot: Enabling RNG early entropy source...
+I (46) boot: Partition Table:
+I (49) boot: ## Label            Usage          Type ST Offset   Length
+I (55) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (62) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+I (68) boot:  2 factory          factory app      00 00 00010000 00300000
+I (75) boot:  3 vfs              Unknown data     01 81 003f0000 00800000
+I (81) boot:  4 storage          Unknown data     01 82 00c00000 00400000
+I (88) boot: End of partition table
+I (91) esp_image: segment 0: paddr=00010020 vaddr=3c0e0020 size=52each (339628) map
+I (160) esp_image: segment 1: paddr=00062ed4 vaddr=3fc9a600 size=04960h ( 18784) load
+I (164) esp_image: segment 2: paddr=0006783c vaddr=40374000 size=087dch ( 34780) load
+I (172) esp_image: segment 3: paddr=00070020 vaddr=42000020 size=db004h (897028) map
+I (333) esp_image: segment 4: paddr=0014b02c vaddr=4037c7dc size=0dd38h ( 56632) load
+I (355) boot: Loaded app from partition at offset 0x10000
+I (355) boot: Disabling RNG early entropy source...
+I (365) cpu_start: Multicore app
+I (365) octal_psram: vendor id    : 0x0d (AP)
+I (365) octal_psram: dev id       : 0x02 (generation 3)
+I (366) octal_psram: density      : 0x03 (64 Mbit)
+I (370) octal_psram: good-die     : 0x01 (Pass)
+I (374) octal_psram: Latency      : 0x01 (Fixed)
+I (379) octal_psram: VCC          : 0x01 (3V)
+I (383) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (388) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (393) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (397) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (402) octal_psram: DriveStrength: 0x00 (1/1)
+I (407) MSPI Timing: PSRAM timing tuning index: 5
+I (411) esp_psram: Found 8MB PSRAM device
+I (415) esp_psram: Speed: 80MHz
+I (418) cpu_start: Pro cpu up.
+I (420) cpu_start: Starting app cpu, entry point is 0x40375714
+I (0) cpu_start: App cpu up.
+I (878) esp_psram: SPI SRAM memory test OK
+I (887) cpu_start: Pro cpu start user code
+I (887) cpu_start: cpu freq: 160000000 Hz
+I (887) cpu_start: Application information:
+I (888) cpu_start: Project name:     audio_serial_transfer_lgh2
+I (893) cpu_start: App version:      84c58a7-dirty
+I (898) cpu_start: Compile time:     Jan  4 2026 22:00:40
+I (903) cpu_start: ELF file SHA256:  b80698a1...
+I (907) cpu_start: ESP-IDF:          v5.1.2-dirty
+I (912) cpu_start: Min chip rev:     v0.0
+I (915) cpu_start: Max chip rev:     v0.99 
+I (919) cpu_start: Chip rev:         v0.2
+I (923) heap_init: Initializing. RAM available for dynamic allocation:
+I (929) heap_init: At 3FCA7388 len 00042388 (264 KiB): DRAM
+I (934) heap_init: At 3FCE9710 len 00005724 (21 KiB): STACK/DRAM
+I (940) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (945) heap_init: At 600FE010 len 00001FD8 (7 KiB): RTCRAM
+I (951) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (958) spi_flash: detected chip: boya
+I (961) spi_flash: flash io: dio
+W (964) i2s(legacy): legacy i2s driver is deprecated, please migrate to use driver/i2s_std.h, driver/i2s_pdm.h or driver/i2s_tdm.h
+I (975) sleep: Configure to isolate all GPIO pins in sleep state
+I (981) sleep: Enable automatic switching of GPIO sleep configuration
+I (987) app_start: Starting scheduler on CPU0
+I (991) app_start: Starting scheduler on CPU1
+I (991) main_task: Started on CPU0
+I (1001) esp_psram: Reserving pool of 48K of internal memory for DMA/internal allocations
+I (1011) main_task: Calling app_main()
+I (1011) MAIN: ========================================
+I (1011) MAIN:    ESP32-S3 音频串口传输系统 (lgh2)
+I (1021) MAIN:    采样率: 16kHz, 16bit, 单声道
+I (1021) MAIN: ========================================
+I (1051) pp: pp rom version: e7ae62f
+I (1051) net80211: net80211 rom version: e7ae62f
+I (1061) wifi:wifi driver task: 3fcbd994, prio:23, stack:6656, core=0
+I (1071) wifi:wifi firmware version: 91b9630
+I (1071) wifi:wifi certification version: v7.0
+I (1071) wifi:config NVS flash: enabled
+I (1071) wifi:config nano formating: disabled
+I (1071) wifi:Init data frame dynamic rx buffer num: 32
+I (1081) wifi:Init static rx mgmt buffer num: 5
+I (1081) wifi:Init management short buffer num: 32
+I (1091) wifi:Init static tx buffer num: 16
+I (1091) wifi:Init tx cache buffer num: 32
+I (1101) wifi:Init static tx FG buffer num: 2
+I (1101) wifi:Init static rx buffer size: 1600
+I (1101) wifi:Init static rx buffer num: 10
+I (1111) wifi:Init dynamic rx buffer num: 32
+I (1111) wifi_init: rx ba win: 6
+I (1111) wifi_init: tcpip mbox: 32
+I (1121) wifi_init: udp mbox: 6
+I (1121) wifi_init: tcp mbox: 6
+I (1121) wifi_init: tcp tx win: 5760
+I (1131) wifi_init: tcp rx win: 5760
+I (1131) wifi_init: tcp mss: 1440
+I (1131) wifi_init: WiFi IRAM OP enabled
+I (1141) wifi_init: WiFi RX IRAM OP enabled
+I (1141) phy_init: phy_version 620,ec7ec30,Sep  5 2023,13:49:13
+I (1191) wifi:mode : sta (50:78:7d:17:56:5c)
+I (1191) wifi:enable tsf
+I (1191) MAIN: WiFi 初始化已启动，等待连接...
+I (1201) wifi:new:<11,2>, old:<1,0>, ap:<255,255>, sta:<11,2>, prof:1
+I (1201) wifi:state: init -> auth (b0)
+I (2201) wifi:state: auth -> init (200)
+I (2201) wifi:new:<11,0>, old:<11,2>, ap:<255,255>, sta:<11,2>, prof:1
+I (4621) wifi:new:<11,2>, old:<11,0>, ap:<255,255>, sta:<11,2>, prof:1
+I (4621) wifi:state: init -> auth (b0)
+I (4641) wifi:state: auth -> assoc (0)
+I (4661) wifi:state: assoc -> run (10)
+I (4691) wifi:connected with REDMI K90, aid = 1, channel 11, 40D, bssid = 5a:4c:bd:1c:a5:6f
+I (4691) wifi:security: WPA2-PSK, phy: bgn, rssi: -28
+I (4701) wifi:pm start, type: 1
+
+I (4701) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (4731) wifi:<ba-add>idx:0 (ifx:0, 5a:4c:bd:1c:a5:6f), tid:0, ssn:1, winSize:64
+I (4741) wifi:AP's beacon interval = 102400 us, DTIM period = 2
+I (5711) esp_netif_handlers: sta ip: 172.31.202.14, mask: 255.255.255.0, gw: 172.31.202.26
+I (5791) MAIN: WiFi 已连接
+I (5791) MAIN: I2C 初始化完成
+I (5791) gpio: GPIO[1]| InputEn: 1| OutputEn: 1| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (5791) MAIN: LED 初始化完成
+I (5791) gpio: GPIO[0]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (5801) MAIN: KEY 初始化完成
+I (5811) gpio: GPIO[40]| InputEn: 1| OutputEn: 0| OpenDrain: 0| Pullup: 1| Pulldown: 0| Intr:0 
+I (5811) MAIN: XL9555 初始化完成
+I (7821) ESP8388: ESP8388 Success!!!
+I (7821) MAIN: ES8388 初始化完成
+I (7821) MAIN: I2S 初始化完成
+I (7821) UART_AUDIO: 串口音频模块初始化完成, UART1, 波特率: 230400
+I (7821) MAIN: UART音频模块初始化完成
+I (7831) UART_AUDIO: 串口接收任务启动 (批量读取模式)
+I (7831) UART_AUDIO: 音频处理任务启动
+I (7831) UART_AUDIO: 录音任务启动
+I (7841) MAIN: 音频处理任务已启动
+I (7841) MAIN: ========================================
+I (7851) MAIN:    系统启动完成!
+I (7851) MAIN:    KEY0: 录音并发送到后端
+I (7861) MAIN:    KEY1: 返回空闲模式
+I (7861) MAIN:    音频串口: UART1 (TX=17, RX=18)
+I (7861) MAIN:    日志串口: UART0 (USB)
+I (7871) MAIN: ========================================
+I (7871) main_task: Returned from app_main()
+I (14801) UART_AUDIO: 开始录音
+I (14801) MAIN: 按键触发: 开始录音
+I (18601) UART_AUDIO: 停止录音
+I (18601) MAIN: 按键触发: 停止录音
+I (18841) MAIN: 已发送录音到后端, 大小: 93184 字节
+I (21231) MAIN: AI 文本响应: file_id=0, time=0.000000, text={"type": "audio_processed", "text": "啤巴形是谁写的", "ai_reply": "《琵琶行》是唐代诗人白居易创作的一首长篇叙事诗。", "wav_file": "对话测试文件3.wav", "tts_file": "", "file_id": 3, "timestamp": 1767535753.8277986}
+I (22661) MP3_DEC: MP3 解码器初始化完成 (输出缓冲区: 8192 字节)
+I (22661) MP3_DEC: 缓冲区前8字节: FF F3 68 C4 00 00 00 00
+I (22671) MP3_DEC: 解码 #1: ret=0, consumed=216, decoded=1152, pos=0, len=512
+I (22671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22681) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22821) MP3_DEC: 解码 #11: ret=0, consumed=216, decoded=1152, pos=0, len=616
+I (22831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22841) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22871) MP3_DEC: 解码 #21: ret=0, consumed=216, decoded=1152, pos=216, len=640
+I (22881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (22971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23031) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23131) MP3_DEC: 解码 #31: ret=0, consumed=216, decoded=1152, pos=432, len=664
+I (23131) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23161) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23261) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23321) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23351) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23451) MP3_DEC: 解码 #41: ret=0, consumed=216, decoded=1152, pos=216, len=552
+I (23451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23551) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23641) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23741) MP3_DEC: 解码 #51: ret=0, consumed=216, decoded=1152, pos=0, len=656
+I (23741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23771) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23801) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23831) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23901) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23931) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (23991) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24061) MP3_DEC: 解码 #61: ret=0, consumed=216, decoded=1152, pos=432, len=680
+I (24061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24091) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24121) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24151) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24281) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24311) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24351) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24381) MP3_DEC: 解码 #71: ret=0, consumed=216, decoded=1152, pos=216, len=568
+I (24381) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24411) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24441) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24471) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24571) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24601) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24631) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24661) MP3_DEC: 解码 #81: ret=0, consumed=216, decoded=1152, pos=0, len=672
+I (24671) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24701) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24731) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24761) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24791) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24861) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24891) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24921) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24951) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (24981) MP3_DEC: 解码 #91: ret=0, consumed=216, decoded=1152, pos=432, len=696
+I (24981) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25021) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25051) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25081) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25181) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25211) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25241) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25271) MP3_DEC: 解码 #101: ret=0, consumed=216, decoded=1152, pos=0, len=584
+I (25271) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25341) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25371) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25431) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25501) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25531) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25561) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25591) MP3_DEC: 解码 #111: ret=-3, consumed=0, decoded=0, pos=432, len=608
+I (25591) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25661) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25721) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25751) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25821) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25851) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25881) MP3_DEC: 解码 #121: ret=0, consumed=216, decoded=1152, pos=216, len=712
+I (25881) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25911) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (25941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26011) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26041) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26071) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26141) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26171) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26201) MP3_DEC: 解码 #131: ret=0, consumed=216, decoded=1152, pos=0, len=600
+I (26201) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26231) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26301) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26331) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26361) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26421) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26461) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26491) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26521) MP3_DEC: 解码 #141: ret=-3, consumed=0, decoded=0, pos=432, len=624
+I (26521) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26621) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26651) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26681) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26711) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26741) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26781) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26811) MP3_DEC: 解码 #151: ret=0, consumed=216, decoded=1152, pos=0, len=512
+I (26811) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26871) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26911) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26941) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (26971) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27001) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27031) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27061) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27101) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27161) MP3_DEC: 解码 #161: ret=0, consumed=216, decoded=1152, pos=0, len=616
+I (27161) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27191) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27221) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27251) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27291) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27321) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27351) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27391) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27451) MP3_DEC: 解码 #171: ret=0, consumed=216, decoded=1152, pos=216, len=640
+I (27451) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27481) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27511) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27541) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27581) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27611) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (27641) MP3_DEC: 解码成功: 576采样, 16000Hz, 1声道
+I (29841) MP3_DEC: MP3 解码器已释放
